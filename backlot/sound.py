@@ -170,7 +170,7 @@ def reverb_ir(t60=4.0, damp=.55, predelay=.025, seed=0):
     ir = np.zeros((n, 2))
     for ch in (0, 1):
         w = r.normal(0, 1, n)
-        lo, mid, hi = lowpass(w, 500), bandpass(w, 500, 3000), highpass(w, 3000)
+        lo, hi = lowpass(w, 500), highpass(w, 3000); mid = w - lo - hi          # what is left over, so that the three always add up to the noise again; filtered on its own it cancelled them where they meet (15 dB missing at 500 Hz)
         x = lo * np.exp(-6.91 * t / (t60 * 1.15)) + mid * np.exp(-6.91 * t / t60) + hi * np.exp(-6.91 * t / (t60 * (1 - damp) + .05))
         for d, g in zip(r.uniform(.006, .07, 6), r.uniform(.25, .6, 6)):
             x[_n(d)] += g * 6
