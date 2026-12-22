@@ -21,6 +21,21 @@ MOON = light(0, (-.62, .55, .42), .85, -1)
 def lamp(s, p, r=1.3): return light(1, (0, -.70, .535 - .02 * (1 - s)), p * s, 15, r, skip=17, near=.24)
 WIDE = dict(az=16, alt=9, r=17, baz=37)
 
+# at, what happens, whose light, lamp / threat / she faces (screen sides), sound, the viewer now knows. Written AFTER the film, which is the fault it is here to show.
+BOARD = [
+    (0.0, 'A row of ribs on a waste. Under them one small lit figure. Slow push.', 'F, one point', 'right / none / right', 'wind; the low bell', 'someone keeps a light where there is nothing else'),
+    (7.0, 'Nearer. A white beam comes in behind her.', 'F on her, A arriving', 'right / LEFT / right', 'the beam hums in at 8.0', 'something is searching, and it is behind her'),
+    (10.5, 'Her face. The eyes open, then go to it.', 'F from below', 'right / LEFT / eyes LEFT', 'near silence', 'she has noticed; she is not afraid'),
+    (14.0, 'Her hand brings the hood down over the lamp.', 'F, then none', 'centre / left / not seen', 'iron on iron', 'she put it out herself, to hide it'),
+    (16.5, 'Dark. The beam finds her anyway. She turns her whole head to it and narrows her eyes.', 'none, then A', 'out / LEFT / turns LEFT', 'the organ under the hum', 'it has found her, and she has decided'),
+    (22.0, 'The beam goes.', 'none', 'out / left / LEFT', 'everything stops', 'she did that'),
+    (23.0, 'Wide. The searcher swings loose, burns, falls far off.', 'A stuttering, then embers', 'out / LEFT / left', 'one far thud', 'what looked at her is dead'),
+    (26.5, 'Her lamp comes back. One by one, others answer along the horizon.', 'F, then many F', 'right / gone / right', 'a bell for each', 'she was never the only one hiding'),
+]
+PANELS = [5.0, 9.9, 13.4, 15.15, 21.0, 22.5, 23.4, 30.4]              # the instant each row is drawn at: the change, not the start
+
+def fall(v): return (-560 + 230 * v, 1400, 470 - 440 * v ** 1.9)
+
 def frame(t):
     """-> kwargs for shot(), or a cut. Figures on twos; the camera, in the two wides, on ones."""
     t2 = math.floor(t * 12 + 1e-6) / 12
@@ -30,9 +45,9 @@ def frame(t):
     if t < 10.5:                                                    # 2. her; and something white, far off, looking
         a = ez(t, 8.0, 11.5); src = (34 + 14 * a, 150, 27); to = (4 + 46 * a, 78, 0)
         return dict(cam=Cam((-1.25, -1.95, 1.0), (-.02, -.1, 1.12), 44), P=pose(yaw=190, open=.28, gz=-10), lights=[MOON, lamp(1, 1.6)], glow=.4, sky=dict(az=30, alt=14),
-                    shaft=dict(src=src, to=to, half=3.2, k=.8 * ez(t, 8.0, 8.3), n=16) if t >= 8 else None)
+                    shaft=dict(src=src, to=to, half=3.2, k=.8 * ez(t, 8.0, 8.3), n=16, lamp=9) if t >= 8 else None)
     if t < 14:                                                      # 3. she knows
-        return dict(cam=Cam((-.42, -.72, 1.12), (-.02, -.02, 1.10), 62), P=pose(yaw=188, open=key(t2, (0, .22), (11.5, .60, .25)), gx=key(t2, (0, 0), (12.75, -24, .17)), gz=key(t2, (0, -10), (11.5, 0, .25))),
+        return dict(cam=Cam((-.42, -.72, 1.12), (-.02, -.02, 1.10), 62), P=pose(yaw=key(t2, (0, 188), (12.75, 202, .42)), open=key(t2, (0, .22), (11.5, .60, .25)), gx=key(t2, (0, 0), (12.75, 30, .17)), gz=key(t2, (0, -10), (11.5, 0, .25))),
                     lights=[MOON, lamp(1, 1.5)], eyes=.9, sky=dict(az=40))
     if t < 16.5:                                                    # 4. iron comes down
         s = key(t2, (0, 1.), (15.0, .55, .25), (15.5, .0, .25)); z = -.150 * (1 - s); g = key(t2, (0, .05), (14.0, 0., .5))
@@ -41,16 +56,20 @@ def frame(t):
         x = key(t, (0, -7.5), (18., 0., 1.0)); dead = t >= 22.0
         src = np.array([-30., -40, 26]); hit = np.array([x * .13, 0, 1.1]); a = hit - src
         beam = light(1, src, 0 if dead or t < 18 else 2.6, 10, 60, aim=a, cone=(.62, .70))
-        return dict(cam=Cam((-.42, -.72, 1.12), (-.02, -.02, 1.10), 62), P=pose(yaw=188, shut=0, open=key(t2, (0, .6), (21.25, .34, .17)), gx=key(t2, (0, 8), (20.0, -21, .17)), gz=key(t2, (0, 0), (20.0, 7, .17))),
+        return dict(cam=Cam((-.42, -.72, 1.12), (-.02, -.02, 1.10), 62), P=pose(yaw=key(t2, (0, 202), (20.0, 228, .75)), shut=0, open=key(t2, (0, .6), (21.25, .34, .17)), gx=key(t2, (0, 0), (19.75, 30, .17), (20.25, 8, .5)), gz=key(t2, (0, 0), (20.0, 5, .5))),
                     lights=[MOON, beam], eyes=.9, sky=dict(az=40))
     u = ez(t, 22, 34); s = key(t2, (0, 0.), (26.5, 1., .5)); n = sum(t >= q for q in (28., 28.5, 29., 29.5, 30.))
-    return dict(cam=Cam((-1.7 - .5 * u, -8.6 - 3.4 * u, .70 - .06 * u), (.75, 10, 4.35), 26), P=pose(yaw=184, open=.3, shut=s, far=n), lights=[MOON, lamp(s, 2.2, 1.8)], glow=.5, sky=WIDE)
+    cam = Cam((-1.7 - .5 * u, -8.6 - 3.4 * u, .70 - .06 * u), (.75, 10, 4.35), 26); sh = None
+    if t < 24.0 and not 23.75 <= t2 < 23.83:                        # what was looking at her is coming apart: its light swings loose, stutters, and is gone
+        src = cam.eye + (np.array(fall(max(t - 23.25, 0) / 1.75)) - cam.eye) / 7; a = .5 + 1.5 * math.sin((t - 23) * 5.2)
+        sh = dict(src=tuple(src), to=tuple(src + np.array([math.sin(a) * 60, 10., -math.cos(a) * 60])), half=4.5, k=.8, n=16, lamp=10)
+    return dict(shaft=sh, cam=cam, P=pose(yaw=184, open=.3, shut=s, far=n), lights=[MOON, lamp(s, 2.2, 1.8)], glow=.5, sky=WIDE)
 
 def over(img, t, cam):
     """the little that is drawn by hand on top: what fell out of the sky, and the sixteen registers at the end"""
-    k = W / 1920
-    if 23.25 <= t < 25.0:                                          # it falls in the open sky left of the ribs, where nothing is in front of it
-        at = lambda v: project(cam, (-560 + 230 * v, 1400, 470 - 440 * v ** 1.9), W, H); u = (t - 23.25) / 1.75
+    H, W = img.shape[:2]; k = W / 1920
+    if 24.0 <= t < 25.0:                                          # it falls in the open sky left of the ribs, where nothing is in front of it
+        at = lambda v: project(cam, fall(v), W, H); u = (t - 23.25) / 1.75
         for q in range(14, -1, -1):
             v = u - q * .012
             if v > 0: dot(img, *at(v), (5.2 - q * .33) * k, 14 if q else 10)
