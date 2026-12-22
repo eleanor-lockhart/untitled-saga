@@ -56,4 +56,36 @@ pictures just as well" (missed, same cause). Lights: "other lamps ... uncovered 
 **"not a villain, but dangerous ... The menace is mostly in how it looks, and the sympathy is mostly in what happens to it."** That is the brief
 (malevolent, not evil, not kind), arrived at by someone who had never been told it.
 
-**The second cut, measured.** 768 frames, no one-frame accidents. The travel check reports 7 fast frames, the worst at 312: that is her head turning in a locked-off shot, not the camera. The sync check still pairs only 3 of 21 events; unchanged from the first cut and not addressed. A new reader has been given it.
+**The second cut, measured.** 768 frames, no one-frame accidents. The travel check reports 7 fast frames, the worst at 312: that is her head turning in a locked-off shot, not the camera. The sync check still pairs only 3 of 21 events; unchanged from the first cut and not addressed. The new reader's account is Entry 3.
+
+## Entry 3. *Found*, the second cut, read cold
+
+A second fresh reader, every frame on 64 sheets. **A fault of ours:** the captions ran at half speed (it was told the film lasts 64 seconds) because
+`reader.pack_film` guessed 12 frames a second, and the same call split the sealed intent and questions into single letters. The reader was told about the
+clock before the questions, which were asked again from Entry 2. Both faults are fixed in the library with a test. **Another:** the prediction (2, 6 and 7 now land)
+was made before the reading, but it was not written in this file first, as it should have been.
+
+| beat | predicted | read as | score |
+|---|---|---|---|
+| 1 the lamp in the empty place | land | "a tiny figure lit bright yellow"; the lantern not known for one until 14 s | landed |
+| 2 a light, searching | land | "a searchlight from something flying", though "for the first second or two it looked like a white tent" | landed |
+| 3 she notices | land | "looking towards the searchlight" | landed |
+| 4 she closes it herself | land | "the clearest action in the film ... I take it as hiding" | landed |
+| 5 it finds her and stops | land | "the searchlight has found the figure" | landed |
+| 6 it dies because of her | land | "I take it that the figure caused it, but that is inferred only from the order of events. There is no gesture and no visible effect" | **half** |
+| 7 its source falls, far away | land | "the craft on fire and falling"; "on its own it would pass for a meteor" | landed |
+| 8 the lamps answer | land | "other people ... uncovering their own lanterns"; "a town and reinforcements all fit" | landed |
+
+Seven landed and one half, from five and three. The two that moved are 2 and 7, where the second cut shows the searchlight's source and then shows it breaking up. **The turning point did not move**, and I had said it would.
+The reason is in the reader's own numbers: her lids drop at frame 514 and the light goes at 528, *in one step, more than half a second later*. Two events in a
+row are a coincidence. One event is a cause: the light should fail *while* the lids close, at the same rate, and come back a little if she
+lets go. By `STORYBOARD.md` step 5, half a mark on the turning point sends the film back to be recut and read by someone new. **Open.**
+
+**Is she good or bad?** "Something else: dangerous, but on the defensive. I sided with the figure by the end, without being shown that it is good." The brief again,
+from a second reader who had not been told it. **New, and to fix with the third cut:** lit from below, her nose is "a hole or a black patch"; in the white light it is "a finger held to the lips, a shh".
+The first far lamp comes on almost where the wreck burned, "a survivor or the fire relighting".
+
+### What Ellie said (21 December)
+
+"I liked the video, that was good. the sound was good and so was the retro look combined with the 3d." So the second cut stands. The half mark on the turning point (the lids close,
+and the light goes fourteen frames later, so it reads as coincidence) is carried to the next film as a rule to test: the effect starts *while* the cause is still moving.

@@ -11,8 +11,8 @@ def shot(cam, P, lights, W=1920, H=1080, ss=2, amb=.05, sky=None, eyes=.0, pitch
     M, T, F, K, Z = burin.trace(CV.scene, CV.phase, w, h, C, P, np.array(lights, np.float64), far, amb, eps, CV.GROUND if P[CV.IX['land']] > 0 else -1)
     land = M >= 0
     if cam is not None:
-        s = dict(az=-6, alt=13, r=15, tilt=-14, sun=SUN, haze=.80, baz=27, lean=.42); s.update(sky or {})
-        S = np.array([s['az'], s['alt'], s['r'], s['tilt'], *s['sun'], s['haze'], s['baz'], s['lean'], t, w * cam.mm / 36.], np.float64)
+        s = dict(az=-6, alt=13, r=15, tilt=-14, sun=SUN, haze=.80, baz=27, lean=.42, stars=1., rails=1., rim=0.); s.update(sky or {})
+        S = np.array([s['az'], s['alt'], s['r'], s['tilt'], *s['sun'], s['haze'], s['baz'], s['lean'], t, w * cam.mm / 36., s['stars'], s['rails'], s['rim'] * w / 1920], np.float64)
         SK.sky(M, T, F, K, Z, C, S)
     if eyes: 
         for m, v in ((CV.IRIS, 1.), (CV.EYE, .35)): T[M == m] = np.maximum(T[M == m], eyes * v)

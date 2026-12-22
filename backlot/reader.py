@@ -46,7 +46,9 @@ def _new_dir(out_dir):
     if any(d.iterdir()): raise RuntimeError(f'{d} is not empty: a cold reader gets a folder with nothing else in it')
     return d
 
+def _lines(v): return [x.strip() for x in v.splitlines() if x.strip()] if isinstance(v, str) else list(v or [])
 def _protocol(d, intent, questions):
+    intent, questions = _lines(intent), _lines(questions)                              # a string is lines, not letters
     side = Path(str(d) + '_director'); side.mkdir(parents=True, exist_ok=True)       # beside the pack, never inside it
     (side / 'PROTOCOL.md').write_text(__doc__)
     (side / 'QUESTIONS.txt').write_text('Thank you. Now some questions. Answer from what you saw; do not revise your narration, and say "I did not see that" where that is the truth.\n\n'
@@ -54,12 +56,14 @@ def _protocol(d, intent, questions):
     (side / 'INTENT.md').write_text('# What the piece was meant to say (the reader never sees this)\n\n' + '\n'.join(f'{k + 1}. {b}' for k, b in enumerate(intent or [])) + '\n')
     return side
 
-def pack_film(frames_dir, questions=None, intent=None, out_dir=None, fps=12, cols=6, cell_w=320, per_sheet=None):
+def pack_film(frames_dir, questions=None, intent=None, out_dir=None, fps=None, cols=6, cell_w=320, per_sheet=None):
     """Every frame of a film on contact sheets of one second each, in a new empty folder outside the repository.
     Returns dict(dir, director, prompt, sheets). `director` holds the protocol, the sealed questions and the intent.
-    fps is the rate of the frames given (it sets the times in the captions); per_sheet, if given, puts that
+    questions and intent are lists, or text with one to a line. fps is the rate of the frames given and must be said (it sets the times in the
+    captions, and a wrong one tells the reader the film is twice as long as it is); per_sheet, if given, puts that
     many on a sheet instead of one second's worth (a long film, thinned to 6 a second, at 12 to a sheet)."""
     from . import core, screen
+    if not fps: raise ValueError('say the frame rate: fps=24 for a film at 24')
     files = sorted(Path(frames_dir).glob('f_*.png')); d = _new_dir(out_dir); sheets = []
     per = per_sheet or fps
     for k in range(0, len(files), per):

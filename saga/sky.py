@@ -9,7 +9,8 @@ SKY, PRIMARY, STAR, RAIL, STARB = 0, 1, 2, 3, 4        # materials 0..9 belong t
 
 @njit(parallel=True, fastmath=True)
 def sky(M, T, F, K, Z, C, S):
-    """S: primary azimuth, altitude, radius, tilt (deg); sun direction on it x, y, z; horizon glow; border azimuth, lean; time; px per radian"""
+    """S: primary azimuth, altitude, radius, tilt (deg); sun direction on it x, y, z; horizon glow; border azimuth, lean; time; px per radian;
+    share of the stars kept; light on the border; width in px of a lit edge on the primary, on the side its sun is"""
     H, W = M.shape; R = math.pi / 180
     pa, pb, pr, tl = S[0] * R, S[1] * R, S[2] * R, S[3] * R
     cx, cy, cz = math.sin(pa) * math.cos(pb), math.cos(pa) * math.cos(pb), math.sin(pb)
@@ -29,11 +30,11 @@ def sky(M, T, F, K, Z, C, S):
             if el > .0 and abs(q) < 1.35:
                 pxr = 1 / (S[11] * wd); s = math.log(max(el, 1e-3)) * 7.5 + .16 * math.sqrt(max(1 - q * q, 0.)); fr = s - math.floor(s); w = .10
                 rail = abs(abs(q) - 1) < max(.05, .8 * pxr); s2 = math.log(max(el, 1e-3)) * 7.5 - .16 * math.sqrt(max(1 - q * q, 0.)); f2 = s2 - math.floor(s2)
-                if rail or (abs(q) < 1 and fr < w): M[j, i] = RAIL; T[j, i] = .25 + .75 * clamp(el * 2.2, 0., 1.); F[j, i] = el * 900
-                elif abs(q) < 1 and f2 < w * .6: M[j, i] = RAIL; T[j, i] = .12; F[j, i] = el * 900
+                if rail or (abs(q) < 1 and fr < w): M[j, i] = RAIL; T[j, i] = (.25 + .75 * clamp(el * 2.2, 0., 1.)) * S[13]; F[j, i] = el * 900
+                elif abs(q) < 1 and f2 < w * .6: M[j, i] = RAIL; T[j, i] = .12 * S[13]; F[j, i] = el * 900
             # stars, thinning into the haze
             g = 46.; gi, gj = math.floor(az * g), math.floor(el * g); r1 = h2(gi, gj)
-            if r1 > .52 and M[j, i] == SKY:
+            if r1 > .52 and M[j, i] == SKY and h2(gi + 11, gj + 2) < S[12]:
                 ex = (gi + .2 + .6 * h2(gi + 7, gj)) / g; ey = (gj + .2 + .6 * h2(gi, gj + 9)) / g; big = h2(gi + 3, gj + 5)
                 rr = (.7 + 1.5 * big ** 6) / 1000; dd = math.hypot((az - ex) * math.cos(el), el - ey)
                 if dd < rr and el > .10 + .2 * h2(gi, gj + 1): M[j, i] = STARB if big > .8 else STAR; T[j, i] = 1.
@@ -48,3 +49,6 @@ def sky(M, T, F, K, Z, C, S):
                 lit = max(u * S[4] + v * S[5] + w2 * S[6], 0.); M[j, i] = PRIMARY
                 T[j, i] = clamp(.02 + lit ** .75 * (.45 + .75 * band), 0., 1.); F[j, i] = lat * 75
                 K[j, i] = -1
+                if S[14] > 0:
+                    q = math.sqrt(u * u + v * v); e = (1 - q) * pr * S[11]; side = (u * S[4] + v * S[5]) / (q * math.sqrt(S[4] * S[4] + S[5] * S[5]) + 1e-9)
+                    if side > 0 and e < S[14] * side ** .5: M[j, i] = STARB; T[j, i] = 1.

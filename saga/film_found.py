@@ -21,7 +21,7 @@ MOON = light(0, (-.62, .55, .42), .85, -1)
 def lamp(s, p, r=1.3): return light(1, (0, -.70, .535 - .02 * (1 - s)), p * s, 15, r, skip=17, near=.24)
 WIDE = dict(az=16, alt=9, r=17, baz=37)
 
-# at, what happens, whose light, lamp / threat / she faces (screen sides), sound, the viewer now knows. Written AFTER the film, which is the fault it is here to show.
+# at, what happens, whose light, lamp / the other thing / she faces (screen sides), sound, the viewer now knows. Written AFTER the film, which is the fault it is here to show.
 BOARD = [
     (0.0, 'A row of ribs on a waste. Under them one small lit figure. Slow push.', 'F, one point', 'right / none / right', 'wind; the low bell', 'someone keeps a light where there is nothing else'),
     (7.0, 'Nearer. A white beam comes in behind her.', 'F on her, A arriving', 'right / LEFT / right', 'the beam hums in at 8.0', 'something is searching, and it is behind her'),

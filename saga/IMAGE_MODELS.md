@@ -1,8 +1,8 @@
 # Image models, for looking at (December 2026)
 
 What the current image generators are, what they cost, and how to put a question to one. How they fit our method is `STORYBOARD.md`; read that
-first. **Nothing they make goes into a film.** Compiled 21 December 2026 from vendor pages and published tests. **We have generated nothing
-ourselves**, so every remark about behaviour is somebody else's, and several testers sell a competing tool. This page will date quickly: re-read prices
+first. **Nothing they make goes into a film.** Compiled 21 December 2026 from vendor pages and published tests. The tables are other people's
+claims, and several testers sell a competing tool. **What we have seen ourselves is in "What happened when we asked".** This page will date quickly: re-read prices
 and names before spending.
 
 ## The two you asked about
@@ -42,7 +42,8 @@ registers (4 to 7, D, F), because plain nearest-colour turned desert sand into t
 after; the blow is drawn in code. Do not try to talk a filter round.
 
 **Privacy.** Google does not train on paid API use, and does on unpaid AI Studio use. OpenAI's consumer terms allow training unless opted out. Nothing unreleased
-goes to a service that trains on it unless Ellie says so. **OpenArt's data terms have not been read:** do that before sending it anything.
+goes to a service that trains on it unless Ellie says so. **OpenArt's terms**, read 21 December: creations are private by default, it claims no ownership of output, and
+prompts and references go to the model makers under contracts that "limit their use". They do not say whether anyone trains on uploads, or how long references are kept. So: grey blockouts of a design already published, yes; anything unreleased, ask Ellie.
 
 ## Which one for which question
 
@@ -56,7 +57,7 @@ goes to a service that trains on it unless Ellie says so. **OpenArt's data terms
 
 ## Asking well
 
-Every pattern below is adapted from a published guide or test. **The wording is ours and none of it has been run.**
+Every pattern below is adapted from a published guide or test. Patterns 1 to 4, 6, 7 and 8 have now been run on six frames; the rest have not.
 
 1. **Send the grey, never the engraving.** Lines read as texture, and the model will copy them or fight them.
 2. **Say what the picture is, then what may change.** "Image 1 is a grey blocking render. It is the only source of truth for camera, crop, horizon and every silhouette. Do not reframe, recentre or zoom."
@@ -68,6 +69,25 @@ Every pattern below is adapted from a published guide or test. **The wording is 
 8. **Send and ask for the same shape.** A different ratio re-lays the scene.
 9. **No living artist's name, no living person's likeness.** Old prints by role instead: "Image 2: how light is cut only. Do not copy its objects."
 10. **Two steps at most from the original.** Repeated edits drift. Go back to the grey frame and ask again.
+
+## What happened when we asked (21 December, seventeen pictures)
+
+Six shadowless greys (`board.ask`), one line each to say with light, two models, one retry where the outlines failed. Prompts and hashes: `trial/README.md`.
+
+| | Nano Banana 3 | GPT Image 2.6 |
+|---|---|---|
+| kept every outline, first go | **6 of 6**, near enough traced | 3 of 6: it repainted a hat, a face and a cloak |
+| failed our check anyway | 2: it opened her eyes wide and turned them on us; it gave her a hand | |
+| after one retry naming what had moved | both passed | all three passed |
+| kept to three flat tones | loosely; it likes to cut marks, and once printed in brown | strictly |
+| refused | none | none |
+
+- **It cost 601 credits, not the 574 quoted.** The difference is what nine GPT pictures at 33 instead of 30 would come to; probably because the quote left out the picture we sent. Allow a tenth over.
+- **Name the outlines that matter and they hold.** "Trace it: above all the lower edge of the brim, the width of the face, the horizon." Put this in the first prompt, not the second.
+- **Say how open the eyes are and where they look,** or they will be opened and pointed at the lens.
+- **Both made her handsome.** The sculpted nose was tidied, the jaw squared, ten years removed, even when told not to. Never ask one for her face; we had said so already.
+- **Our grey misled one of them.** The strip of far ground just under the skyline comes out dark, and GPT took its lower edge for the horizon.
+- **Describe the sky every time.** The one prompt that did not say it was dark got a white one.
 
 ## Calling one from a script
 

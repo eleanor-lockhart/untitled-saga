@@ -11,6 +11,7 @@ NAMES = ['hx', 'hy', 'hz', 'yaw', 'pitch', 'scale', 'open', 'gx', 'gz', 'lx', 'l
 IX = {n: i for i, n in enumerate(NAMES)}
 REST = dict(hx=0, hy=.0, hz=1.12, yaw=180, pitch=8, scale=.135, open=.55, gx=0, gz=0, lx=.0, ly=-.70, lz=.42, shut=1, hand=0, hax=0, hay=0, haz=0,
             bx=0, by=.10, byaw=180, witch=1, ribs=1, land=1, roll=0, jaw=0, curl=0, far=0)
+FARS = ((-11., 26.), (31., 34.), (-22., 48.), (62., 74.), (-24., 88.))                                    # where the other lamps are
 def pose(**k):
     d = dict(REST); d.update(k); p = np.array([d[n] for n in NAMES], np.float64)
     for n in ('yaw', 'pitch', 'byaw', 'roll', 'gx', 'gz'): p[IX[n]] *= math.pi / 180
@@ -202,7 +203,7 @@ def scene(x, y, z, P):
                 if q * .8 < d: d = q * .8; m = 13
     if P[26] > 0:                                                                                              # the others
         for k in range(5):
-            fx, fy = ((-11., 26.), (31., 34.), (-22., 48.), (62., 74.), (-24., 88.))[k]
+            fx, fy = FARS[k]
             if P[26] > k:
                 q = ln(x - fx, y - fy, z - .35 - fy * .004) - (.06 + fy * .0024)
                 if q < d: d = q; m = 26

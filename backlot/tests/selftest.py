@@ -138,3 +138,13 @@ assert (_ia != _dp.HOLE).all() and (_ia == _ib).all() and 100 < (_ia == 9).sum()
 _rod = _cv.Carving((-.1, -.1, 0), (.1, .1, 1)); _rod.limb((0, 0, .05), (0, 0, .95), .01, .01, 9); _g = _dp.gbuffer([_rod.block('rod', (0, 0, 0))], _cam4)
 assert _g['hit'].sum() > 50 and _dp.lighting(_g, [_dp.Light(_cam4.eye, 1.5, 6, shadow=False)], ambient=.05)[_g['hit']].mean() > .4, 'a rod one cube thick, lit from where it is seen, should be lit (it has no shape round it to face any other way)'
 print('carve: a carved thing is solid, round, unbroken, lit a cube at a time, and turns with its paint')
+
+# the cold reader's pack: text is lines and not letters, and the clock in the captions has to be said
+from backlot import reader as _rd
+import tempfile as _tf
+from pathlib import Path as _P
+_q = _P(_tf.mkdtemp()) / 'pack'; _rd._protocol(_q, 'She waits.\nThe lamp goes out.', ['Who?', 'Why?'])
+_dir = _P(str(_q) + '_director'); assert '2. The lamp goes out.' in (_dir / 'INTENT.md').read_text() and '2. Why?' in (_dir / 'QUESTIONS.txt').read_text(), 'a string of intent should be split into lines'
+try: _rd.pack_film(_q); raise SystemExit('pack_film should refuse to guess a frame rate')
+except ValueError: pass
+print('reader: the sealed questions are whole, and the frame rate has to be said')

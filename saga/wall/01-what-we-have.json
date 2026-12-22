@@ -1,0 +1,91 @@
+{
+ "title": "What we already have",
+ "ask": "What should a saga film learn from?",
+ "note": "Twelve of our own pictures, no image generator in any of them. Judge each as if it were a frame from the next film. Killing one here only means \"not for the saga\".",
+ "pics": [
+  {
+   "src": "saga/demos/the_pastor.png",
+   "name": "The Pastor",
+   "maker": "Code, for the saga: engraved lines in sixteen colours. December 2026.",
+   "alt": "A preacher stands in a boat in a swamp, a blazing round light behind his head",
+   "made": "code"
+  },
+  {
+   "src": "saga/demos/the_keeper.png",
+   "name": "The Keeper",
+   "maker": "Code, for the saga: the witch by her own lamp. December 2026.",
+   "alt": "Close view of a green-skinned witch in a wide hat, lit from below",
+   "made": "code"
+  },
+  {
+   "src": "styles/hex/kaledathela/west_wastes.png",
+   "name": "West wastes",
+   "maker": "Code, in the Hex style: Kaledathela as a flat pixel diagram.",
+   "alt": "A night desert with a huge planet, a pumpjack, a road and a glowing cellar",
+   "made": "code"
+  },
+  {
+   "src": "styles/hex/kaledathela/raid_tableau.png",
+   "name": "Reliquary raid",
+   "maker": "Code, in the Hex style: a fight staged like a side-on game.",
+   "alt": "Small figures fight among stone columns under a rib arch",
+   "made": "code"
+  },
+  {
+   "src": "styles/hex/keepalive/keepalive_poster.png",
+   "name": "Keepalive",
+   "maker": "Code, in the Hex style: a 3D place seen through sixteen colours.",
+   "alt": "A lighthouse across dark water with a telescope on a tripod in front",
+   "made": "code"
+  },
+  {
+   "src": "styles/paperlight/works/lookout_still.png",
+   "name": "Lookout",
+   "maker": "Code, in the Paperlight style: cut paper lit from behind.",
+   "alt": "A fire lookout tower with a lit cabin in falling snow",
+   "made": "code"
+  },
+  {
+   "src": "styles/lit-window/prints/p1_last_boat_v2.png",
+   "name": "Last boat, rain",
+   "maker": "Code, in the Lit Window style: a woodblock-like print.",
+   "alt": "A heron on a piling watches a lit ferry cross in the rain",
+   "made": "code"
+  },
+  {
+   "src": "styles/lit-window/prints/p3_full_moon_v2.png",
+   "name": "Full moon over the sound",
+   "maker": "Code, in the Lit Window style: a woodblock-like print.",
+   "alt": "An orca leaps toward a machine standing in front of the moon",
+   "made": "code"
+  },
+  {
+   "src": "world/night-service/places/ebb-landing/two_lenses_poster.png",
+   "name": "Two lenses",
+   "maker": "Code, for Night Service: silhouettes with one lit window in each.",
+   "alt": "Silhouetted figures walk along a pier across a large white light",
+   "made": "code"
+  },
+  {
+   "src": "gallery/house/mac_trapdoor.png",
+   "name": "Trapdoor",
+   "maker": "Code, within early Macintosh limits: black and white dots only.",
+   "alt": "A black and white cellar pantry with an open trapdoor and stairs going down",
+   "made": "code"
+  },
+  {
+   "src": "gallery/studio/aurora_16bit.png",
+   "name": "Aurora",
+   "maker": "Code, painted with the full studio tools and reduced to 16-bit colour.",
+   "alt": "A green aurora over a lake, a cabin, and a person with a dog",
+   "made": "code"
+  },
+  {
+   "src": "gallery/lighthouse.png",
+   "name": "Lighthouse",
+   "maker": "Code, within VGA limits: 1980s computer colours.",
+   "alt": "A red and white lighthouse on a cliff at sunset",
+   "made": "code"
+  }
+ ]
+}
