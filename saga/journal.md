@@ -124,3 +124,12 @@ had stolen from, was killed ("too robot-y"); and of the lamp going round she too
 - **Generators against ours, round 2:** people, theirs (the base and the pose); the field, ours (three kept, two stolen from, none killed, against two kept and one killed); the tunnel, even (two kept each). Over both rounds they find *faces and postures* we do not, and we find *how a thing works*. Our one killed tunnel and
   theirs died of the same fault, which was the colour in the brief.
 
+
+## Entry 6. Lines that swap places (22 December)
+
+A film in progress had two shots that were right in every still and wrong when they moved. In both, ruled lines moved by about half their own spacing from one frame to the next. Such a line has no direction: the stripes swap places twelve times a second, and the eye gets a shimmer.
+`flash.py` passed both, because the average brightness never changes, and a strip of stills cannot show it at all. What showed it was one line of pixels laid out through time: honest motion draws slants, buzz draws a checkerboard. That is `buzz.py` now, with a test.
+
+- **The cure is not blur and not slower.** The ruling stands still on the page and the thing moves under it. `STYLE.md` rule 2 said lines are fixed to the thing; that holds for a face and fails for a big flat plane in a fast travel. The exception is in the rule.
+- **Lit hems are hooks.** At full size a sleeve hanging in the dark was only its lit edge, and it read as a small hook. A hand that holds a lamp also keeps the lamp's light off what hangs below the hand.
+- Both were found after the film was "finished", by looking at every shot at full size. Sheets of small frames had been passed four times.

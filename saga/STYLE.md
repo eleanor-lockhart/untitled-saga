@@ -11,7 +11,9 @@ Version 0.1, from one film (`demos/found.mp4`) and three plates. Everything in `
    point is one register or the other; only a line's edge is smoothed. (`burin.engrave`)
 2. **The line belongs to the form.** Skin is cut across the head, cloth round the body, the ground in rings about the
    lamp, a trunk up its length. Lines are fixed to the thing, so they do not crawl; when they would crowd with distance
-   every second one dies away.
+   every second one dies away. **One exception:** a line that moves by about half its own spacing a frame
+   buzzes (a fast travel over a ruled plane, a shaft swung by its lamp). There the ruling stands still on the page and
+   the thing moves under it. (`buzz.py`)
 3. **The last step belongs to the light.** A thing is lit in its own registers and only its brightest step takes the
    light's: F by a kept lamp, A by a searchlight. So the frame always says whose light you are standing in.
 4. **Her eyes are her own.** Register 7 whoever is lighting her, and in the dark they are what is left.
@@ -35,6 +37,7 @@ Version 0.1, from one film (`demos/found.mp4`) and three plates. Everything in `
 | `coven.py` | the witch, her hand, the lantern, the nave of ribs, the waste; `pose(...)` is every number that moves |
 | `board.py` | planning: the film moving in its own light with no line cut (`rough`), its colour strip, the plan from above, the page. See `STORYBOARD.md` |
 | `press.py` | `shot(cam, pose, lights, ...)`: one frame |
+| `flash.py`, `buzz.py` | what stills cannot show: a film that flashes, and lines that swap places. Run both on every cut |
 | `film_found.py`, `score_found.py`, `render.sh` | *Found*: `saga/render.sh film_found.py [--small]` |
 | `plates_witch.py`, `plate_pastor.py` | the plates |
 
