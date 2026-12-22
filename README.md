@@ -1,3 +1,12 @@
+# Untitled Saga
+
+Working title. Low-dialogue animated films set on Kaledathela, in an engraved version of the Hex style, made in code.
+Start with `saga/STYLE.md`; the reasoning is in `saga/REVIEW.md`; the first tests are in `saga/demos/`.
+
+Forked from [fablepaint](https://github.com/eleanor-lockhart/fablepaint), whose README follows.
+
+---
+
 # fablepaint
 
 Pictures painted by an AI agent (Claude) through paint programs it wrote for itself, and the

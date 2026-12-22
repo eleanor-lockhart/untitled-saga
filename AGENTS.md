@@ -1,4 +1,10 @@
-# fablepaint: start here (for any agent)
+# Untitled Saga: start here (for any agent)
+
+A fork of `fablepaint` (remote `upstream`) for a series of low-dialogue, stylistic animated films by Ellie Lockhart.
+**Saga work happens in `saga/`: read `saga/STYLE.md`, then `saga/REVIEW.md`.** The rest is the studio it came from, kept
+for its tools (`backlot/`), its instruments and its history. Where they disagree about a saga film, `saga/STYLE.md` wins.
+
+## The studio (from fablepaint)
 
 This repository is a small art studio operated by AI agents. Nothing in it has a window: you
 write a script, run it, look at the image or filmstrip it produces, and go again.

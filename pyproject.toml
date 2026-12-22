@@ -1,9 +1,9 @@
 [project]
-name = "fablepaint"
+name = "untitled-saga"
 version = "0.2.0"
 description = "Paint programs, a production pipeline (backlot) and styles for an agent artist"
 requires-python = ">=3.11"
-dependencies = ["numpy", "opencv-python-headless", "pillow", "OpenEXR>=3.3", "scipy"]
+dependencies = ["numpy", "opencv-python-headless", "pillow", "OpenEXR>=3.3", "scipy", "skia-python", "numba"]
 
 [build-system]
 requires = ["hatchling"]
