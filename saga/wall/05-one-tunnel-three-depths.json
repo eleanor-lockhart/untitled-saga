@@ -1,0 +1,72 @@
+{
+ "title": "One tunnel, three depths",
+ "ask": "Is it one place, and does it get worse as you go in?",
+ "note": "Colour is how deep you are: pale near the way in, then violet, then red. They all move when you open them. Start with picture 3, which goes through all three in one shot. These need not compete, so keep as many depths as work.",
+ "pics": [
+  {
+   "src": "out/designs2/depths_4.png",
+   "name": "The Fall",
+   "maker": "Ours, in code. All three depths in one shot, from the lamp coming on to the lamp going out. Weakest: the tug hangs still and only the place moves.",
+   "alt": "A small tug with a lamp falls through pale rings, then violet, then red, towards a black disc",
+   "made": "code",
+   "clip": "out/designs2/depths_4.mp4"
+  },
+  {
+   "src": "out/designs2/depths_1.png",
+   "name": "Near the edge",
+   "maker": "Ours, in code. Pale, worn and orderly, going down round a bend. Weakest: only the tug tells you how big it is.",
+   "alt": "Pale grey and indigo rings curving down into the dark, a small tug lighting the wall",
+   "made": "code",
+   "clip": "out/designs2/depths_1.mp4"
+  },
+  {
+   "src": "out/designs2/depths_2.png",
+   "name": "Halfway",
+   "maker": "Ours, in code. The rings have lost their common middle and some turn against the others. Weakest: the upright rows can look like gear teeth.",
+   "alt": "Violet rings with broken rows of upright shapes, no longer sharing one centre, a small tug lighting the wall",
+   "made": "code",
+   "clip": "out/designs2/depths_2.mp4"
+  },
+  {
+   "src": "out/designs2/depths_3.png",
+   "name": "Deep in",
+   "maker": "Ours, in code. Watch the lamplight on the wall: it moves before the lamp does. If that looks like a mistake and not a warning, say so. Weakest: the red is really a pink.",
+   "alt": "Red and orange arcs spiralling out of darkness round a flat black disc with a thin burning edge",
+   "made": "code",
+   "clip": "out/designs2/depths_3.mp4"
+  },
+  {
+   "src": "saga/boards/round2/gen/d_pale.png",
+   "name": "Bone and slate",
+   "maker": "Made from the Black Sun: the same place, much nearer the way in. Veo 3.1 was told to let the rings sink; it slid pieces of wall over each other.",
+   "alt": "Wide cream, grey and indigo rings curving down to a soft dark middle, a small tug casting light on one",
+   "made": "generated",
+   "model": "GPT Image 2.6 Sunburst",
+   "prompt": "Image 1 is a frame from deep inside an enormous tunnel in an animated film. Draw another frame of the same place, by the same hand, much nearer to the way in.\n\nHere it is calm and orderly and still immense: wide pale bands, bone white and slate grey and deep indigo, ring behind ring, curving gently away to a soft dark middle with no burning edge. The bands were made, by somebody, a very long time ago: here and there a seam, a worn place, a repair. No red anywhere yet and almost no violet. It is eerie because it is so quiet.\n\nOne very small old cargo tug carrying one container, a black silhouette with a single warm lamp that lights a patch of the nearest band.\n\nNo stars, no streaks, no lightning, no bright exit. Woodcut in flat inks with engraved lines at the edges of the bands. No lettering, no symbols, no border.",
+   "date": "2026-12-21",
+   "clip": "saga/boards/round2/gen/d_pale.mp4"
+  },
+  {
+   "src": "saga/boards/round2/gen/d_violet.png",
+   "name": "The loose ring",
+   "maker": "Made from the Black Sun and the Maelstrom: halfway in. Veo 3.1 was told to turn the rings; one lifted out of the wall and drifted away. Nobody asked for that.",
+   "alt": "Engraved violet and black rings with blue at the edges and dull red far below, a small tug lighting the wall",
+   "made": "generated",
+   "model": "GPT Image 2.6 Sunburst",
+   "prompt": "Image 1 is a frame from deep inside an enormous tunnel in an animated film; image 2 shows other work by the same makers. Draw a frame from halfway in.\n\nEverything is violet and black here, with a little blue at the edges and the first dull red a long way down. The rings no longer agree: they have drifted apart, so that there seem to be two middles, one inside the other, and the seams between the panels do not meet. It is mesmerizing rather than broken, as if two great wheels were turning slowly at different speeds.\n\nOne very small old cargo tug carrying one container, a black silhouette with a single warm lamp that lights a patch of the wall beside it.\n\nNo stars, no streaks, no lightning, no bright exit. Woodcut in flat inks with engraved lines at the edges of the bands. A few enormous shapes. No lettering, no symbols, no border.",
+   "date": "2026-12-21",
+   "clip": "saga/boards/round2/gen/d_violet.mp4"
+  },
+  {
+   "src": "saga/boards/round1/gen/tunnel_blacksun.png",
+   "clip": "saga/boards/round1/gen/tunnel_blacksun.mp4",
+   "name": "The Black Sun again",
+   "maker": "Your pick from round 1, hung here as the deep end of the other two.",
+   "alt": "Black, cream, violet and red bands sinking towards a black sun with a burning rim",
+   "made": "generated",
+   "model": "GPT Image 2.6 Sunburst",
+   "prompt": "A wide frame from an animated science fiction film: a place outside ordinary space, through which ships travel faster than light. The whole picture is hard-edged concentric bands, like a 1960s op art print, that curve inward and downward and seem to swell and move: black and bone white at the edges of the picture, then black and violet, then black and deep red as they go down toward a centre which is a plain flat black sun with a thin burning rim. It hurts slightly to look at. One small cargo ship hangs in front of the bands, a clean black silhouette, very small, with a single small warm lamp at its front, heading for the black sun. Its size makes the bands the size of planets.\n\nIt should be recognisable as the place where a film goes when a ship makes the jump, and then feel like the end of the world, calm and enormous, with the fear of deep open water.\n\nThere are no stars anywhere, no streaks of starlight, no lightning, no bright white exit.\n\nDrawn as a woodcut in flat inks with engraved lines at the edges of the bands. Geometric, strict and repetitive. Very few shapes. No lettering, no symbols, no border.",
+   "date": "2026-12-21"
+  }
+ ]
+}

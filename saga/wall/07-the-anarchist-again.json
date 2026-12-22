@@ -1,0 +1,72 @@
+{
+ "title": "The Anarchist, second pass",
+ "ask": "Is one of these them?",
+ "note": "Eight versions of the gas mask you picked, all slimmer, in work clothes, with eyes behind the lenses. Mix freely: \"this mask, that coat\" is a complete answer.",
+ "pics": [
+  {
+   "src": "out/designs2/anarchist_1.png",
+   "name": "The straight answer",
+   "maker": "Ours, in code. Your pick, rounder and with the armour gone: patched trousers, one orange sleeve, eyes that show where the light gets in. Weakest: the orange grille can read as gritted teeth.",
+   "alt": "A slim figure in loose grey work clothes with one orange sleeve; a white-browed respirator with round lenses, one eye lit behind the glass",
+   "made": "code"
+  },
+  {
+   "src": "out/designs2/anarchist_2.png",
+   "name": "The gentlest",
+   "maker": "Ours, in code. One smooth shell and one wide window, so both eyes show at once. Weakest: nearly a helmet, and the scarf sinks into the smock like a bib.",
+   "alt": "A slim figure with an orange scarf; a smooth pale mask with a single wide window and both eyes showing",
+   "made": "code"
+  },
+  {
+   "src": "out/designs2/anarchist_3.png",
+   "name": "The defiant one",
+   "maker": "Ours, in code. Hands on hips, sleeves off, jacket tied round the waist: told to move, and not moving. Weakest: the tied jacket hangs like a loincloth.",
+   "alt": "A slim figure with hands on hips and an orange jacket tied at the waist, chin up, in a round-lensed respirator",
+   "made": "code"
+  },
+  {
+   "src": "out/designs2/anarchist_4.png",
+   "name": "The big coat",
+   "maker": "Ours, in code. A coat made for somebody larger, in the one loud colour the yard owns. Weakest: the free hand is a lump.",
+   "alt": "A slim figure in an oversized open orange coat and a round-lensed respirator",
+   "made": "code"
+  },
+  {
+   "src": "out/designs2/anarchist_5.png",
+   "name": "Alone at the window",
+   "maker": "Ours, in code. The acting test: can they be sad with their face covered? The same person and coat, with nobody looking. Weakest: the folded hands have no fingers.",
+   "alt": "A figure in an orange coat curled up in a huge round window, looking out at a few stars",
+   "made": "code"
+  },
+  {
+   "src": "saga/boards/round2/gen/a_slim.png",
+   "name": "The stitched brow",
+   "maker": "Made from two of your picks: the gas mask, and the clothes from the one-slot face.",
+   "alt": "A figure in a knitted cap and stitched pale mask with brown eyes behind round lenses, one orange sleeve",
+   "made": "generated",
+   "model": "GPT Image 2.6 Sunburst",
+   "prompt": "A character design sheet in the same layout as both images: one full standing figure at the left, a large head-and-shoulders view of the same person at the right, plain dark backdrop.\n\nFrom image 1 take only the respirator: bone-white upper plate, two round lenses set wide, dark muzzle, short orange snout with a slotted grille, a round filter on each cheek with ribbed hoses running back. Make it gentler and plainer: rounder, fewer straps and bolts, worn smooth and repaired, a breathing tool somebody has owned for years, with nothing of a skull or a soldier in it.\n\nFrom image 2 take only the build and the clothes: tall, slim, narrow-shouldered, neither a man nor a woman to look at; loose worn work clothes, wide trousers, a soft high collar, one orange sleeve and an orange cloth at the waist; one hand in a pocket, weight on one leg.\n\nRemove completely: the armoured vest, thigh straps, pouches, holsters.\n\nIn the large view a little warm light reaches the round lenses, and behind the glass there are two tired, guarded human eyes looking at something off to one side.\n\nWood engraving in a few flat inks: near-black, deep indigo, slate grey, bone white, burnt orange. No lettering, no symbols, no border.",
+   "date": "2026-12-21"
+  },
+  {
+   "src": "saga/boards/round2/gen/a_scarf.jpg",
+   "name": "The scarf",
+   "maker": "Your gas mask, asked for in a long coat, with hair showing and clear lenses.",
+   "alt": "A figure with untidy dark hair, a white mask with large clear lenses, a grey coat and a big orange scarf",
+   "made": "generated",
+   "model": "Nano Banana 3",
+   "prompt": "Redraw this character sheet, same layout, same engraved style, same mask family, with these changes and no others.\n\nThe person is much slimmer and lighter in build: narrow shoulders, long neck, long limbs, neither masculine nor feminine. The armoured vest, thigh straps and pouches are gone. Instead they wear a long loose grey work coat, patched at the elbow, hanging open over a dark shirt and wide trousers, with a big orange scarf wound round the neck and falling down the front.\n\nThe mask keeps its white upper plate, round lenses, dark muzzle and orange snout, but it is simpler and rounder, half the straps, no rivets, only one filter, on the left cheek. The lenses are larger and clear enough that both eyes can be seen behind them, calm and sad, looking down and away. Short untidy dark hair shows above the straps.\n\nThey stand with their hands in their coat pockets and their weight on one leg, as if they have been told to move and are not going to. No lettering, no symbols.",
+   "date": "2026-12-21"
+  },
+  {
+   "src": "saga/boards/round2/gen/a_window.png",
+   "name": "A hand on the glass",
+   "maker": "The same acting test, from the same two picks.",
+   "alt": "A masked figure seen from the side at a large dark window, one bare hand on the glass, stars outside",
+   "made": "generated",
+   "model": "GPT Image 2.6 Sunburst",
+   "prompt": "A wide frame from an animated film. A dockworker stands alone at a huge plain window in a space station at the start of a shift, seen from the side and a little behind, looking out at black space full of small stars. They have had bad news and are not showing it to anybody: the head is a little low, the shoulders are held, one bare hand rests flat on the glass, the other is closed at their side.\n\nThey wear the respirator from image 1, made plainer and gentler (bone-white upper plate, round lenses, dark muzzle, short orange snout), and the build and loose clothes of the person in image 2: tall, slim, neither a man nor a woman to look at, wide trousers, soft collar, one orange sleeve. The lenses catch a little starlight and one eye can be seen behind the glass.\n\nVery few large shapes: the window, the figure, the dark room. One cold light, from outside. Most of the picture is empty.\n\nWood engraving in a few flat inks: near-black, deep indigo, slate grey, bone white, burnt orange. No lettering, no symbols, no border.",
+   "date": "2026-12-21"
+  }
+ ]
+}

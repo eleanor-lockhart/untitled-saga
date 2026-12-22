@@ -49,7 +49,7 @@ notes on spots; then picks the one she would take, says what the next round shou
 - **A winner becomes a written brief**, and the thing is then built from nothing in code. If the winner came from a generator, the credits of any film that uses it say so.
 - **The witch stays off the wall** as a design; she is settled, and both models kept making her handsomer.
 
-A picture on the wall may move (`clip` in the board's json: a silent loop, eight seconds or so). Before a loop goes up, measure two things: that the last frame meets the first, and that nothing flashes more than three times a second.
+A picture on the wall may move (`clip` in the board's json: a silent loop, eight seconds or so). Before a loop goes up, measure two things: that the last frame meets the first, and that it does not flash (`saga/flash.py`, which looks patch by patch: an average hides it). Names are hidden until she finishes, so a board's note points at a picture by its number.
 Do not make her judge the same design twice, still and moving. If the designs need not compete, say so on the board and ask where each belongs.
 
 ## Where a generator comes in

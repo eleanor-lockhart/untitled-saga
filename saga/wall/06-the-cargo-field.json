@@ -1,0 +1,73 @@
+{
+ "title": "The cargo field and the tug",
+ "ask": "Is this where the family works?",
+ "note": "Eight pictures of cargo left floating in open space and the tug that goes and gets it. If you like the tug in one and the containers in another, steal both.",
+ "pics": [
+  {
+   "src": "out/designs2/field_loop.png",
+   "name": "The rounds",
+   "maker": "Ours, in code. Going down a lane in the dark and reading each container by lamplight. Weakest: the containers passing behind muddy the tug's lower edge.",
+   "alt": "A dark tug with two lit windows sweeps its lamp from one floating container to the next",
+   "made": "code",
+   "clip": "out/designs2/field_loop.mp4"
+  },
+  {
+   "src": "out/designs2/field_1.png",
+   "name": "The rows",
+   "maker": "Ours, in code. Every row is an orbit: things left on the same orbit stay where you put them. Weakest: the planet came out violet, not dry gold.",
+   "alt": "Long rows of floating containers going over the edge of a dim planet, one small tug shining a lamp on one of them",
+   "made": "code"
+  },
+  {
+   "src": "out/designs2/field_2.png",
+   "name": "The taking",
+   "maker": "Ours, in code. Every container has a grip at each end, so what is between them can be any shape. Weakest: in full sun the lamp hardly matters.",
+   "alt": "A stubby tug with two orange windows holds an orange container by both ends",
+   "made": "code"
+  },
+  {
+   "src": "out/designs2/field_3.png",
+   "name": "The making-up",
+   "maker": "Ours, in code. A train being put together by beams that clamp round it and stand on nothing. Weakest: the tail is a thicket.",
+   "alt": "A slanting train of containers behind a blunt cab, with two orange lattice beams clamped round it at different angles",
+   "made": "code"
+  },
+  {
+   "src": "out/designs2/field_4.png",
+   "name": "Where a tug sleeps",
+   "maker": "Ours, in code. In the row, in the gap left by the one it took, with its lamp left on. Weakest: on its side, the tug takes a moment to read.",
+   "alt": "A tug floating on its side in a row of containers, arms adrift, its lamp shining on the next one",
+   "made": "code"
+  },
+  {
+   "src": "saga/boards/round2/gen/f_field.png",
+   "name": "The herd",
+   "maker": "Asked for a small family's field of several hundred, no two shapes alike.",
+   "alt": "Hundreds of faceted containers receding into black, one tug with a lamp lighting an orange drum",
+   "made": "generated",
+   "model": "GPT Image 2.6 Sunburst",
+   "prompt": "A wide frame from an animated science fiction film: a small shipping family's cargo field, in open space, far from anything. Several hundred cargo containers float free, each alone, in loose rows an easy flight apart, getting smaller and dimmer into the dark until they are only specks. They are not boxes from a seaport: there are stubby drums, round tanks in cages, faceted pods with grapple posts, each turned a slightly different way. Nothing holds them and nothing is under them: no platform, no crane, no station.\n\nOne very small old tug with a blunt face and two lit windows moves along a row with a single warm lamp shining on the container in front of it. Everything else is lit only by a distant sun from one side.\n\nVery far off, a planet: dim, vague, small, a soft smudge of dry gold with a pale edge. Orderly and lonely.\n\nWood engraving in a few flat inks: near-black, deep indigo, slate grey, bone white and burnt orange. Large areas of empty black. No lettering, no symbols, no border.",
+   "date": "2026-12-21"
+  },
+  {
+   "src": "saga/boards/round2/gen/f_tug.jpg",
+   "name": "The patched tug",
+   "maker": "Asked for a tug that is patient and likeable, with plates off other ships.",
+   "alt": "A boxy patched tug with two orange windows and jointed arms gripping an eight-sided container",
+   "made": "generated",
+   "model": "Nano Banana 3",
+   "prompt": "A frame from an animated science fiction film: a small space tug taking hold of a cargo container that floats free in open space.\n\nThe tug is old, heavy and plain, for a crew of one: a blunt slab-sided body like a big tool, a flat forehead with two lit orange windows close together, several hull plates from other ships, and two short thick folding arms underneath that are just closing on the grapple posts of a big faceted container twice its own size. One round warm lamp on a bracket lights the place where the grip meets the post. Small puffs from side thrusters. It is patient and likeable, not sleek, not a fighter, with no wings and no wheels.\n\nBehind it, a few more containers float in a loose row, dimmer and dimmer. No platform, no ground, no planet close by. The tug is tilted, because there is no up here.\n\nWood engraving in a few flat inks: near-black, deep indigo, slate grey, bone white and burnt orange. One hard white sun from the side, deep black shadow. No lettering, no symbols, no border.",
+   "date": "2026-12-21"
+  },
+  {
+   "src": "saga/boards/round2/gen/f_yard.png",
+   "name": "Three arms and no floor",
+   "maker": "Asked for a yard nobody could stand up in. It hung a container from a crane hook anyway.",
+   "alt": "Three truss arms reaching in different directions from a small lit hub, with a train of containers moored between them",
+   "made": "generated",
+   "model": "GPT Image 2.6 Sunburst",
+   "prompt": "A wide frame from an animated science fiction film: a small family's shipyard in open space, designed for a place where nothing falls down.\n\nThere is no floor, no dock, no deck and no up. Three long gantry arms of open truss reach out into empty black in quite different directions from one small knobbly hub with a few lit windows. Between them, held by nothing but thin mooring lines, hangs a long heavy plain cargo ship like a train: a blunt cab with two lit windows at the head and a string of mismatched containers being joined on behind it one at a time. Loose containers drift near the ends of the arms, waiting. A very small tug with one warm lamp is bringing the next one. The whole picture is turned at an angle, so that nobody could say which way is down.\n\nVery far away a dim, vague planet, a soft smudge of dry gold.\n\nWood engraving in a few flat inks: near-black, deep indigo, slate grey, bone white and burnt orange. One hard white sun from the side. Large areas of empty black. No lettering, no symbols, no border.",
+   "date": "2026-12-21"
+  }
+ ]
+}

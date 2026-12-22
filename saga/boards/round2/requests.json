@@ -1,0 +1,87 @@
+[
+ {
+  "file": "a_slim.png",
+  "model": "GPT Image 2.6 Sunburst",
+  "date": "2026-12-21",
+  "openart_history": "i27aDmLMFKCAVXunmwzz",
+  "sha256": "1c766da1b6efc2eb2edd11fba17f0e08e0d8ab10f80e66a4681067074dc27299",
+  "prompt": "A character design sheet in the same layout as both images: one full standing figure at the left, a large head-and-shoulders view of the same person at the right, plain dark backdrop.\n\nFrom image 1 take only the respirator: bone-white upper plate, two round lenses set wide, dark muzzle, short orange snout with a slotted grille, a round filter on each cheek with ribbed hoses running back. Make it gentler and plainer: rounder, fewer straps and bolts, worn smooth and repaired, a breathing tool somebody has owned for years, with nothing of a skull or a soldier in it.\n\nFrom image 2 take only the build and the clothes: tall, slim, narrow-shouldered, neither a man nor a woman to look at; loose worn work clothes, wide trousers, a soft high collar, one orange sleeve and an orange cloth at the waist; one hand in a pocket, weight on one leg.\n\nRemove completely: the armoured vest, thigh straps, pouches, holsters.\n\nIn the large view a little warm light reaches the round lenses, and behind the glass there are two tired, guarded human eyes looking at something off to one side.\n\nWood engraving in a few flat inks: near-black, deep indigo, slate grey, bone white, burnt orange. No lettering, no symbols, no border.",
+  "started_from": [
+   "round1 pilot_sd.png",
+   "round1 pilot_gp2.png"
+  ]
+ },
+ {
+  "file": "a_scarf.jpg",
+  "model": "Nano Banana 3",
+  "date": "2026-12-21",
+  "openart_history": "WSIbxIPjj4kkuUgNyUeM",
+  "sha256": "9ff11b1245b118afa3d0208a77d51086102cdcbbf3bc8824a873f17a26a78db8",
+  "prompt": "Redraw this character sheet, same layout, same engraved style, same mask family, with these changes and no others.\n\nThe person is much slimmer and lighter in build: narrow shoulders, long neck, long limbs, neither masculine nor feminine. The armoured vest, thigh straps and pouches are gone. Instead they wear a long loose grey work coat, patched at the elbow, hanging open over a dark shirt and wide trousers, with a big orange scarf wound round the neck and falling down the front.\n\nThe mask keeps its white upper plate, round lenses, dark muzzle and orange snout, but it is simpler and rounder, half the straps, no rivets, only one filter, on the left cheek. The lenses are larger and clear enough that both eyes can be seen behind them, calm and sad, looking down and away. Short untidy dark hair shows above the straps.\n\nThey stand with their hands in their coat pockets and their weight on one leg, as if they have been told to move and are not going to. No lettering, no symbols.",
+  "started_from": [
+   "round1 pilot_sd.png"
+  ]
+ },
+ {
+  "file": "a_window.png",
+  "model": "GPT Image 2.6 Sunburst",
+  "date": "2026-12-21",
+  "openart_history": "JMcbN1mn74UO6tnqbooT",
+  "sha256": "ab01cde4480892bef464ce000b9459b1ca01ea380f43f674e948385c1e5e7181",
+  "prompt": "A wide frame from an animated film. A dockworker stands alone at a huge plain window in a space station at the start of a shift, seen from the side and a little behind, looking out at black space full of small stars. They have had bad news and are not showing it to anybody: the head is a little low, the shoulders are held, one bare hand rests flat on the glass, the other is closed at their side.\n\nThey wear the respirator from image 1, made plainer and gentler (bone-white upper plate, round lenses, dark muzzle, short orange snout), and the build and loose clothes of the person in image 2: tall, slim, neither a man nor a woman to look at, wide trousers, soft collar, one orange sleeve. The lenses catch a little starlight and one eye can be seen behind the glass.\n\nVery few large shapes: the window, the figure, the dark room. One cold light, from outside. Most of the picture is empty.\n\nWood engraving in a few flat inks: near-black, deep indigo, slate grey, bone white, burnt orange. No lettering, no symbols, no border.",
+  "started_from": [
+   "round1 pilot_sd.png",
+   "round1 pilot_gp2.png"
+  ]
+ },
+ {
+  "file": "f_field.png",
+  "model": "GPT Image 2.6 Sunburst",
+  "date": "2026-12-21",
+  "openart_history": "ITohBkppR7MPiHzwUD6L",
+  "sha256": "d4683e27025139819d1489693b686e9439727b5990f328afeea438abe880535d",
+  "prompt": "A wide frame from an animated science fiction film: a small shipping family's cargo field, in open space, far from anything. Several hundred cargo containers float free, each alone, in loose rows an easy flight apart, getting smaller and dimmer into the dark until they are only specks. They are not boxes from a seaport: there are stubby drums, round tanks in cages, faceted pods with grapple posts, each turned a slightly different way. Nothing holds them and nothing is under them: no platform, no crane, no station.\n\nOne very small old tug with a blunt face and two lit windows moves along a row with a single warm lamp shining on the container in front of it. Everything else is lit only by a distant sun from one side.\n\nVery far off, a planet: dim, vague, small, a soft smudge of dry gold with a pale edge. Orderly and lonely.\n\nWood engraving in a few flat inks: near-black, deep indigo, slate grey, bone white and burnt orange. Large areas of empty black. No lettering, no symbols, no border.",
+  "started_from": []
+ },
+ {
+  "file": "f_tug.jpg",
+  "model": "Nano Banana 3",
+  "date": "2026-12-21",
+  "openart_history": "IbXm1e0b39MkkFC1tRVI",
+  "sha256": "2d156c49015c8973ce0ae4630b96afd8bbc6c90d2df44f5acf1d7d77c404a598",
+  "prompt": "A frame from an animated science fiction film: a small space tug taking hold of a cargo container that floats free in open space.\n\nThe tug is old, heavy and plain, for a crew of one: a blunt slab-sided body like a big tool, a flat forehead with two lit orange windows close together, several hull plates from other ships, and two short thick folding arms underneath that are just closing on the grapple posts of a big faceted container twice its own size. One round warm lamp on a bracket lights the place where the grip meets the post. Small puffs from side thrusters. It is patient and likeable, not sleek, not a fighter, with no wings and no wheels.\n\nBehind it, a few more containers float in a loose row, dimmer and dimmer. No platform, no ground, no planet close by. The tug is tilted, because there is no up here.\n\nWood engraving in a few flat inks: near-black, deep indigo, slate grey, bone white and burnt orange. One hard white sun from the side, deep black shadow. No lettering, no symbols, no border.",
+  "started_from": []
+ },
+ {
+  "file": "f_yard.png",
+  "model": "GPT Image 2.6 Sunburst",
+  "date": "2026-12-21",
+  "openart_history": "iaLGcMRfW1jduchbDPGP",
+  "sha256": "fdc9baf4558bce9f61130b3059fda2f89c1b05e5dd22bba382c8fc59f6563b51",
+  "prompt": "A wide frame from an animated science fiction film: a small family's shipyard in open space, designed for a place where nothing falls down.\n\nThere is no floor, no dock, no deck and no up. Three long gantry arms of open truss reach out into empty black in quite different directions from one small knobbly hub with a few lit windows. Between them, held by nothing but thin mooring lines, hangs a long heavy plain cargo ship like a train: a blunt cab with two lit windows at the head and a string of mismatched containers being joined on behind it one at a time. Loose containers drift near the ends of the arms, waiting. A very small tug with one warm lamp is bringing the next one. The whole picture is turned at an angle, so that nobody could say which way is down.\n\nVery far away a dim, vague planet, a soft smudge of dry gold.\n\nWood engraving in a few flat inks: near-black, deep indigo, slate grey, bone white and burnt orange. One hard white sun from the side. Large areas of empty black. No lettering, no symbols, no border.",
+  "started_from": []
+ },
+ {
+  "file": "d_pale.png",
+  "model": "GPT Image 2.6 Sunburst",
+  "date": "2026-12-21",
+  "openart_history": "U1GdvunMv7LPYVDgZ9cf",
+  "sha256": "5f166e209d127480dc7b9999350ac5c09b34c062b9a871c8b0da7f575bc8145c",
+  "prompt": "Image 1 is a frame from deep inside an enormous tunnel in an animated film. Draw another frame of the same place, by the same hand, much nearer to the way in.\n\nHere it is calm and orderly and still immense: wide pale bands, bone white and slate grey and deep indigo, ring behind ring, curving gently away to a soft dark middle with no burning edge. The bands were made, by somebody, a very long time ago: here and there a seam, a worn place, a repair. No red anywhere yet and almost no violet. It is eerie because it is so quiet.\n\nOne very small old cargo tug carrying one container, a black silhouette with a single warm lamp that lights a patch of the nearest band.\n\nNo stars, no streaks, no lightning, no bright exit. Woodcut in flat inks with engraved lines at the edges of the bands. No lettering, no symbols, no border.",
+  "started_from": [
+   "round1 tunnel_blacksun.png"
+  ]
+ },
+ {
+  "file": "d_violet.png",
+  "model": "GPT Image 2.6 Sunburst",
+  "date": "2026-12-21",
+  "openart_history": "JmDAl8N5vbkLrjpxvPzf",
+  "sha256": "67f880709585a61f29823811643cde658c84f4bcd97d49508f971149cd59ffc7",
+  "prompt": "Image 1 is a frame from deep inside an enormous tunnel in an animated film; image 2 shows other work by the same makers. Draw a frame from halfway in.\n\nEverything is violet and black here, with a little blue at the edges and the first dull red a long way down. The rings no longer agree: they have drifted apart, so that there seem to be two middles, one inside the other, and the seams between the panels do not meet. It is mesmerizing rather than broken, as if two great wheels were turning slowly at different speeds.\n\nOne very small old cargo tug carrying one container, a black silhouette with a single warm lamp that lights a patch of the wall beside it.\n\nNo stars, no streaks, no lightning, no bright exit. Woodcut in flat inks with engraved lines at the edges of the bands. A few enormous shapes. No lettering, no symbols, no border.",
+  "started_from": [
+   "round1 tunnel_blacksun.png",
+   "round1 tunnel_maelstrom.png"
+  ]
+ }
+]

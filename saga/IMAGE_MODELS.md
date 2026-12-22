@@ -102,6 +102,8 @@ Text only, no picture sent: a masked dockworker, a cargo ship, a subspace tunnel
 - **Our own twelve, built by three builders who saw none of this, were as far apart as those,** because each had been given its idea too.
 - **A clip can be made to close on itself** by giving the same picture as first and last frame (Veo 3.1 takes both). It gets home by cross-fading the detail: fine for judging a mood, no use for timing.
 - **A clip does not do as it is told.** One of three ignored "the ship travels past the threads" and invented an event of its own. It is on the board, and says so.
+- **Starting from a picture she had chosen works.** Round 2 sent the picks back with "take only the mask from this one, only the clothes from that one, remove the vest and the holsters", and got what was asked for three times out of three (`boards/round2/`).
+  A place with no down is harder: asked for a yard with no floor, it still hung a container from a crane hook. Round 2 cost 597: eight pictures 277, two clips 320.
 - **Cost:** 1,025 credits: 181 for the first fourteen pictures, 364 for the next twelve (larger, dearer models), 480 for three eight-second clips at the lightest setting.
 
 ## Running one at home (looked into 21 December, parked by Ellie)

@@ -103,3 +103,17 @@ their place: both keeps and the pick are theirs. None of our four was kept.
 **The other two, marked.** My sealed guesses came to one right in six, and that one for the wrong reason: she did take something from the grain elevator, and it was the crane next to it. Generators against ours, over three boards:
 kept, four theirs, two ours, one Dore; the pick was theirs each time. Ours did best where the thing moves (two kept, two stolen from, none killed, of four tunnels) and worst on people. The four ships all stood on a quay in orbit because the brief said "yard" and nobody,
 me included, asked what a yard is for when nothing falls down.
+
+## Entry 5. The second design round: versions of one thing (21 December)
+
+Three boards, twenty-three pictures: fourteen of ours in code, nine generated, one of those her own pick from round 1 hung again as a yardstick. The brief was in her words this time (`designs/round2/BRIEF.md`). What was learned before she marks:
+
+- **Ask how the work is done, and the shapes follow.** Round 1's ships all stood on a quay. Told only that nothing falls, the builder of the cargo field asked what holds a container still (nothing: a row is an orbit), how it is taken (by both ends),
+  and where the driver must sit to see the tug's hands. That is the best thing we have built, and none of it came from a picture of a ship.
+- **A mask can act if one eye is lit and the body does the rest.** The window picture lost its feeling the moment both lenses went dark.
+- **The first cut of the fall flashed,** and the builder's own check missed it because it averaged over big blocks. I blamed the speed and was wrong: slower was no better. It was five or six bright lines on every near ring. Lines now close into flat
+  bands where the wall rushes past, at full speed, and the picture is better for it. The check is `flash.py` now.
+- **The generators from her picks** kept the mask, and hung a container from a crane hook in a place with no down. Told to turn the violet rings, the video maker lifted one out of the wall and let it drift off, which nobody asked for and which is worth stealing.
+
+**My guesses, sealed before she marks:** the Anarchist is the big orange coat, with the clear lenses of the scarf one stolen, and the gentlest is killed as a helmet. In the field the pick is the lamp going round, and the patched tug is stolen from.
+In the tunnel the pick is the fall, the loose ring is kept, and she does not notice that the light moves before the lamp.
