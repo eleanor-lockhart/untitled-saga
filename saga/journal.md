@@ -95,3 +95,7 @@ and the light goes fourteen frames later, so it reads as coincidence) is carried
 Three boards, thirty-one pictures: twelve of ours in code, eighteen generated, one Doré. Up on the wall and unmarked. **My guesses, written before she marks:** of ours she keeps the Lamp-Talker and the Drop-Off and steals the
 grain elevator; of theirs she keeps the listening dish and the thread that comes to the lamp. The Warp is killed as a pattern. The test from `STORYBOARD.md` is running: if she neither keeps nor steals from a generated picture
 on the boards, we stop using them.
+
+**The first board, marked.** I was wrong about it. I had the Lamp-Talker kept (it was stolen from, without much interest) and the listening dish kept (killed). The one she chose is the gas mask, which I had called the average answer and hung only to stand
+for the cliche. The average answer is also the *legible* one: a dockworker wears a respirator because dockworkers do. "Everybody drew it" is not a reason against a thing. By the test in `STORYBOARD.md` the generators have earned
+their place: both keeps and the pick are theirs. None of our four was kept.

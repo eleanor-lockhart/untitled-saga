@@ -43,9 +43,9 @@ async function push(c,id){if(!db)return;const k=c+'/'+id;if(busy[k]){busy[k]=2;r
   const again=busy[k]==2;busy[k]=0;if(again)push(c,id)}
 function put(c,id,patch,wait=0){S[c][id]={...S[c][id],...patch,at:new Date().toISOString()};try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
   clearTimeout(timers[c+id]);timers[c+id]=setTimeout(()=>push(c,id),wait)}
-const board=()=>B.find(b=>b.id==cur);
+const board=()=>B.find(b=>b.id==cur);const count=b=>b.pics.filter(p=>mark(b.id,p.id).v).length;
 function draw(){
-  $('nav').innerHTML=B.length<2?'':B.map(b=>`<button class="b" data-b="${esc(b.id)}" aria-current="${b.id==cur}">${esc(b.title)} ${S.boards[b.id]?.done?'(done)':''}</button>`).join('');
+  $('nav').innerHTML=B.length<2?'':B.map(b=>`<button class="b" data-b="${esc(b.id)}" aria-current="${b.id==cur}">${esc(b.title)} (${S.boards[b.id]?.done?'done':count(b)+' of '+b.pics.length})</button>`).join('');
   $('nav').querySelectorAll('button').forEach(x=>x.onclick=()=>{cur=x.dataset.b;draw()});
   const b=board();if(!b){$('b').innerHTML='<h1>Nothing is up yet</h1><p>Ask for a board below.</p>';return}
   const n=b.pics.filter(p=>mark(b.id,p.id).v).length,st=S.boards[b.id]||{};
@@ -54,12 +54,14 @@ function draw(){
   <div class="end" id="end"></div>`;
   $('b').querySelectorAll('.f').forEach(x=>x.onclick=()=>{at=+x.dataset.i;open()});
   const E=$('end');if(n<b.pics.length)return;
+  const after=B.find(x=>x.id!=b.id&&!S.boards[x.id]?.done);
   const live=b.pics.filter(p=>mark(b.id,p.id).v!='kill');
   E.innerHTML=`<h2>If you could only have one</h2><div class="pick">${live.map(p=>`<button data-p="${p.id}" aria-pressed="${st.best==p.id}" aria-label="Picture ${b.pics.indexOf(p)+1}"><img src="${esc(p.f)}" alt=""></button>`).join('')}<button class="b" data-p="none" aria-pressed="${st.best=='none'}">None of them</button></div>
   <h2>What should the next round try?</h2><textarea id="next" aria-label="What should the next round try" placeholder="More of this, never that, what if..."></textarea>
-  ${st.done?`<h2>Who made them</h2><ul class="by">${b.pics.map((p,i)=>`<li><img src="${esc(p.f)}" alt=""><div><b>${i+1}. ${esc(p.name)}</b><p>${esc(p.maker)}</p></div></li>`).join('')}</ul>`:'<div><button class="b go" id="fin">Finish and show who made them</button></div>'}`;
+  ${st.done?`<h2>Who made them</h2><ul class="by">${b.pics.map((p,i)=>`<li><img src="${esc(p.f)}" alt=""><div><b>${i+1}. ${esc(p.name)}</b><p>${esc(p.maker)}</p></div></li>`).join('')}</ul>${after?`<div><button class="b go" id="on">Next board: ${esc(after.title)}</button></div>`:'<p>That was the last one. Everything is marked.</p>'}`:'<div><button class="b go" id="fin">Finish and show who made them</button></div>'}`;
   E.querySelectorAll('[data-p]').forEach(x=>x.onclick=()=>{put('boards',b.id,{best:x.dataset.p});E.querySelectorAll('[data-p]').forEach(y=>y.setAttribute('aria-pressed',y==x))});
   $('next').value=st.next||'';$('next').oninput=()=>put('boards',b.id,{next:$('next').value},900);
+  if($('on'))$('on').onclick=()=>{cur=after.id;draw();scrollTo(0,0)};
   if($('fin'))$('fin').onclick=()=>{if(!S.boards[b.id]?.best){say('Pick one first, or "None of them".');return}put('boards',b.id,{done:new Date().toISOString()});draw()}}
 function pins(){const b=board(),p=b.pics[at],m=mark(b.id,p.id);$('pic').querySelectorAll('.pin').forEach(x=>x.remove());(m.pins||[]).forEach((q,i)=>{const e=document.createElement('span');e.className='pin';e.textContent=i+1;e.style.left=q.x*100+'%';e.style.top=q.y*100+'%';$('pic').append(e)})}
 function open(focus=-1){const b=board(),p=b.pics[at],id=b.id+'.'+p.id,m=mark(b.id,p.id),P=m.pins||[],save=(o,w)=>put('marks',id,o,w);

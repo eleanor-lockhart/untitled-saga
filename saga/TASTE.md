@@ -15,3 +15,12 @@ Newest last. Her words are quoted; the reading under them is Claude's, and becom
 - "I like the way the planet/moon is positioned": the planet as a large shape low behind the subject.
 - "1 is just very vivid": strong contrast wins when it is a wide.
 - "I actually find it challenging to tell what's going on in either one": the look from behind in A and C.
+
+## The Anarchist, masked: eleven pictures, makers hidden (21 December 2026)
+**The one:** the gas mask (`boards/round1/gen/pilot_sd.png`, generated). "this may be a good base for the Anarchist's initial look; I would want to make it look a little less violent/militarist and the build slimmer/less
+masculine, but the mask is close to good."
+- **Kept, not as the Anarchist for certain:** the one-slot face, "this is good. I want to use it for something. is it the Anarchist? idk yet"; the mirror, "I don't think this is our protagonist, but it might be someone worth meeting".
+- **Stolen:** the Grain Hand, "I like the bit of visible face, but I don't love the mask"; the Slit, "needs reworking, it doesn't look.... right. it's too openly feminine to be the Anarchist rn"; the grain veil,
+  "absolutely could be a character we meet, I like the KOTOR type look"; the Lamp-Talker, "an interesting character to meet, but it doesn't spark that much interest"; the lantern on the forehead, "a character we encounter maybe".
+- **Killed:** the listening dish, "nah. doesn't work for me"; dazzle paint, "nah"; the Welder, "too medieval".
+- Reading: the protagonist's mask should look like **real equipment**, not a symbol. The blank, strange faces are for other people in this world. Neither masculine nor feminine: the line has now been drawn from both sides. Not a soldier.
