@@ -40,3 +40,26 @@ masculine, but the mask is close to good."
 - **Killed:** the Bone, "too fleshy"; the Comb, "too geometric".
 - Reading: every one she kept is rings round a middle. *Mesmerizing* (twice) is the word to build to. Between flesh and geometry: made, but not by a ruler. A moving light in the dark is what she reaches for in the others.
 - "Vague" is praise, twice in one evening, of a planet and of a tunnel. We have been finishing the far things too much.
+
+## The Anarchist, second pass: eight pictures, makers hidden (21 December 2026)
+No single pick, but one line decides it. **The stitched brow** (`boards/round2/gen/a_slim.png`, generated): "This is a good candidate". So: knitted cap, bone brow with a laced seam, two round lenses, orange ring at the snout, one orange sleeve, a cloth at the waist.
+- **The pose:** a hand flat on the glass of a big window (generated), "I like the pose". The hair stays covered: "I prefer keeping it covered", and loose hair looked "too Harry Potter".
+- **Other people for this world, both ours:** The straight answer, "maybe a different character"; The gentlest, "maybe a secondary character"; the figure alone in a round window, "good look for another character".
+- **Killed:** the big orange coat; the defiant one with bare arms.
+- Reading: of the three first candidates she took the one with an *event* on it. Something was broken there and somebody mended it. A costume says what a person does; a repair says something happened to them.
+
+## The cargo field and the tug: eight pictures, makers hidden (21 December 2026)
+Five of eight kept. "I like the simple tug" (The taking). "I like the cargo field" and "I like the field" (The herd, The rows). "I like the ship for the background" and "I like this as something for the background" (the train and the three-armed yard).
+"I like the cargo tank" (the caged tanks). "Like the lighting" (The rounds: one lamp going from thing to thing).
+- **Killed:** the patched tug, "too robot-y". Arms and eyes are enough; patches and a character face make it a mascot, and the person with the face should be the pilot.
+- Reading: asked how the work is done, the field came right in one round. Big machines belong *behind*.
+
+## One tunnel, three depths: seven pictures, makers hidden (21 December 2026)
+**Kept:** The Fall, "I like the fading in and reveal"; Halfway, "I like the colors"; The Black Sun again, "also like colors"; the loose ring that lifts out of the wall and drifts off, "nice slow intro". **Stolen:** Deep in, "very energetic, maybe for later".
+- **Killed: both pale ones**, ours and theirs. The tunnel is violet, and then magenta and cream and orange as it goes wrong. It is never bone.
+- "Nothing about the lamp bothers me", asked whether anything did. (In The Fall the pool of light gets to the wall most of a second before the lamp does.) It may stay, and be pushed.
+
+## What we already have: twelve finished pictures from this repository (21 December 2026)
+**The one:** *Lighthouse* (`gallery/lighthouse.png`): a sunset from violet through magenta to orange, and one lamp in a tower.
+- **Kept:** Aurora, "yes, I like the photorealism although we need to do a bit about the depth"; Two lenses; Keepalive; The Keeper; The Pastor; Lookout; West wastes. **Stolen from:** the raid tableau, "OK, a bit video gamey"; Trapdoor; Last boat, rain; Full moon over the sound.
+- Reading: with *Something Out There* in the trial, that is twice her favourite has been **a coloured sky, a dark shape and one kept lamp**. Our films so far have been nearly all night. The next one should have a sunset in it.

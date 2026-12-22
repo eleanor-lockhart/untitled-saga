@@ -117,3 +117,10 @@ Three boards, twenty-three pictures: fourteen of ours in code, nine generated, o
 
 **My guesses, sealed before she marks:** the Anarchist is the big orange coat, with the clear lenses of the scarf one stolen, and the gentlest is killed as a helmet. In the field the pick is the lamp going round, and the patched tug is stolen from.
 In the tunnel the pick is the fall, the loose ring is kept, and she does not notice that the light moves before the lamp.
+
+**Marked, the same evening.** Right: the loose ring kept; she did not mind the light that moves before the lamp; and from the scarf she did take something. Wrong: the big orange coat, my pick, was killed; the gentlest, which I had killed, she would use for somebody else; the patched tug, which I
+had stolen from, was killed ("too robot-y"); and of the lamp going round she took only the lighting. The fall was kept, but nothing on that board was picked alone. About three in eight, a little better than round 1 and about what guessing would get with three answers to choose from.
+- **What the misses share:** I bet on costume. She took the picture where something had *happened* to the thing: a brow that was broken and laced, a ring that has come loose. That is a better rule than any about shapes, and it went into `TASTE.md`.
+- **Generators against ours, round 2:** people, theirs (the base and the pose); the field, ours (three kept, two stolen from, none killed, against two kept and one killed); the tunnel, even (two kept each). Over both rounds they find *faces and postures* we do not, and we find *how a thing works*. Our one killed tunnel and
+  theirs died of the same fault, which was the colour in the brief.
+
