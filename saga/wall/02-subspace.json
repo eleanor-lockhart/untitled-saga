@@ -1,0 +1,109 @@
+{
+ "title": "Inside a subspace tunnel",
+ "ask": "What is it like in there?",
+ "note": "Eleven pictures; the ones marked \"moves\" play when you open them. These need not compete: several can be parts of one network, so if you keep more than one, say in its note whether it belongs near the edge or deep in.",
+ "pics": [
+  {
+   "src": "out/designs/tunnel_1.png",
+   "name": "The Gullet",
+   "maker": "Ours, in code. A ringed throat that passes the ship along; a squeeze comes through the rings. Weakest: the blue seams are the nearest of ours to a theme-park tunnel.",
+   "alt": "A violet ringed tunnel with thin blue seams and rows of holes, a tiny ship with a lamp inside it",
+   "made": "code",
+   "clip": "out/designs/tunnel_1.mp4"
+  },
+  {
+   "src": "out/designs/tunnel_2.png",
+   "name": "The Rose",
+   "maker": "Ours, in code. Tier on tier of hooded ringed things, all facing a black disc. After Doré's rose of angels. Weakest: the disc is a black hole to anybody who has seen a film.",
+   "alt": "Rings of small hooded shapes, violet and pink, facing a black disc with a burning edge; a ship heading for it",
+   "made": "code",
+   "clip": "out/designs/tunnel_2.mp4"
+  },
+  {
+   "src": "out/designs/tunnel_3.png",
+   "name": "The Drop-Off",
+   "maker": "Ours, in code. Open water: a surface overhead, a wall going down for ever, and a length of something far below. Weakest: the least like faster-than-light travel.",
+   "alt": "A small ship shines a lamp on a huge ribbed wall above black depths; something long and ringed lies below",
+   "made": "code",
+   "clip": "out/designs/tunnel_3.mp4"
+  },
+  {
+   "src": "out/designs/tunnel_4.png",
+   "name": "The Warp",
+   "maker": "Ours, in code. Two ring systems beating against each other while the colours cycle. Weakest: a pattern before it is a place.",
+   "alt": "Two black holes in bands of every colour, a tiny ship between them",
+   "made": "code",
+   "clip": "out/designs/tunnel_4.mp4"
+  },
+  {
+   "src": "saga/boards/round1/gen/tunnel_nave.png",
+   "name": "The Nave",
+   "maker": "The idea of the hanging threads, one of them cut, was Claude's. The visit was nobody's: the video maker (Veo 3.1) was told to fly the ship past the threads and did this instead.",
+   "alt": "A small black ship among gigantic hanging twisted threads, one of them cut",
+   "made": "generated",
+   "model": "GPT Image 2.6 Sunburst",
+   "prompt": "A wide frame from an animated science fiction film: a place outside ordinary space, through which ships travel faster than light. It is a nave without a floor: countless vertical threads as thick as rivers, spun long ago by immense worms and hanging in perfectly regular rows from a height that cannot be seen into a depth that cannot be seen, like the pipes of an organ or rain that has stopped falling. They recede in every direction and make a long aisle. One small cargo ship goes down the aisle, black, side on, with a single small warm lamp at its front; only the nearest threads catch its light. Far off, one of the threads has been cut, and its end hangs loose.\n\nIt should be recognisable as the place where a film goes when a ship makes the jump, and then feel wrong: eerie, psychedelic, with a breath of the end of the world, and the fear of deep open water.\n\nThere are no stars anywhere, no streaks of starlight, no lightning, no bright white exit.\n\nDrawn as a wood engraving printed in a few flat inks: near-black, deep indigo, violet, cyan and a little magenta. Tone is made by engraved lines. A few enormous, simple shapes, strict and repetitive, not organic. No lettering, no symbols, no border.",
+   "date": "2026-12-21",
+   "clip": "saga/boards/round1/gen/tunnel_nave.mp4"
+  },
+  {
+   "src": "saga/boards/round1/gen/tunnel_blacksun.png",
+   "name": "The Black Sun",
+   "maker": "The idea was Claude's: a 1960s op art print that ends in a black sun. Set moving by Veo 3.1.",
+   "alt": "Black, cream, violet and red bands sinking towards a black sun with a burning rim, a small ship above it",
+   "made": "generated",
+   "model": "GPT Image 2.6 Sunburst",
+   "prompt": "A wide frame from an animated science fiction film: a place outside ordinary space, through which ships travel faster than light. The whole picture is hard-edged concentric bands, like a 1960s op art print, that curve inward and downward and seem to swell and move: black and bone white at the edges of the picture, then black and violet, then black and deep red as they go down toward a centre which is a plain flat black sun with a thin burning rim. It hurts slightly to look at. One small cargo ship hangs in front of the bands, a clean black silhouette, very small, with a single small warm lamp at its front, heading for the black sun. Its size makes the bands the size of planets.\n\nIt should be recognisable as the place where a film goes when a ship makes the jump, and then feel like the end of the world, calm and enormous, with the fear of deep open water.\n\nThere are no stars anywhere, no streaks of starlight, no lightning, no bright white exit.\n\nDrawn as a woodcut in flat inks with engraved lines at the edges of the bands. Geometric, strict and repetitive. Very few shapes. No lettering, no symbols, no border.",
+   "date": "2026-12-21",
+   "clip": "saga/boards/round1/gen/tunnel_blacksun.mp4"
+  },
+  {
+   "src": "saga/boards/round1/gen/tunnel_maelstrom.png",
+   "name": "The Maelstrom",
+   "maker": "The idea was Claude's: a whirlpool the size of a country, seen from its rim. Set moving by Veo 3.1.",
+   "alt": "A vast violet and blue funnel with a small ship creeping round its inside slope",
+   "made": "generated",
+   "model": "GPT Image 2.6 Sunburst",
+   "prompt": "A wide frame from an animated science fiction film: a place outside ordinary space, through which ships travel faster than light. A maelstrom seen from its rim: an immense smooth funnel of ruled violet lines, a whirlpool the size of a country, turning so slowly that it seems to stand still, its throat going down to a black that has no bottom. One small cargo ship creeps round the inside slope, black, tilted, with a single small warm lamp at its front whose light touches the wall beside it. Far below, other much older things are going round too.\n\nIt was manufactured, by immense worms long extinct, and you can see the seams. It should be recognisable at once as the place where a film goes when a ship makes the jump, and then feel wrong: eerie, psychedelic, with a breath of the end of the world, and the fear of deep open water.\n\nThere are no stars anywhere, no streaks of starlight, no lightning, no bright white exit.\n\nDrawn as a wood engraving printed in a few flat inks: near-black, deep indigo, violet, cyan and a little magenta. Tone is made by engraved lines that follow the form. A few enormous, simple shapes. No lettering, no symbols, no border.",
+   "date": "2026-12-21",
+   "clip": "saga/boards/round1/gen/tunnel_maelstrom.mp4"
+  },
+  {
+   "src": "saga/boards/round1/gen/tunnel_honeycomb.jpg",
+   "name": "The Comb",
+   "maker": "The idea was Claude's: sealed cells above and below, a few of them open.",
+   "alt": "A small ship between two endless surfaces of six-sided cells, passing over an open one",
+   "made": "generated",
+   "model": "Nano Banana 3",
+   "prompt": "A wide frame from an animated science fiction film: a place outside ordinary space, through which ships travel faster than light. The ship flies between two endless surfaces, one above and one below, each a honeycomb of perfect six-sided cells the size of cities, both bending slowly away until they meet at the horizon. Every cell is sealed with a pale lid except a few, scattered, that stand open and black. One small cargo ship passes low over an open cell, black, with a single small warm lamp at its front that lights the rim and shows nothing inside.\n\nIt was manufactured by immense worms, long extinct, for a purpose nobody knows. It should be recognisable as the place where a film goes when a ship makes the jump, and then feel wrong: eerie, psychedelic, with a breath of the end of the world, and the fear of deep open water.\n\nThere are no stars anywhere, no streaks of starlight, no lightning, no bright white exit.\n\nDrawn as a wood engraving printed in a few flat inks: near-black, deep indigo, violet, cyan and a little magenta. Tone is made by engraved lines. Geometric, strict and repetitive, not organic. A few enormous simple shapes. No lettering, no symbols, no border.",
+   "date": "2026-12-21"
+  },
+  {
+   "src": "saga/boards/round1/gen/tunnel_sea.jpg",
+   "name": "The Wrong Reflection",
+   "maker": "The idea was Claude's: a still black sea, and something else where the ship's reflection should be.",
+   "alt": "A ship on black water inside a ribbed vault, a long ringed creature underneath it",
+   "made": "generated",
+   "model": "Nano Banana 3",
+   "prompt": "A wide frame from an animated science fiction film: a place outside ordinary space, through which ships travel faster than light. A perfectly still black sea without a shore, under a sky that is the ribbed inside of an enormous vault, ring behind ring to the horizon. One small cargo ship glides just above the water, black, side on, with a single small warm lamp at its front. In the water is the reflection of the vault, exact in every line; but where the ship's own reflection should be there is something else, much larger, long and ringed, keeping pace underneath it.\n\nIt was manufactured by immense worms, long extinct. It should be recognisable as the place where a film goes when a ship makes the jump, and then feel wrong: eerie, psychedelic, with a breath of the end of the world, and the fear of deep open water.\n\nThere are no stars anywhere, no streaks of starlight, no lightning, no bright white exit.\n\nDrawn as a wood engraving printed in a few flat inks: near-black, deep indigo, violet, cyan and a little magenta. Tone is made by engraved lines that follow the form. A few enormous, simple shapes. No lettering, no symbols, no border.",
+   "date": "2026-12-21"
+  },
+  {
+   "src": "saga/boards/round1/gen/tunnel_gp.png",
+   "name": "The Bone",
+   "maker": "Asked with no idea supplied. All four makers answered with the inside of an animal; this stands for them.",
+   "alt": "A small ship inside an enormous blue and violet structure like porous bone",
+   "made": "generated",
+   "model": "GPT Image 2.5 Sunburst",
+   "prompt": "A wide frame from an animated science fiction film: the inside of a tunnel outside ordinary space, through which ships travel faster than light. One small cargo ship is passing through it, black against the walls, with a single small warm lamp at its front.\n\nThe tunnel was manufactured by immense worms, long extinct, for reasons of their own; it was not made for people. It should be recognisable at once as the place where a film goes when a ship makes the jump, and then feel wrong: eerie, psychedelic, with a breath of the end of the world. The fear in it is the fear of deep open water, of something with no floor. The scale is far beyond the ship. Invent what the walls are and what lies ahead.\n\nThere are no stars anywhere. There are no streaks of starlight, no lightning, no blue cloud tube, and no bright white exit at the end.\n\nDrawn as a wood engraving printed in a few flat inks: near-black, deep indigo, violet, cyan and a little magenta. Tone is made by engraved lines that follow the form. A few enormous shapes. No lettering, no symbols, no border.",
+   "date": "2026-12-21"
+  },
+  {
+   "src": "saga/boards/round1/gen/print/dore_paradiso31.jpg",
+   "name": "The Rose of Heaven",
+   "maker": "Gustave Doré, for Dante's Paradiso, canto 31, 1868. A print, from Wikimedia Commons. Two small people looking into the end of everything.",
+   "alt": "Two small figures on a cloud before an immense whirl of angels round a bright centre",
+   "made": "print"
+  }
+ ]
+}

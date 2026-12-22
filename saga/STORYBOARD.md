@@ -49,6 +49,9 @@ notes on spots; then picks the one she would take, says what the next round shou
 - **A winner becomes a written brief**, and the thing is then built from nothing in code. If the winner came from a generator, the credits of any film that uses it say so.
 - **The witch stays off the wall** as a design; she is settled, and both models kept making her handsomer.
 
+A picture on the wall may move (`clip` in the board's json: a silent loop, eight seconds or so). Before a loop goes up, measure two things: that the last frame meets the first, and that nothing flashes more than three times a second.
+Do not make her judge the same design twice, still and moving. If the designs need not compete, say so on the board and ask where each belongs.
+
 ## Where a generator comes in
 
 **Not for light, since the trial.** Ask an engraving. The six steps below are kept because they are how any outside picture is read, an engraving included. The one use still open is design, on the wall: many different answers

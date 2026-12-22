@@ -1,0 +1,105 @@
+{
+ "title": "The Anarchist, masked",
+ "ask": "Which of these is somebody you want to know?",
+ "note": "Eleven answers to \"a mask they wear for work\". Judge the person, the mask and the stance, not how finished the drawing is. Stealing one part (a mask, a sleeve, a way of standing) is as useful as keeping a whole one.",
+ "pics": [
+  {
+   "src": "out/designs/pilot_1.png",
+   "name": "The Lamp-Talker",
+   "maker": "Ours, in code. Sound does not carry out there, so dockers talk in light: a blank plate with a shuttered lamp for a mouth. Weakest: the hood leans towards monk.",
+   "alt": "A tall figure in a long coat and pointed hood; a blank pale face plate with a small lit grille where the mouth would be",
+   "made": "code"
+  },
+  {
+   "src": "out/designs/pilot_2.png",
+   "name": "The Grain Hand",
+   "maker": "Ours, in code. Grain dust burns the lungs and explodes: a wrapped cowl, one fat filter, bare eyes, a scoop. Weakest: the wrap reads as a desert headscarf before it reads as dust gear.",
+   "alt": "A figure in a pale wrapped cowl with a one-sided respirator, tired eyes showing, one orange trouser leg",
+   "made": "code"
+  },
+  {
+   "src": "out/designs/pilot_3.png",
+   "name": "The Slit",
+   "maker": "Ours, in code. Raw sunlight: a beaten eye shield with a single slot, in hazard paint. Weakest: the closest of ours to stock cyberpunk.",
+   "alt": "A figure with long hair to one side, a hazard-striped visor with one slot and a very high collar",
+   "made": "code"
+  },
+  {
+   "src": "out/designs/pilot_4.png",
+   "name": "The Welder",
+   "maker": "Ours, in code. A welding mask a size too big, cargo straps crossed on the chest, chalk tallies on the apron. Weakest: the bar makes them a knight.",
+   "alt": "A figure in a tall pale welding mask with a small dark window, crossed straps, a long bar in one hand",
+   "made": "code"
+  },
+  {
+   "src": "saga/boards/round1/gen/pilot_gp2.png",
+   "name": "The one-slot face",
+   "maker": "Asked for a work mask that is not for breathing, one a child could draw. The mask is its own idea.",
+   "alt": "A figure in a smooth white mask with a single upright orange slit",
+   "made": "generated",
+   "model": "GPT Image 2.5 Sunburst",
+   "prompt": "A character design sheet for an animated film: one full standing figure at the left, and at the right a large head-and-shoulders view of the same person. Plain dark backdrop.\n\nThe person is a cargo pilot and dockworker at an orbital container yard. Their whole face is covered by a mask that belongs to their work, and the work it belongs to is not breathing: it might be for signalling, for looking at raw sunlight, for listening to a hull, for being recognised at a distance, or for something you invent. It is one simple, memorable object that a child could draw from memory, with bare smooth surfaces and a single working part. No hoses, no canisters, no goggles, no rivets.\n\nThey are tall, long-limbed, narrow-shouldered and slight, and nobody could say whether they are a man or a woman. They stand as if they have been told to move and are not going to: weight on one leg, chin slightly up, unhurried, hands at rest. Long loose work clothes with an unusual outline, not military, one part of them orange. They should carry a faint echo of a masked street protester without being one.\n\nDrawn as a wood engraving printed in a few flat inks: near-black, deep indigo, slate grey, bone white and burnt orange. Tone is made by engraved lines that follow the form. A few large, clear shapes. One hard white light from the side and a warm orange glow from below. No lettering, no symbols, no border.",
+   "date": "2026-12-21"
+  },
+  {
+   "src": "saga/boards/round1/gen/pilot_sd2.png",
+   "name": "The lantern on the forehead",
+   "maker": "The same request as the one-slot face, to another maker. The mask is its own idea.",
+   "alt": "A figure in a black mask with blue lenses and a small lit square, in an orange apron",
+   "made": "generated",
+   "model": "Seedream 5.5",
+   "prompt": "A character design sheet for an animated film: one full standing figure at the left, and at the right a large head-and-shoulders view of the same person. Plain dark backdrop.\n\nThe person is a cargo pilot and dockworker at an orbital container yard. Their whole face is covered by a mask that belongs to their work, and the work it belongs to is not breathing: it might be for signalling, for looking at raw sunlight, for listening to a hull, for being recognised at a distance, or for something you invent. It is one simple, memorable object that a child could draw from memory, with bare smooth surfaces and a single working part. No hoses, no canisters, no goggles, no rivets.\n\nThey are tall, long-limbed, narrow-shouldered and slight, and nobody could say whether they are a man or a woman. They stand as if they have been told to move and are not going to: weight on one leg, chin slightly up, unhurried, hands at rest. Long loose work clothes with an unusual outline, not military, one part of them orange. They should carry a faint echo of a masked street protester without being one.\n\nDrawn as a wood engraving printed in a few flat inks: near-black, deep indigo, slate grey, bone white and burnt orange. Tone is made by engraved lines that follow the form. A few large, clear shapes. One hard white light from the side and a warm orange glow from below. No lettering, no symbols, no border.",
+   "date": "2026-12-21"
+  },
+  {
+   "src": "saga/boards/round1/gen/pilot_sd.png",
+   "name": "The gas mask",
+   "maker": "Asked with no idea supplied. All four makers answered with a gas mask, a hose and an orange strap; this stands for the four.",
+   "alt": "A figure in a white face mask with an orange breathing muzzle",
+   "made": "generated",
+   "model": "Seedream 5.5",
+   "prompt": "A character design sheet for an animated film: one full standing figure at the left, and at the right a large head-and-shoulders view of the same person. Plain dark backdrop.\n\nThe person is a cargo pilot and dockworker at an orbital container yard. Their whole face is covered by a mask that is a piece of working equipment for that job; invent the equipment, so that anyone can see it was made to do something. They are tall, long-limbed, narrow-shouldered and slight, and nobody could say whether they are a man or a woman. They stand as if they have been told to move and are not going to: weight on one leg, chin slightly up, unhurried, hands at rest. Practical layered work clothes, worn in, with one strong diagonal of orange. They should carry a faint echo of a masked street protester without being one: everything they wear is there because of the work.\n\nDrawn as a wood engraving printed in a few flat inks: near-black, deep indigo, slate grey, bone white and burnt orange. Tone is made by engraved lines that follow the form. A few large, clear shapes. One hard white light from the side and a warm orange glow from below. No lettering, no symbols, no border.",
+   "date": "2026-12-21"
+  },
+  {
+   "src": "saga/boards/round1/gen/pilot_mirror.png",
+   "name": "The mirror",
+   "maker": "The idea was Claude's: a sun shade that shows only you and the horizon.",
+   "alt": "A hooded figure whose whole face is a curved mirror reflecting a crane and a golden plain",
+   "made": "generated",
+   "model": "GPT Image 2.6 Sunburst",
+   "prompt": "A character design sheet for an animated film: one full standing figure at the left, and at the right a large head-and-shoulders view of the same person. Plain dark backdrop.\n\nA cargo pilot and dockworker at an orbital container yard above a golden prairie planet. Their mask is a single convex mirror that covers the whole face, a sun-shade for working in raw sunlight: polished, slightly dented, with no eyes and no features. The face you see is a small bent reflection of the bright curved horizon and of whoever is looking. A soft hood is drawn close round its rim.\n\nThey are tall, long-limbed, narrow-shouldered and slight, and nobody could say whether they are a man or a woman. They stand as if they have been told to move and are not going to: weight on one leg, chin slightly up, hands in pockets. A long, narrow, much-mended work coat, not military, one sleeve orange.\n\nDrawn as a wood engraving printed in a few flat inks: near-black, deep indigo, slate grey, bone white and burnt orange. Tone is made by engraved lines that follow the form. A few large, clear shapes. One hard white light from the side and a warm orange glow from below. No lettering, no symbols, no border.",
+   "date": "2026-12-21"
+  },
+  {
+   "src": "saga/boards/round1/gen/pilot_dish.png",
+   "name": "The listener",
+   "maker": "The idea was Claude's: a dish pressed to a hull to hear what is wrong inside.",
+   "alt": "A figure with cropped hair whose face is hidden by a shallow round wooden dish, an orange cloth across the body",
+   "made": "generated",
+   "model": "GPT Image 2.6 Sunburst",
+   "prompt": "A character design sheet for an animated film: one full standing figure at the left, and at the right a large head-and-shoulders view of the same person. Plain dark backdrop.\n\nA cargo pilot and dockworker at an orbital container yard. Their mask is a listening mask: they press it against a ship's hull to hear what is wrong inside. The whole front of the face is one shallow round dish of pale wood or horn, worn smooth in the middle from use, turned a little to one side of the head, with nothing on it but fine concentric rings. It hides the face completely and looks patient and attentive and strange.\n\nThey are tall, long-limbed, narrow-shouldered and slight, and nobody could say whether they are a man or a woman. They stand as if they have been told to move and are not going to: weight on one leg, chin slightly up, one hand resting flat against a wall. A loose high-collared smock over long trousers and heavy boots, cropped hair, one broad band of orange wrapped diagonally round the body.\n\nDrawn as a wood engraving printed in a few flat inks: near-black, deep indigo, slate grey, bone white and burnt orange. Tone is made by engraved lines that follow the form. A few large, clear shapes. One hard white light from the side and a warm orange glow from below. No lettering, no symbols, no border.",
+   "date": "2026-12-21"
+  },
+  {
+   "src": "saga/boards/round1/gen/pilot_dazzle.jpg",
+   "name": "Dazzle paint",
+   "maker": "The idea was Claude's: every docker paints their own, so a crane driver can tell them apart.",
+   "alt": "A figure in a folded flat mask painted in crooked white, black and orange stripes, rope over one shoulder",
+   "made": "generated",
+   "model": "Nano Banana 3",
+   "prompt": "A character design sheet for an animated film: one full standing figure at the left, and at the right a large head-and-shoulders view of the same person. Plain dark backdrop.\n\nA cargo pilot and dockworker at an orbital container yard. Crane drivers have to tell one worker from another at half a mile, so every docker paints their own mask. This one is a plain flat-fronted shield of thin steel, bent once down the middle like a folded card, painted by hand in big crooked dazzle-ship stripes of bone white, black and orange that break up the face so you cannot find the eyes at first. The eyes are there: two small dark holes, not quite level, looking straight at you.\n\nThey are tall, long-limbed, narrow-shouldered and slight, and nobody could say whether they are a man or a woman. They stand as if they have been told to move and are not going to: weight on one leg, chin slightly up, thumbs hooked in a belt. A short loose jacket, very wide long trousers, a coil of cargo line over one shoulder.\n\nDrawn as a wood engraving printed in a few flat inks: near-black, deep indigo, slate grey, bone white and burnt orange. Tone is made by engraved lines that follow the form. A few large, clear shapes. One hard white light from the side and a warm orange glow from below. No lettering, no symbols, no border.",
+   "date": "2026-12-21"
+  },
+  {
+   "src": "saga/boards/round1/gen/pilot_veil.jpg",
+   "name": "The grain veil",
+   "maker": "The idea was Claude's: between a beekeeper, a mourner and somebody who will not be photographed.",
+   "alt": "A hooded figure whose face shows faintly through a panel of dark mesh",
+   "made": "generated",
+   "model": "Nano Banana 3",
+   "prompt": "A character design sheet for an animated film: one full standing figure at the left, and at the right a large head-and-shoulders view of the same person. Plain dark backdrop.\n\nA cargo pilot and dockworker at an orbital yard that ships grain. Against the dust they wear a grain veil: a tall soft hood whose whole front is a panel of fine woven dark mesh, gathered at the neck like a sack and falling in long folds over the shoulders. Lit from the side, the mesh lets you see only the edge of a cheekbone and one eye. It is somewhere between a beekeeper, a mourner and somebody who does not want to be photographed.\n\nThey are tall, long-limbed, narrow-shouldered and slight, and nobody could say whether they are a man or a woman. They stand as if they have been told to move and are not going to: weight on one leg, chin slightly up, arms loosely folded. Long plain layered work clothes, gloves tucked in a belt, an orange lining that shows where the coat falls open.\n\nDrawn as a wood engraving printed in a few flat inks: near-black, deep indigo, slate grey, bone white and burnt orange. Tone is made by engraved lines that follow the form. A few large, clear shapes. One hard white light from the side and a warm orange glow from below. No lettering, no symbols, no border.",
+   "date": "2026-12-21"
+  }
+ ]
+}

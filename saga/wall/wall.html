@@ -22,11 +22,11 @@ nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}nav .b{border-color:v
 .by{display:grid;gap:0;margin:22px 0 0;padding:0;list-style:none}.by li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:12px 0;border-top:1px solid var(--edge);align-items:center}.by img{width:100%}.by p{margin:2px 0 0;font-size:15px}
 .ask{margin-top:56px;padding-top:24px;border-top:1px solid var(--edge);display:grid;gap:12px;max-width:820px;justify-items:start}#asked{margin:0;padding-left:18px;color:var(--dim)}
 dialog{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--sheet);color:var(--ink)}dialog[open]{display:grid;grid-template-columns:minmax(0,1fr) 340px}
-#stage{display:grid;place-items:center;padding:14px;overflow:hidden}#pic{position:relative;line-height:0;cursor:crosshair}#pic img{max-width:100%;display:block;max-height:calc(100dvh - 28px)}
+#stage{display:grid;place-items:center;padding:14px;overflow:hidden}#pic{position:relative;line-height:0;cursor:crosshair}#pic img,#pic video{max-width:100%;display:block;max-height:calc(100dvh - 28px)}
 .pin{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:3px solid var(--red);color:#fff;background:#000a;font:600 14px/24px Barlow,sans-serif;text-align:center;padding:0;pointer-events:none}
 #side{background:var(--wall);padding:16px;overflow-y:auto;display:flex;flex-direction:column;gap:12px}.r{display:flex;gap:8px;flex-wrap:wrap}.r .b{flex:1;padding-inline:8px;white-space:nowrap}.pn{display:grid;grid-template-columns:26px minmax(0,1fr) 44px;gap:6px;align-items:start}.pn textarea{min-height:46px}.pn b{color:var(--red);padding-top:11px}.pn .b{padding:0}
 #side p{margin:0;font-size:15px}#say{position:fixed;left:16px;bottom:12px;margin:0;padding:6px 12px;background:var(--ink);color:#111;border-radius:3px;font-size:15px}#say:empty{display:none}
-@media(max-width:820px){dialog[open]{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;overflow-y:auto}#stage{padding:8px}#pic img{max-height:52dvh}#side{overflow:visible}}
+@media(max-width:820px){dialog[open]{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;overflow-y:auto}#stage{padding:8px}#pic img,#pic video{max-height:52dvh}#side{overflow:visible}}
 </style></head><body>
 <main><nav id="nav" aria-label="Boards"></nav><div id="b"></div>
 <section class="ask"><h2>Ask for a board</h2><p>Name something you want to see drawn several ways: a character, a place, a look, a sequence. Claude reads these.</p><textarea id="askt" aria-label="What should the next board be about"></textarea><button class="b" id="askb">Ask for it</button><ul id="asked"></ul><button class="b" id="copy" hidden>Copy my marks</button></section></main>
@@ -50,7 +50,7 @@ function draw(){
   const b=board();if(!b){$('b').innerHTML='<h1>Nothing is up yet</h1><p>Ask for a board below.</p>';return}
   const n=b.pics.filter(p=>mark(b.id,p.id).v).length,st=S.boards[b.id]||{};
   $('b').innerHTML=`<h1>${esc(b.ask)}</h1><p>${esc(b.note)}</p><p><b>${n} of ${b.pics.length} marked.</b> ${n?'':'Open any picture to mark it.'} Who made each one stays hidden until you finish.</p>
-  <div class="sheet">${b.pics.map((p,i)=>{const m=mark(b.id,p.id);return`<button class="f ${m.v||''}" data-i="${i}" aria-label="Picture ${i+1}, ${m.v?V[m.v]:'not marked'}"><i><img src="${esc(p.f)}" alt="${esc(p.alt)}">${m.v?`<svg class="mk" viewBox="0 0 100 64" preserveAspectRatio="none">${MK[m.v]}</svg>`:''}</i><span>${i+1}${m.v?' '+V[m.v]:''}${m.note||m.pins?.length?', with notes':''}</span></button>`}).join('')}</div>
+  <div class="sheet">${b.pics.map((p,i)=>{const m=mark(b.id,p.id);return`<button class="f ${m.v||''}" data-i="${i}" aria-label="Picture ${i+1}, ${m.v?V[m.v]:'not marked'}"><i><img src="${esc(p.f)}" alt="${esc(p.alt)}">${m.v?`<svg class="mk" viewBox="0 0 100 64" preserveAspectRatio="none">${MK[m.v]}</svg>`:''}</i><span>${i+1}${m.v?' '+V[m.v]:''}${m.note||m.pins?.length?', with notes':''}${p.v?' (moves)':''}</span></button>`}).join('')}</div>
   <div class="end" id="end"></div>`;
   $('b').querySelectorAll('.f').forEach(x=>x.onclick=()=>{at=+x.dataset.i;open()});
   const E=$('end');if(n<b.pics.length)return;
@@ -63,7 +63,7 @@ function draw(){
   if($('fin'))$('fin').onclick=()=>{if(!S.boards[b.id]?.best){say('Pick one first, or "None of them".');return}put('boards',b.id,{done:new Date().toISOString()});draw()}}
 function pins(){const b=board(),p=b.pics[at],m=mark(b.id,p.id);$('pic').querySelectorAll('.pin').forEach(x=>x.remove());(m.pins||[]).forEach((q,i)=>{const e=document.createElement('span');e.className='pin';e.textContent=i+1;e.style.left=q.x*100+'%';e.style.top=q.y*100+'%';$('pic').append(e)})}
 function open(focus=-1){const b=board(),p=b.pics[at],id=b.id+'.'+p.id,m=mark(b.id,p.id),P=m.pins||[],save=(o,w)=>put('marks',id,o,w);
-  if($('pic').dataset.id!=id){$('pic').dataset.id=id;$('pic').innerHTML=`<img src="${esc(p.f)}" alt="${esc(p.alt)}">`}pins();
+  if($('pic').dataset.id!=id){$('pic').dataset.id=id;$('pic').innerHTML=p.v?`<video src="${esc(p.v)}" poster="${esc(p.f)}" aria-label="${esc(p.alt)}" autoplay loop muted playsinline ${matchMedia('(prefers-reduced-motion:reduce)').matches?'controls':''}></video>`:`<img src="${esc(p.f)}" alt="${esc(p.alt)}">`}pins();
   $('side').innerHTML=`<h2>Picture ${at+1} of ${b.pics.length}</h2><p>${esc(b.ask)}</p><div class="r">${Object.entries(V).map(([k,t])=>`<button class="b" data-v="${k}" aria-pressed="${m.v==k}">${t}</button>`).join('')}</div>
   <textarea id="note" aria-label="Note on the whole picture" placeholder="Why? A few words are plenty."></textarea><p>Tap the picture to put a note on a spot.</p>
   ${P.map((q,i)=>`<div class="pn"><b>${i+1}</b><textarea data-n="${i}" aria-label="Note on spot ${i+1}"></textarea><button class="b" data-x="${i}" aria-label="Remove spot ${i+1}">×</button></div>`).join('')}
@@ -76,7 +76,7 @@ function open(focus=-1){const b=board(),p=b.pics[at],id=b.id+'.'+p.id,m=mark(b.i
   $('pic').onclick=e=>{const r=$('pic').firstChild.getBoundingClientRect(),n=(mark(b.id,p.id).pins||[]).length;if(n>=9){say('Nine spots is the most for one picture.');return}save({pins:edit(Q=>Q.push({x:+((e.clientX-r.left)/r.width).toFixed(3),y:+((e.clientY-r.top)/r.height).toFixed(3),t:''}))});open(n)};
   $('prev').onclick=()=>go(-1);$('nxt').onclick=()=>go(1);$('shut').onclick=()=>$('d').close();if(!$('d').open)$('d').showModal()}
 function go(s){const n=board().pics.length;if(at+s>=n){$('d').close();return}at=Math.max(0,at+s);$('d').scrollTop=0;open()}
-$('d').addEventListener('close',draw);
+$('d').addEventListener('close',()=>{$('pic').querySelector('video')?.pause();$('pic').dataset.id='';draw()});
 addEventListener('keydown',e=>{if(!$('d').open||e.target.tagName=='TEXTAREA'||e.metaKey||e.ctrlKey||e.altKey)return;const k={k:'keep',s:'steal',x:'kill'}[e.key.toLowerCase()];
   if(k)$('side').querySelector(`[data-v=${k}]`).click();else if(e.key=='ArrowRight')go(1);else if(e.key=='ArrowLeft'&&at)go(-1)});
 const asked=()=>{$('asked').innerHTML=Object.values(S.asks).sort((a,b)=>a.at<b.at?1:-1).map(a=>`<li>${esc(a.t)}</li>`).join('')};

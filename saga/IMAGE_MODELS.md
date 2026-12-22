@@ -91,6 +91,18 @@ Six shadowless greys (`board.ask`), one line each to say with light, two models,
 - **Our grey misled one of them.** The strip of far ground just under the skyline comes out dark, and GPT took its lower edge for the horizon.
 - **Describe the sky every time.** The one prompt that did not say it was dark got a white one.
 
+## What happened when we asked them to invent (21 December, twenty-six pictures and three clips)
+
+Text only, no picture sent: a masked dockworker, a cargo ship, a subspace tunnel (`boards/round1/`; every request is in `requests.json` word for word, with hashes).
+
+- **An open question gets the average answer.** Four makers, one brief, no idea supplied: four gas masks with a hose and an orange strap; three long boxes and a runabout; four insides of an animal.
+- **Forbidding the average helps; supplying an idea helps more.** "Not for breathing, one a child could draw" gave two real masks out of two. One odd idea each ("a mask for listening to a hull", "a ship jointed like a
+  caterpillar", "threads hanging in rows, one of them cut") gave twelve pictures no two of which are alike. They are good at drawing an idea and poor at having one. So the ideas come from Ellie or from us, and nobody asks a generator "what should it look like?"
+- **Our own twelve, built by three builders who saw none of this, were as far apart as those,** because each had been given its idea too.
+- **A clip can be made to close on itself** by giving the same picture as first and last frame (Veo 3.1 takes both). It gets home by cross-fading the detail: fine for judging a mood, no use for timing.
+- **A clip does not do as it is told.** One of three ignored "the ship travels past the threads" and invented an event of its own. It is on the board, and says so.
+- **Cost:** 1,025 credits: 181 for the first fourteen pictures, 364 for the next twelve (larger, dearer models), 480 for three eight-second clips at the lightest setting.
+
 ## Running one at home (looked into 21 December, parked by Ellie)
 
 From model pages only; nothing was installed or run. The machine has a 12 GB RTX 4070 and 32 GB of memory.

@@ -1,0 +1,234 @@
+[
+ {
+  "file": "pilot_nb.png",
+  "model": "Nano Banana 3",
+  "date": "2026-12-21",
+  "openart_history": "7MhWhVM0PZHougXrHVlx",
+  "sha256": "7e823ce5b3da14ae1e49cbc16cad71f95697283ba7ecd6e112304e384cb85884",
+  "prompt": "A character design sheet for an animated film: one full standing figure at the left, and at the right a large head-and-shoulders view of the same person. Plain dark backdrop.\n\nThe person is a cargo pilot and dockworker at an orbital container yard. Their whole face is covered by a mask that is a piece of working equipment for that job; invent the equipment, so that anyone can see it was made to do something. They are tall, long-limbed, narrow-shouldered and slight, and nobody could say whether they are a man or a woman. They stand as if they have been told to move and are not going to: weight on one leg, chin slightly up, unhurried, hands at rest. Practical layered work clothes, worn in, with one strong diagonal of orange. They should carry a faint echo of a masked street protester without being one: everything they wear is there because of the work.\n\nDrawn as a wood engraving printed in a few flat inks: near-black, deep indigo, slate grey, bone white and burnt orange. Tone is made by engraved lines that follow the form. A few large, clear shapes. One hard white light from the side and a warm orange glow from below. No lettering, no symbols, no border."
+ },
+ {
+  "file": "pilot_gp.png",
+  "model": "GPT Image 2.5 Sunburst",
+  "date": "2026-12-21",
+  "openart_history": "CShkSTQD1LIZvtZrOdsP",
+  "sha256": "a3e7b2c2a55deb87cc2e745dc3058456bba00332b67635beeca8611912a6f639",
+  "prompt": "A character design sheet for an animated film: one full standing figure at the left, and at the right a large head-and-shoulders view of the same person. Plain dark backdrop.\n\nThe person is a cargo pilot and dockworker at an orbital container yard. Their whole face is covered by a mask that is a piece of working equipment for that job; invent the equipment, so that anyone can see it was made to do something. They are tall, long-limbed, narrow-shouldered and slight, and nobody could say whether they are a man or a woman. They stand as if they have been told to move and are not going to: weight on one leg, chin slightly up, unhurried, hands at rest. Practical layered work clothes, worn in, with one strong diagonal of orange. They should carry a faint echo of a masked street protester without being one: everything they wear is there because of the work.\n\nDrawn as a wood engraving printed in a few flat inks: near-black, deep indigo, slate grey, bone white and burnt orange. Tone is made by engraved lines that follow the form. A few large, clear shapes. One hard white light from the side and a warm orange glow from below. No lettering, no symbols, no border."
+ },
+ {
+  "file": "pilot_sd.png",
+  "model": "Seedream 5.5",
+  "date": "2026-12-21",
+  "openart_history": "DMD4ZNKWBBn9luBzPMXn",
+  "sha256": "99b5829bca6bf87e178a967db44f0a5e8574c22331eb41086cb76fdc335fa307",
+  "prompt": "A character design sheet for an animated film: one full standing figure at the left, and at the right a large head-and-shoulders view of the same person. Plain dark backdrop.\n\nThe person is a cargo pilot and dockworker at an orbital container yard. Their whole face is covered by a mask that is a piece of working equipment for that job; invent the equipment, so that anyone can see it was made to do something. They are tall, long-limbed, narrow-shouldered and slight, and nobody could say whether they are a man or a woman. They stand as if they have been told to move and are not going to: weight on one leg, chin slightly up, unhurried, hands at rest. Practical layered work clothes, worn in, with one strong diagonal of orange. They should carry a faint echo of a masked street protester without being one: everything they wear is there because of the work.\n\nDrawn as a wood engraving printed in a few flat inks: near-black, deep indigo, slate grey, bone white and burnt orange. Tone is made by engraved lines that follow the form. A few large, clear shapes. One hard white light from the side and a warm orange glow from below. No lettering, no symbols, no border."
+ },
+ {
+  "file": "pilot_ms.png",
+  "model": "Muse Image 2",
+  "date": "2026-12-21",
+  "openart_history": "Ln7qGgVEViqVcZlqAIRo",
+  "sha256": "227e389a162ed1343aecca6616d344e54bbc6a58987a47c8b2c22b26b9c12150",
+  "prompt": "A character design sheet for an animated film: one full standing figure at the left, and at the right a large head-and-shoulders view of the same person. Plain dark backdrop.\n\nThe person is a cargo pilot and dockworker at an orbital container yard. Their whole face is covered by a mask that is a piece of working equipment for that job; invent the equipment, so that anyone can see it was made to do something. They are tall, long-limbed, narrow-shouldered and slight, and nobody could say whether they are a man or a woman. They stand as if they have been told to move and are not going to: weight on one leg, chin slightly up, unhurried, hands at rest. Practical layered work clothes, worn in, with one strong diagonal of orange. They should carry a faint echo of a masked street protester without being one: everything they wear is there because of the work.\n\nDrawn as a wood engraving printed in a few flat inks: near-black, deep indigo, slate grey, bone white and burnt orange. Tone is made by engraved lines that follow the form. A few large, clear shapes. One hard white light from the side and a warm orange glow from below. No lettering, no symbols, no border."
+ },
+ {
+  "file": "yard_nb.png",
+  "model": "Nano Banana 3",
+  "date": "2026-12-21",
+  "openart_history": "cz0UwdJLi5rXdNua6Pjm",
+  "sha256": "2f58485019245bb6ebc31a102d0f311cccdaf2fefe2ff8ff32185b35fd9af17b",
+  "prompt": "A wide frame from an animated science fiction film: one cargo ship at a family-owned container yard in orbit, high above a planet covered from pole to pole in prairie.\n\nThe ship is the subject. It carries shipping containers, it is a working vehicle and not a warship, and it was built to travel through long tunnels. Invent its shape, so that its outline could not be mistaken for any famous film spaceship. The yard is made of open truss piers, gantry cranes and stacks of standard containers, thirty or forty years old and well used, not a military base. One tiny person shows the scale. The planet fills a third to a half of the frame, close enough to see dry golden grassland, wind patterns in the grass, one long river and flat-topped storms with shadows. It must read as grassland, not as a desert and not as a gas giant.\n\nDrawn as a wood engraving printed in a few flat inks: near-black, deep indigo, slate grey, bone white and burnt orange. Tone is made by engraved lines that follow the form. Three large shapes: ship, yard, planet. One hard white sun from the side. Black sky with few stars. No lettering, no symbols, no border."
+ },
+ {
+  "file": "yard_gp.png",
+  "model": "GPT Image 2.5 Sunburst",
+  "date": "2026-12-21",
+  "openart_history": "qriIheQPMdbqpBTICt7p",
+  "sha256": "29fefb2509f7d40950ca7a323b8b00e9158c4e891ca3dcf5001c2f179d1badc7",
+  "prompt": "A wide frame from an animated science fiction film: one cargo ship at a family-owned container yard in orbit, high above a planet covered from pole to pole in prairie.\n\nThe ship is the subject. It carries shipping containers, it is a working vehicle and not a warship, and it was built to travel through long tunnels. Invent its shape, so that its outline could not be mistaken for any famous film spaceship. The yard is made of open truss piers, gantry cranes and stacks of standard containers, thirty or forty years old and well used, not a military base. One tiny person shows the scale. The planet fills a third to a half of the frame, close enough to see dry golden grassland, wind patterns in the grass, one long river and flat-topped storms with shadows. It must read as grassland, not as a desert and not as a gas giant.\n\nDrawn as a wood engraving printed in a few flat inks: near-black, deep indigo, slate grey, bone white and burnt orange. Tone is made by engraved lines that follow the form. Three large shapes: ship, yard, planet. One hard white sun from the side. Black sky with few stars. No lettering, no symbols, no border."
+ },
+ {
+  "file": "yard_sd.png",
+  "model": "Seedream 5.5",
+  "date": "2026-12-21",
+  "openart_history": "8HWXcNen5fe2mUD7j530",
+  "sha256": "85d065d366bd02e5149246f810309a35606503cabc0b4915b03b51e1e86e0460",
+  "prompt": "A wide frame from an animated science fiction film: one cargo ship at a family-owned container yard in orbit, high above a planet covered from pole to pole in prairie.\n\nThe ship is the subject. It carries shipping containers, it is a working vehicle and not a warship, and it was built to travel through long tunnels. Invent its shape, so that its outline could not be mistaken for any famous film spaceship. The yard is made of open truss piers, gantry cranes and stacks of standard containers, thirty or forty years old and well used, not a military base. One tiny person shows the scale. The planet fills a third to a half of the frame, close enough to see dry golden grassland, wind patterns in the grass, one long river and flat-topped storms with shadows. It must read as grassland, not as a desert and not as a gas giant.\n\nDrawn as a wood engraving printed in a few flat inks: near-black, deep indigo, slate grey, bone white and burnt orange. Tone is made by engraved lines that follow the form. Three large shapes: ship, yard, planet. One hard white sun from the side. Black sky with few stars. No lettering, no symbols, no border."
+ },
+ {
+  "file": "yard_ms.png",
+  "model": "Muse Image 2",
+  "date": "2026-12-21",
+  "openart_history": "TS0EZgWnncFke2rGK7oS",
+  "sha256": "965ffeb5c5ddedc58447c3c901f75fc93cdfc00b2b8adcb7443a7afb3e831907",
+  "prompt": "A wide frame from an animated science fiction film: one cargo ship at a family-owned container yard in orbit, high above a planet covered from pole to pole in prairie.\n\nThe ship is the subject. It carries shipping containers, it is a working vehicle and not a warship, and it was built to travel through long tunnels. Invent its shape, so that its outline could not be mistaken for any famous film spaceship. The yard is made of open truss piers, gantry cranes and stacks of standard containers, thirty or forty years old and well used, not a military base. One tiny person shows the scale. The planet fills a third to a half of the frame, close enough to see dry golden grassland, wind patterns in the grass, one long river and flat-topped storms with shadows. It must read as grassland, not as a desert and not as a gas giant.\n\nDrawn as a wood engraving printed in a few flat inks: near-black, deep indigo, slate grey, bone white and burnt orange. Tone is made by engraved lines that follow the form. Three large shapes: ship, yard, planet. One hard white sun from the side. Black sky with few stars. No lettering, no symbols, no border."
+ },
+ {
+  "file": "tunnel_nb.jpg",
+  "model": "Nano Banana 3",
+  "date": "2026-12-21",
+  "openart_history": "BE2u1LpszlCDTuNMBizi",
+  "sha256": "95ea21f0d26349cf4500a486a511cf6817034c122f0859fc06d3da7ff160c194",
+  "prompt": "A wide frame from an animated science fiction film: the inside of a tunnel outside ordinary space, through which ships travel faster than light. One small cargo ship is passing through it, black against the walls, with a single small warm lamp at its front.\n\nThe tunnel was manufactured by immense worms, long extinct, for reasons of their own; it was not made for people. It should be recognisable at once as the place where a film goes when a ship makes the jump, and then feel wrong: eerie, psychedelic, with a breath of the end of the world. The fear in it is the fear of deep open water, of something with no floor. The scale is far beyond the ship. Invent what the walls are and what lies ahead.\n\nThere are no stars anywhere. There are no streaks of starlight, no lightning, no blue cloud tube, and no bright white exit at the end.\n\nDrawn as a wood engraving printed in a few flat inks: near-black, deep indigo, violet, cyan and a little magenta. Tone is made by engraved lines that follow the form. A few enormous shapes. No lettering, no symbols, no border."
+ },
+ {
+  "file": "tunnel_gp.png",
+  "model": "GPT Image 2.5 Sunburst",
+  "date": "2026-12-21",
+  "openart_history": "j4TugnISlZ9APz80lJ6N",
+  "sha256": "e44d5eaf686d13b6d0edd608a496a83ba086c966fd74f773c327d69fe3edc237",
+  "prompt": "A wide frame from an animated science fiction film: the inside of a tunnel outside ordinary space, through which ships travel faster than light. One small cargo ship is passing through it, black against the walls, with a single small warm lamp at its front.\n\nThe tunnel was manufactured by immense worms, long extinct, for reasons of their own; it was not made for people. It should be recognisable at once as the place where a film goes when a ship makes the jump, and then feel wrong: eerie, psychedelic, with a breath of the end of the world. The fear in it is the fear of deep open water, of something with no floor. The scale is far beyond the ship. Invent what the walls are and what lies ahead.\n\nThere are no stars anywhere. There are no streaks of starlight, no lightning, no blue cloud tube, and no bright white exit at the end.\n\nDrawn as a wood engraving printed in a few flat inks: near-black, deep indigo, violet, cyan and a little magenta. Tone is made by engraved lines that follow the form. A few enormous shapes. No lettering, no symbols, no border."
+ },
+ {
+  "file": "tunnel_sd.png",
+  "model": "Seedream 5.5",
+  "date": "2026-12-21",
+  "openart_history": "oTz7VNwmzmuvy98xcdSQ",
+  "sha256": "7e92307d70597d957d455a4195ce97393115a54e79a997f3cf183a4b46f863a3",
+  "prompt": "A wide frame from an animated science fiction film: the inside of a tunnel outside ordinary space, through which ships travel faster than light. One small cargo ship is passing through it, black against the walls, with a single small warm lamp at its front.\n\nThe tunnel was manufactured by immense worms, long extinct, for reasons of their own; it was not made for people. It should be recognisable at once as the place where a film goes when a ship makes the jump, and then feel wrong: eerie, psychedelic, with a breath of the end of the world. The fear in it is the fear of deep open water, of something with no floor. The scale is far beyond the ship. Invent what the walls are and what lies ahead.\n\nThere are no stars anywhere. There are no streaks of starlight, no lightning, no blue cloud tube, and no bright white exit at the end.\n\nDrawn as a wood engraving printed in a few flat inks: near-black, deep indigo, violet, cyan and a little magenta. Tone is made by engraved lines that follow the form. A few enormous shapes. No lettering, no symbols, no border."
+ },
+ {
+  "file": "tunnel_ms.png",
+  "model": "Muse Image 2",
+  "date": "2026-12-21",
+  "openart_history": "opcfNI0xVcmB0xO05mCH",
+  "sha256": "e2bfd0e1a2f77b895a1bf5eee70e03b98674f2ce880658a3fa77aa5d541828c8",
+  "prompt": "A wide frame from an animated science fiction film: the inside of a tunnel outside ordinary space, through which ships travel faster than light. One small cargo ship is passing through it, black against the walls, with a single small warm lamp at its front.\n\nThe tunnel was manufactured by immense worms, long extinct, for reasons of their own; it was not made for people. It should be recognisable at once as the place where a film goes when a ship makes the jump, and then feel wrong: eerie, psychedelic, with a breath of the end of the world. The fear in it is the fear of deep open water, of something with no floor. The scale is far beyond the ship. Invent what the walls are and what lies ahead.\n\nThere are no stars anywhere. There are no streaks of starlight, no lightning, no blue cloud tube, and no bright white exit at the end.\n\nDrawn as a wood engraving printed in a few flat inks: near-black, deep indigo, violet, cyan and a little magenta. Tone is made by engraved lines that follow the form. A few enormous shapes. No lettering, no symbols, no border."
+ },
+ {
+  "file": "pilot_gp2.png",
+  "model": "GPT Image 2.5 Sunburst",
+  "date": "2026-12-21",
+  "openart_history": "P5qiocnJOxhJNqHWXlnC",
+  "sha256": "5e8b00170811c9cc0a5ea9d75929d3da883d7812f35bb5744ac35802b99c8395",
+  "prompt": "A character design sheet for an animated film: one full standing figure at the left, and at the right a large head-and-shoulders view of the same person. Plain dark backdrop.\n\nThe person is a cargo pilot and dockworker at an orbital container yard. Their whole face is covered by a mask that belongs to their work, and the work it belongs to is not breathing: it might be for signalling, for looking at raw sunlight, for listening to a hull, for being recognised at a distance, or for something you invent. It is one simple, memorable object that a child could draw from memory, with bare smooth surfaces and a single working part. No hoses, no canisters, no goggles, no rivets.\n\nThey are tall, long-limbed, narrow-shouldered and slight, and nobody could say whether they are a man or a woman. They stand as if they have been told to move and are not going to: weight on one leg, chin slightly up, unhurried, hands at rest. Long loose work clothes with an unusual outline, not military, one part of them orange. They should carry a faint echo of a masked street protester without being one.\n\nDrawn as a wood engraving printed in a few flat inks: near-black, deep indigo, slate grey, bone white and burnt orange. Tone is made by engraved lines that follow the form. A few large, clear shapes. One hard white light from the side and a warm orange glow from below. No lettering, no symbols, no border."
+ },
+ {
+  "file": "pilot_sd2.png",
+  "model": "Seedream 5.5",
+  "date": "2026-12-21",
+  "openart_history": "1bPQCcySOgJ5OYXp5L7F",
+  "sha256": "1dbeae8911ad58c38c55531d1233a27e36bd2b7f5428c955d7b1800d2e57f4a1",
+  "prompt": "A character design sheet for an animated film: one full standing figure at the left, and at the right a large head-and-shoulders view of the same person. Plain dark backdrop.\n\nThe person is a cargo pilot and dockworker at an orbital container yard. Their whole face is covered by a mask that belongs to their work, and the work it belongs to is not breathing: it might be for signalling, for looking at raw sunlight, for listening to a hull, for being recognised at a distance, or for something you invent. It is one simple, memorable object that a child could draw from memory, with bare smooth surfaces and a single working part. No hoses, no canisters, no goggles, no rivets.\n\nThey are tall, long-limbed, narrow-shouldered and slight, and nobody could say whether they are a man or a woman. They stand as if they have been told to move and are not going to: weight on one leg, chin slightly up, unhurried, hands at rest. Long loose work clothes with an unusual outline, not military, one part of them orange. They should carry a faint echo of a masked street protester without being one.\n\nDrawn as a wood engraving printed in a few flat inks: near-black, deep indigo, slate grey, bone white and burnt orange. Tone is made by engraved lines that follow the form. A few large, clear shapes. One hard white light from the side and a warm orange glow from below. No lettering, no symbols, no border."
+ },
+ {
+  "file": "pilot_mirror.png",
+  "model": "GPT Image 2.6 Sunburst",
+  "date": "2026-12-21",
+  "openart_history": "P7qM3fn7vOVYiCKyLeax",
+  "sha256": "17541097038b2946842f1b641bad0bb8c83c7c4ea4bdb94218d58cefea17bd59",
+  "prompt": "A character design sheet for an animated film: one full standing figure at the left, and at the right a large head-and-shoulders view of the same person. Plain dark backdrop.\n\nA cargo pilot and dockworker at an orbital container yard above a golden prairie planet. Their mask is a single convex mirror that covers the whole face, a sun-shade for working in raw sunlight: polished, slightly dented, with no eyes and no features. The face you see is a small bent reflection of the bright curved horizon and of whoever is looking. A soft hood is drawn close round its rim.\n\nThey are tall, long-limbed, narrow-shouldered and slight, and nobody could say whether they are a man or a woman. They stand as if they have been told to move and are not going to: weight on one leg, chin slightly up, hands in pockets. A long, narrow, much-mended work coat, not military, one sleeve orange.\n\nDrawn as a wood engraving printed in a few flat inks: near-black, deep indigo, slate grey, bone white and burnt orange. Tone is made by engraved lines that follow the form. A few large, clear shapes. One hard white light from the side and a warm orange glow from below. No lettering, no symbols, no border."
+ },
+ {
+  "file": "pilot_dish.png",
+  "model": "GPT Image 2.6 Sunburst",
+  "date": "2026-12-21",
+  "openart_history": "70bB8hk2nlDPrmMLf9Xm",
+  "sha256": "bbea851370db3d4f429e9a8fbbce94980f0769828f1a30a480b82cfe504fd991",
+  "prompt": "A character design sheet for an animated film: one full standing figure at the left, and at the right a large head-and-shoulders view of the same person. Plain dark backdrop.\n\nA cargo pilot and dockworker at an orbital container yard. Their mask is a listening mask: they press it against a ship's hull to hear what is wrong inside. The whole front of the face is one shallow round dish of pale wood or horn, worn smooth in the middle from use, turned a little to one side of the head, with nothing on it but fine concentric rings. It hides the face completely and looks patient and attentive and strange.\n\nThey are tall, long-limbed, narrow-shouldered and slight, and nobody could say whether they are a man or a woman. They stand as if they have been told to move and are not going to: weight on one leg, chin slightly up, one hand resting flat against a wall. A loose high-collared smock over long trousers and heavy boots, cropped hair, one broad band of orange wrapped diagonally round the body.\n\nDrawn as a wood engraving printed in a few flat inks: near-black, deep indigo, slate grey, bone white and burnt orange. Tone is made by engraved lines that follow the form. A few large, clear shapes. One hard white light from the side and a warm orange glow from below. No lettering, no symbols, no border."
+ },
+ {
+  "file": "pilot_dazzle.jpg",
+  "model": "Nano Banana 3",
+  "date": "2026-12-21",
+  "openart_history": "eOP1PNSvVg7u5WHRoTAQ",
+  "sha256": "5cde640823b6714119383de565a6cf0323c30293efba486fd88da3a5bbf3219b",
+  "prompt": "A character design sheet for an animated film: one full standing figure at the left, and at the right a large head-and-shoulders view of the same person. Plain dark backdrop.\n\nA cargo pilot and dockworker at an orbital container yard. Crane drivers have to tell one worker from another at half a mile, so every docker paints their own mask. This one is a plain flat-fronted shield of thin steel, bent once down the middle like a folded card, painted by hand in big crooked dazzle-ship stripes of bone white, black and orange that break up the face so you cannot find the eyes at first. The eyes are there: two small dark holes, not quite level, looking straight at you.\n\nThey are tall, long-limbed, narrow-shouldered and slight, and nobody could say whether they are a man or a woman. They stand as if they have been told to move and are not going to: weight on one leg, chin slightly up, thumbs hooked in a belt. A short loose jacket, very wide long trousers, a coil of cargo line over one shoulder.\n\nDrawn as a wood engraving printed in a few flat inks: near-black, deep indigo, slate grey, bone white and burnt orange. Tone is made by engraved lines that follow the form. A few large, clear shapes. One hard white light from the side and a warm orange glow from below. No lettering, no symbols, no border."
+ },
+ {
+  "file": "pilot_veil.jpg",
+  "model": "Nano Banana 3",
+  "date": "2026-12-21",
+  "openart_history": "QIU2jI6IhstnJ3KFsiKf",
+  "sha256": "2a51c0ef1c8fc027cae77a08ed42fa6870f38d1553b5a49272ac3c785e62b73d",
+  "prompt": "A character design sheet for an animated film: one full standing figure at the left, and at the right a large head-and-shoulders view of the same person. Plain dark backdrop.\n\nA cargo pilot and dockworker at an orbital yard that ships grain. Against the dust they wear a grain veil: a tall soft hood whose whole front is a panel of fine woven dark mesh, gathered at the neck like a sack and falling in long folds over the shoulders. Lit from the side, the mesh lets you see only the edge of a cheekbone and one eye. It is somewhere between a beekeeper, a mourner and somebody who does not want to be photographed.\n\nThey are tall, long-limbed, narrow-shouldered and slight, and nobody could say whether they are a man or a woman. They stand as if they have been told to move and are not going to: weight on one leg, chin slightly up, arms loosely folded. Long plain layered work clothes, gloves tucked in a belt, an orange lining that shows where the coat falls open.\n\nDrawn as a wood engraving printed in a few flat inks: near-black, deep indigo, slate grey, bone white and burnt orange. Tone is made by engraved lines that follow the form. A few large, clear shapes. One hard white light from the side and a warm orange glow from below. No lettering, no symbols, no border."
+ },
+ {
+  "file": "yard_caterpillar.png",
+  "model": "GPT Image 2.6 Sunburst",
+  "date": "2026-12-21",
+  "openart_history": "ROtCdsBoGZZZBP5FoG0v",
+  "sha256": "e396c901c4cc09b5370f3b6a861a386a0d76d630223d3172fa8ecec5f08cdb74",
+  "prompt": "A wide frame from an animated science fiction film: one cargo ship leaving a family-owned container yard in orbit, high above a planet covered in golden prairie.\n\nThe ship is the subject, and it is jointed like a caterpillar: thirty short round segments in a row, each a cradle holding a few shipping containers, joined by thick leather-like bellows, so that the whole length bends in a long lazy curve across the picture as it turns out of the yard. It has a small blunt head with two lit windows. It was built to follow the bends of long tunnels. It is old, patient, faintly alive, and enormous.\n\nThe yard is open truss piers, gantry cranes and stacks of standard containers, forty years old, not a military base. One tiny person shows the scale. The planet fills the lower part of the frame: dry grassland combed by wind, one river, flat-topped storms with shadows.\n\nDrawn as a wood engraving printed in a few flat inks: near-black, deep indigo, slate grey, bone white and burnt orange. Tone is made by engraved lines that follow the form. Three large shapes: ship, yard, planet. One hard white sun from the side. Black sky with few stars. No lettering, no symbols, no border."
+ },
+ {
+  "file": "yard_raft.png",
+  "model": "Nano Banana 3",
+  "date": "2026-12-21",
+  "openart_history": "HOEdOLHWTMvTgEY8YIsk",
+  "sha256": "0a2965ffe7feef9485cb2794bc61e7a508ea6f050d99150af7e25332dcbd2a8f",
+  "prompt": "A wide frame from an animated science fiction film: one cargo ship at a family-owned container yard in orbit, high above a planet covered in golden prairie.\n\nThe ship is the subject, and it is a raft: five or six worn-out hulls of quite different ages and shapes, lashed side by side with cables and beams and flown as one, with shipping containers piled on deck between them under nets, a patched awning, a crooked mast of lamps, and a wheelhouse from some much older vessel on top. Three generations have added to it. Its outline is wide, low and ragged, like a village that decided to leave.\n\nThe yard is open truss piers, gantry cranes and stacks of standard containers, forty years old, not a military base. One tiny person shows the scale. The planet fills the lower part of the frame: dry grassland combed by wind, one river, flat-topped storms with shadows.\n\nDrawn as a wood engraving printed in a few flat inks: near-black, deep indigo, slate grey, bone white and burnt orange. Tone is made by engraved lines that follow the form. Three large shapes: ship, yard, planet. One hard white sun from the side. Black sky with few stars. No lettering, no symbols, no border."
+ },
+ {
+  "file": "yard_wheel.jpg",
+  "model": "FLUX 3.1 Image",
+  "date": "2026-12-21",
+  "openart_history": "AJVHacR0xfPxOiEw1PHw",
+  "sha256": "9b9dcd735b2dff7ecea1c1812d6cd2c2d2c253bd2333634d7dfe58663b28e560",
+  "prompt": "A wide frame from an animated science fiction film: one cargo ship at a family-owned container yard in orbit, high above a planet covered in golden prairie.\n\nThe ship is the subject, and it is a wheel: a colossal upright spoked drum, like a paddle wheel or a giant hay rake, that rolls along the inside walls of long tunnels. Shipping containers are held all the way round its rim like the buckets of a water wheel, and the crew live in a little lantern-like house that hangs level at the axle while everything turns about it.\n\nThe yard is open truss piers, gantry cranes and stacks of standard containers, forty years old, not a military base. One tiny person shows the scale. The planet fills the lower part of the frame: dry grassland combed by wind, one river, flat-topped storms with shadows.\n\nDrawn as a wood engraving printed in a few flat inks: near-black, deep indigo, slate grey, bone white and burnt orange. Tone is made by engraved lines that follow the form. Three large shapes: ship, yard, planet. One hard white sun from the side. Black sky with few stars. No lettering, no symbols, no border."
+ },
+ {
+  "file": "tunnel_maelstrom.png",
+  "model": "GPT Image 2.6 Sunburst",
+  "date": "2026-12-21",
+  "openart_history": "y6Dilh7sm1WhunDSgjgT",
+  "sha256": "c50e585bbee1c82b0702fba9a9a0746d75627eadd8242ed6f3b76b8f8837aaf3",
+  "prompt": "A wide frame from an animated science fiction film: a place outside ordinary space, through which ships travel faster than light. A maelstrom seen from its rim: an immense smooth funnel of ruled violet lines, a whirlpool the size of a country, turning so slowly that it seems to stand still, its throat going down to a black that has no bottom. One small cargo ship creeps round the inside slope, black, tilted, with a single small warm lamp at its front whose light touches the wall beside it. Far below, other much older things are going round too.\n\nIt was manufactured, by immense worms long extinct, and you can see the seams. It should be recognisable at once as the place where a film goes when a ship makes the jump, and then feel wrong: eerie, psychedelic, with a breath of the end of the world, and the fear of deep open water.\n\nThere are no stars anywhere, no streaks of starlight, no lightning, no bright white exit.\n\nDrawn as a wood engraving printed in a few flat inks: near-black, deep indigo, violet, cyan and a little magenta. Tone is made by engraved lines that follow the form. A few enormous, simple shapes. No lettering, no symbols, no border."
+ },
+ {
+  "file": "tunnel_nave.png",
+  "model": "GPT Image 2.6 Sunburst",
+  "date": "2026-12-21",
+  "openart_history": "o1RyAf5c8FEuQbhSIl0i",
+  "sha256": "86a1737659f4a4dbfa401e1f0e540d9fe253681ac0e2300cfb6375e6e9d6566f",
+  "prompt": "A wide frame from an animated science fiction film: a place outside ordinary space, through which ships travel faster than light. It is a nave without a floor: countless vertical threads as thick as rivers, spun long ago by immense worms and hanging in perfectly regular rows from a height that cannot be seen into a depth that cannot be seen, like the pipes of an organ or rain that has stopped falling. They recede in every direction and make a long aisle. One small cargo ship goes down the aisle, black, side on, with a single small warm lamp at its front; only the nearest threads catch its light. Far off, one of the threads has been cut, and its end hangs loose.\n\nIt should be recognisable as the place where a film goes when a ship makes the jump, and then feel wrong: eerie, psychedelic, with a breath of the end of the world, and the fear of deep open water.\n\nThere are no stars anywhere, no streaks of starlight, no lightning, no bright white exit.\n\nDrawn as a wood engraving printed in a few flat inks: near-black, deep indigo, violet, cyan and a little magenta. Tone is made by engraved lines. A few enormous, simple shapes, strict and repetitive, not organic. No lettering, no symbols, no border."
+ },
+ {
+  "file": "tunnel_honeycomb.jpg",
+  "model": "Nano Banana 3",
+  "date": "2026-12-21",
+  "openart_history": "ggcH7XjdCVti0e2eMW8b",
+  "sha256": "efef03a91b8c8923f570e90390925c1ae0ab4585a8dcf4fd1f2d492768f86a1c",
+  "prompt": "A wide frame from an animated science fiction film: a place outside ordinary space, through which ships travel faster than light. The ship flies between two endless surfaces, one above and one below, each a honeycomb of perfect six-sided cells the size of cities, both bending slowly away until they meet at the horizon. Every cell is sealed with a pale lid except a few, scattered, that stand open and black. One small cargo ship passes low over an open cell, black, with a single small warm lamp at its front that lights the rim and shows nothing inside.\n\nIt was manufactured by immense worms, long extinct, for a purpose nobody knows. It should be recognisable as the place where a film goes when a ship makes the jump, and then feel wrong: eerie, psychedelic, with a breath of the end of the world, and the fear of deep open water.\n\nThere are no stars anywhere, no streaks of starlight, no lightning, no bright white exit.\n\nDrawn as a wood engraving printed in a few flat inks: near-black, deep indigo, violet, cyan and a little magenta. Tone is made by engraved lines. Geometric, strict and repetitive, not organic. A few enormous simple shapes. No lettering, no symbols, no border."
+ },
+ {
+  "file": "tunnel_blacksun.png",
+  "model": "GPT Image 2.6 Sunburst",
+  "date": "2026-12-21",
+  "openart_history": "UTLokrB5A0rj7naxgBUD",
+  "sha256": "13ba1d3225dd82338cde705721d62bfcf125db2f1e5313a9d14918e48d731123",
+  "prompt": "A wide frame from an animated science fiction film: a place outside ordinary space, through which ships travel faster than light. The whole picture is hard-edged concentric bands, like a 1960s op art print, that curve inward and downward and seem to swell and move: black and bone white at the edges of the picture, then black and violet, then black and deep red as they go down toward a centre which is a plain flat black sun with a thin burning rim. It hurts slightly to look at. One small cargo ship hangs in front of the bands, a clean black silhouette, very small, with a single small warm lamp at its front, heading for the black sun. Its size makes the bands the size of planets.\n\nIt should be recognisable as the place where a film goes when a ship makes the jump, and then feel like the end of the world, calm and enormous, with the fear of deep open water.\n\nThere are no stars anywhere, no streaks of starlight, no lightning, no bright white exit.\n\nDrawn as a woodcut in flat inks with engraved lines at the edges of the bands. Geometric, strict and repetitive. Very few shapes. No lettering, no symbols, no border."
+ },
+ {
+  "file": "tunnel_sea.jpg",
+  "model": "Nano Banana 3",
+  "date": "2026-12-21",
+  "openart_history": "jYzWhx8chbs9iEuXio1U",
+  "sha256": "5da00485af204e7c6675f92df2fa22b52ebec7afea66f88b56e5642006ae9213",
+  "prompt": "A wide frame from an animated science fiction film: a place outside ordinary space, through which ships travel faster than light. A perfectly still black sea without a shore, under a sky that is the ribbed inside of an enormous vault, ring behind ring to the horizon. One small cargo ship glides just above the water, black, side on, with a single small warm lamp at its front. In the water is the reflection of the vault, exact in every line; but where the ship's own reflection should be there is something else, much larger, long and ringed, keeping pace underneath it.\n\nIt was manufactured by immense worms, long extinct. It should be recognisable as the place where a film goes when a ship makes the jump, and then feel wrong: eerie, psychedelic, with a breath of the end of the world, and the fear of deep open water.\n\nThere are no stars anywhere, no streaks of starlight, no lightning, no bright white exit.\n\nDrawn as a wood engraving printed in a few flat inks: near-black, deep indigo, violet, cyan and a little magenta. Tone is made by engraved lines that follow the form. A few enormous, simple shapes. No lettering, no symbols, no border."
+ },
+ {
+  "file": "tunnel_nave.mp4",
+  "model": "Veo 3.1",
+  "date": "2026-12-21",
+  "openart_history": "OzV4l8R13zLs14AY0yIF",
+  "sha256": "942af38f681ae3e50f941ec656da0b33b3f6b85a0b710733dd72c68ab3edd388",
+  "prompt": "The camera travels alongside the small black cargo ship at exactly its speed, so the ship keeps its place in the frame while the enormous hanging threads slide slowly past from right to left, near ones faster, far ones barely moving. The ship's single warm lamp lights each thread as it goes by. The cut thread sways very slightly. Slow, smooth, silent, immense, eerie. Hand-engraved line style stays constant. No cuts, no zoom, no stars, no new objects, no flashes."
+ },
+ {
+  "file": "tunnel_blacksun.mp4",
+  "model": "Veo 3.1",
+  "date": "2026-12-21",
+  "openart_history": "2vNFyxd8JEs7irzC2Kzi",
+  "sha256": "71763ff633310dd33eca101e5b5d885c89d2ac3927358e475f13e1c1f48f8db0",
+  "prompt": "The concentric bands flow slowly and continuously inward and down toward the black sun, each ring shrinking and sinking behind its burning rim while new rings arrive from the edges of the picture. The small black cargo ship keeps its place in the frame, rocking very slightly, its lamp steady. The black sun does not change. Slow, smooth, hypnotic, calm, like the end of the world. Flat woodcut style stays constant. No cuts, no camera move, no stars, no new objects, no flashes."
+ },
+ {
+  "file": "tunnel_maelstrom.mp4",
+  "model": "Veo 3.1",
+  "date": "2026-12-21",
+  "openart_history": "67DdIST4eamzgXyRQnUZ",
+  "sha256": "55eb7bcabbc480afd3c9b7d649f914e87b664185eaacfccdbc979b9f94cd02b2",
+  "prompt": "The immense funnel turns very slowly about its bottomless centre, all its engraved lines and seams sliding round together, while the camera keeps pace with the small black cargo ship so that the ship stays in place on the inside slope, its warm lamp sweeping over the passing wall. The huge old shapes far below drift round in the dark. Slow, smooth, heavy, silent, eerie. Engraved line style stays constant. No cuts, no zoom, no stars, no new objects, no flashes."
+ }
+]

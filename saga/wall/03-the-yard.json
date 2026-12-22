@@ -1,0 +1,85 @@
+{
+ "title": "What flies out of the yard",
+ "ask": "Which one would this yard have kept running for forty years?",
+ "note": "Nine ships over one prairie planet. The ship is the question, but if a planet, a crane or a pier is right, pin it.",
+ "pics": [
+  {
+   "src": "out/designs/yard_1.png",
+   "name": "The Elevator",
+   "maker": "Ours, in code. A prairie grain elevator, 176 metres tall, that happens to leave. Weakest: a building first and a ship second.",
+   "alt": "A tall pale grain elevator with lit windows standing on nothing at the end of a pier in orbit",
+   "made": "code"
+  },
+  {
+   "src": "out/designs/yard_2.png",
+   "name": "The Train",
+   "maker": "Ours, in code. Forty-four collars of containers behind an old tug, coming round a bend. Weakest: the tug looks like a toy.",
+   "alt": "A long curving train of containers in space, led by a blunt white tug with two orange windows",
+   "made": "code"
+  },
+  {
+   "src": "out/designs/yard_3.png",
+   "name": "The Shuttle",
+   "maker": "Ours, in code. A weaver's shuttle, 244 metres long. Weakest: it is a canoe unless you weave.",
+   "alt": "A slim pointed white hull, open along the top, full of containers",
+   "made": "code"
+  },
+  {
+   "src": "out/designs/yard_4.png",
+   "name": "The Lamp-Bearer",
+   "maker": "Ours, in code. A hull hung in three hoops with its lamp held out in front. Weakest: the hoops can be taken for wheels.",
+   "alt": "A blocky ship inside three great hoops, holding a glowing lamp out ahead on an arm",
+   "made": "code"
+  },
+  {
+   "src": "saga/boards/round1/gen/yard_caterpillar.png",
+   "name": "The Caterpillar",
+   "maker": "The idea was Claude's: jointed, to follow the bends of a tunnel.",
+   "alt": "A very long jointed ship curving out of a container yard above orange grassland",
+   "made": "generated",
+   "model": "GPT Image 2.6 Sunburst",
+   "prompt": "A wide frame from an animated science fiction film: one cargo ship leaving a family-owned container yard in orbit, high above a planet covered in golden prairie.\n\nThe ship is the subject, and it is jointed like a caterpillar: thirty short round segments in a row, each a cradle holding a few shipping containers, joined by thick leather-like bellows, so that the whole length bends in a long lazy curve across the picture as it turns out of the yard. It has a small blunt head with two lit windows. It was built to follow the bends of long tunnels. It is old, patient, faintly alive, and enormous.\n\nThe yard is open truss piers, gantry cranes and stacks of standard containers, forty years old, not a military base. One tiny person shows the scale. The planet fills the lower part of the frame: dry grassland combed by wind, one river, flat-topped storms with shadows.\n\nDrawn as a wood engraving printed in a few flat inks: near-black, deep indigo, slate grey, bone white and burnt orange. Tone is made by engraved lines that follow the form. Three large shapes: ship, yard, planet. One hard white sun from the side. Black sky with few stars. No lettering, no symbols, no border.",
+   "date": "2026-12-21"
+  },
+  {
+   "src": "saga/boards/round1/gen/yard_raft.png",
+   "name": "The Raft",
+   "maker": "The idea was Claude's: old hulls lashed together, three generations deep.",
+   "alt": "Several old hulls lashed side by side with containers, nets, an awning and a ship's wheelhouse on top",
+   "made": "generated",
+   "model": "Nano Banana 3",
+   "prompt": "A wide frame from an animated science fiction film: one cargo ship at a family-owned container yard in orbit, high above a planet covered in golden prairie.\n\nThe ship is the subject, and it is a raft: five or six worn-out hulls of quite different ages and shapes, lashed side by side with cables and beams and flown as one, with shipping containers piled on deck between them under nets, a patched awning, a crooked mast of lamps, and a wheelhouse from some much older vessel on top. Three generations have added to it. Its outline is wide, low and ragged, like a village that decided to leave.\n\nThe yard is open truss piers, gantry cranes and stacks of standard containers, forty years old, not a military base. One tiny person shows the scale. The planet fills the lower part of the frame: dry grassland combed by wind, one river, flat-topped storms with shadows.\n\nDrawn as a wood engraving printed in a few flat inks: near-black, deep indigo, slate grey, bone white and burnt orange. Tone is made by engraved lines that follow the form. Three large shapes: ship, yard, planet. One hard white sun from the side. Black sky with few stars. No lettering, no symbols, no border.",
+   "date": "2026-12-21"
+  },
+  {
+   "src": "saga/boards/round1/gen/yard_wheel.jpg",
+   "name": "The Wheel",
+   "maker": "The idea was Claude's: it rolls along the tunnel wall and the house at the axle stays level.",
+   "alt": "A gigantic spoked wheel with containers round its rim and a small house at the axle",
+   "made": "generated",
+   "model": "FLUX 3.1 Image",
+   "prompt": "A wide frame from an animated science fiction film: one cargo ship at a family-owned container yard in orbit, high above a planet covered in golden prairie.\n\nThe ship is the subject, and it is a wheel: a colossal upright spoked drum, like a paddle wheel or a giant hay rake, that rolls along the inside walls of long tunnels. Shipping containers are held all the way round its rim like the buckets of a water wheel, and the crew live in a little lantern-like house that hangs level at the axle while everything turns about it.\n\nThe yard is open truss piers, gantry cranes and stacks of standard containers, forty years old, not a military base. One tiny person shows the scale. The planet fills the lower part of the frame: dry grassland combed by wind, one river, flat-topped storms with shadows.\n\nDrawn as a wood engraving printed in a few flat inks: near-black, deep indigo, slate grey, bone white and burnt orange. Tone is made by engraved lines that follow the form. Three large shapes: ship, yard, planet. One hard white sun from the side. Black sky with few stars. No lettering, no symbols, no border.",
+   "date": "2026-12-21"
+  },
+  {
+   "src": "saga/boards/round1/gen/yard_gp.png",
+   "name": "The Brute",
+   "maker": "Asked with no idea supplied. Three makers of four answered with a long box; this stands for them.",
+   "alt": "A long heavy boxy freighter lying alongside a pier",
+   "made": "generated",
+   "model": "GPT Image 2.5 Sunburst",
+   "prompt": "A wide frame from an animated science fiction film: one cargo ship at a family-owned container yard in orbit, high above a planet covered from pole to pole in prairie.\n\nThe ship is the subject. It carries shipping containers, it is a working vehicle and not a warship, and it was built to travel through long tunnels. Invent its shape, so that its outline could not be mistaken for any famous film spaceship. The yard is made of open truss piers, gantry cranes and stacks of standard containers, thirty or forty years old and well used, not a military base. One tiny person shows the scale. The planet fills a third to a half of the frame, close enough to see dry golden grassland, wind patterns in the grass, one long river and flat-topped storms with shadows. It must read as grassland, not as a desert and not as a gas giant.\n\nDrawn as a wood engraving printed in a few flat inks: near-black, deep indigo, slate grey, bone white and burnt orange. Tone is made by engraved lines that follow the form. Three large shapes: ship, yard, planet. One hard white sun from the side. Black sky with few stars. No lettering, no symbols, no border.",
+   "date": "2026-12-21"
+  },
+  {
+   "src": "saga/boards/round1/gen/yard_sd.png",
+   "name": "The Runabout",
+   "maker": "Asked with no idea supplied; the only one of the four that was not a long box.",
+   "alt": "A compact winged cargo ship climbing away from a yard",
+   "made": "generated",
+   "model": "Seedream 5.5",
+   "prompt": "A wide frame from an animated science fiction film: one cargo ship at a family-owned container yard in orbit, high above a planet covered from pole to pole in prairie.\n\nThe ship is the subject. It carries shipping containers, it is a working vehicle and not a warship, and it was built to travel through long tunnels. Invent its shape, so that its outline could not be mistaken for any famous film spaceship. The yard is made of open truss piers, gantry cranes and stacks of standard containers, thirty or forty years old and well used, not a military base. One tiny person shows the scale. The planet fills a third to a half of the frame, close enough to see dry golden grassland, wind patterns in the grass, one long river and flat-topped storms with shadows. It must read as grassland, not as a desert and not as a gas giant.\n\nDrawn as a wood engraving printed in a few flat inks: near-black, deep indigo, slate grey, bone white and burnt orange. Tone is made by engraved lines that follow the form. Three large shapes: ship, yard, planet. One hard white sun from the side. Black sky with few stars. No lettering, no symbols, no border.",
+   "date": "2026-12-21"
+  }
+ ]
+}

@@ -89,3 +89,9 @@ The first far lamp comes on almost where the wreck burned, "a survivor or the fi
 
 "I liked the video, that was good. the sound was good and so was the retro look combined with the 3d." So the second cut stands. The half mark on the turning point (the lids close,
 and the light goes fourteen frames later, so it reads as coincidence) is carried to the next film as a rule to test: the effect starts *while* the cause is still moving.
+
+## Entry 4. The first design round: the Anarchist, the yard, the tunnels (21 December)
+
+Three boards, thirty-one pictures: twelve of ours in code, eighteen generated, one Doré. Up on the wall and unmarked. **My guesses, written before she marks:** of ours she keeps the Lamp-Talker and the Drop-Off and steals the
+grain elevator; of theirs she keeps the listening dish and the thread that comes to the lamp. The Warp is killed as a pattern. The test from `STORYBOARD.md` is running: if she neither keeps nor steals from a generated picture
+on the boards, we stop using them.
