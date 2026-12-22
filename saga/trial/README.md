@@ -1,6 +1,6 @@
 # The generator trial: a scene made to be thrown away
 
-The design and the rule for losing are in `../STORYBOARD.md`. Frames, lines and fixed geometry are in `scene.py`. No picture here will be in a film.
+The design and the rule for losing are in version 1 of `../MAKING.md` (`git show 4122a82:saga/STORYBOARD.md`). Frames, lines and fixed geometry are in `scene.py`. No picture here will be in a film.
 
 ## Sealed before any generated picture was looked at (21 December 2026)
 

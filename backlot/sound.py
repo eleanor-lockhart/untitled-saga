@@ -4,7 +4,7 @@ mastering to a loudness target, and file output. Nothing is sampled: every sound
 Sound is float arrays at SR samples a second: mono (n,) from instruments, stereo (n, 2) from the mixer.
 
     m = Mix(60)                                   # a 60-second stereo mix with a reverb bus
-    m.add(pluck(293.66, 4), at=1.0, gain=-12, pan=-.2, send=-10)
+    m.add(pluck(293.66, 4), at=1.0, gain=-12, pan_=-.2, send=-10)
     out = master(m.render(), target_lufs=-16)
     write_wav('cue.wav', out); encode('cue.wav', 'cue.mp3')
 """

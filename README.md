@@ -1,7 +1,8 @@
 # Untitled Saga
 
 Working title. Low-dialogue animated films set on Kaledathela, in an engraved version of the Hex style, made in code.
-Start with `saga/STYLE.md`; the reasoning is in `saga/REVIEW.md`; the first tests are in `saga/demos/`.
+How a film is made, from the first idea to the screening, is `saga/MAKING.md`, and `saga/kit/` is the tool for it. How it looks is `saga/STYLE.md`;
+the reasoning is in `saga/REVIEW.md`; the first tests are in `saga/demos/`.
 
 **Gallery:** https://eleanor-lockhart.github.io/untitled-saga/ (built by `saga/gallery.py`; the older `site/build.py`
 and `hex.html` mentioned below live only in the original)

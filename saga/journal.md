@@ -144,3 +144,40 @@ A film in progress had two shots that were right in every still and wrong when t
 - **What flashes is rarely the thing you suspect.** In another shot it was not the sparks but the lamp: seven thick bright rays that swept. Nineteen fine ones, closer together than 12 pixels at 1920, took it from 22% to 8%.
 - **A steady stream is a ruled fan; only a burst is particles.** It is in the style, and it cures most of the flashing too.
 - `flash.py` failed on a film of a second or less. It holds the last frame now, and has a test (`--test`).
+
+
+## Entry 8. How the second film was made, looked back on (22 December)
+
+Ellie, of its second draft: "this is really excellent", and then: review the process and save it, so that others can build on it. So the logs were counted, and not the memory of them. (`STORYBOARD.md`, named in earlier entries, was version 1 of `MAKING.md`.)
+
+**What there was to count.** Two rounds of design, two drafts, 28 runs by builders, about a hundred notes from the director to them, nine readings by strangers, two messages of notes from Ellie. Every correction in those notes was sorted by hand, one kind each. Somebody else would draw some of the lines elsewhere; the order would
+stay.
+
+| what had to be corrected | draft 1 | draft 2 | together |
+|---|---|---|---|
+| it cannot be seen | 34 | 18 | 52 |
+| one cannot follow what happens, or why | 15 | 19 | 34 |
+| it looks like something else | 12 | 6 | 18 |
+| it does not agree with its neighbours | 10 | 6 | 16 |
+| the light is a flat flood or a blob | 8 | 3 | 11 |
+| a face or an eye says the wrong thing | 2 | 7 | 9 |
+| it flashes, or its lines shimmer | 0 | 9 | 9 |
+| a small flaw | 3 | 3 | 6 |
+| | 84 | 71 | 155 |
+
+- **More than half is seeing and following.** Neither is about drawing well. Both can be tested by whoever draws, in a minute, and the first brief did not say how. It listed the faults and had no test for them. Now `make.py strip` prints every frame a second time at 160 pixels in three values, and the brief asks seven questions.
+- **We learned the first kind and not the second.** "Cannot be seen" went from 40% of the corrections to 25%. "Cannot follow" went up, from 18% to 27%, although *Found* had already taught it (the lids close, the light goes fourteen frames later). It was a sentence in a journal. It is a rule with a test now (`STYLE.md`, 14 and 15).
+- **The nine flashes of draft 2 were not worse shots, but the first honest measurement.** Draft 1 was measured on every second frame, which hides it. Now the tool measures by itself, and says "not measured" when it was not.
+
+**What carried the film.** One clock that picture and sound both read. Everybody blocking everything in the first half hour. The same builders sent on for the second draft. A new stranger for every reading, after a sealed verdict. And a finished draft, not a plan, in front of Ellie: her notes could then be about what it means.
+
+**What failed.**
+- *The page we showed it on.* It skipped the end of a reel when the line dropped, and Ellie missed a scene. The player had never been tried on a bad line. While writing the test for the kit I found two more faults in the repaired player: a line that goes *silent* hung it for ever, and a reel that stayed incomplete after eight tries would have been played as if it
+  were whole. Both are mended, and both are in the test (`kit/room_test.mjs`).
+- *My own test.* Its first version passed the old faulty page, because it stopped before the damaged reel ended. A test has to be seen failing on the fault it is for.
+- *Damage that healed.* Something torn off in one shot was whole in the next five. States belong to the model and to the page.
+- *Two people with one outline.* A stranger wondered whether they were one person.
+- *Version 1 of the plan.* Its centre was two rough cuts, one disobeying the page, with Ellie watching both. It never happened, and nothing was missed. What had to be invented on the way (the clock, notes, blocks) was not in it. **A process written before the work is a guess;** this one is a report, of one film, and the next film should correct it in turn.
+- *Ellie's desktop.* While testing the kit I typed a width where a command wanted a number of processes. 161 started, memory ran out, and her session died. The command accepted any number because I had only ever given it sensible ones. It refuses now, and looks at the free memory first.
+
+**What is still not known.** Whether a person who has been told nothing reads these films as our strangers do. Whether the sound is any good: it is measured, and Ellie liked *Found*'s; no maker has heard a second of it. Whether all this is needed for a small film.

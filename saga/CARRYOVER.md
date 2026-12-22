@@ -1,6 +1,8 @@
 # Carry-over: what stays true from film to film
 
-Read before planning; updated at every lock. Facts are taken from the models, not from memory.
+Read before planning; updated on the day a film is released. Facts are taken from the models, not from memory.
+
+**A film that is not released yet keeps a sheet of its own** in its private folder (on Ellie's machine: `ls saga/*/CARRYOVER.md`). Read that too, and let nothing of it into this one.
 
 **The nave.** Seven pairs of worm-ribs, 3.1 m apart, the first just in front of her, shrinking slightly as they go back; the front pair 6 m wide and 6.4 m high. The second and the fifth are broken. Open waste all round; mesas far behind. (`coven.py`)
 **The witch.** She sits at the nave's near end, facing out, on the ground at the middle of the world. Hat always. Green is hers alone. She has not stood up, walked or spoken.

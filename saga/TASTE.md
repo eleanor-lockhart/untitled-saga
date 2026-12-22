@@ -2,6 +2,19 @@
 
 Newest last. Her words are quoted; the reading under them is Claude's, and becomes a rule in `STYLE.md` only when she has said it about two different things.
 
+## In short
+
+Read this, and then the entry about whatever you are making.
+
+- **A coloured sky, a dark shape and one kept lamp** have been her favourite twice. In a wide, strong contrast wins. In a close-up, never so dark that the face is lost.
+- **A light that reaches across the picture and touches something.**
+- **Something has happened to it:** a brow that was broken and laced, a ring that came loose. Real equipment; not a symbol, and not a costume.
+- **Vague, far away.** The far planet, the depth of a tunnel. We finish them too much. **Mesmerizing** is rings round a middle, made, but not by a ruler.
+- **Implied, and not explained.** As little dialogue as there can be. An object that tells somebody's past is "a bit too literal". What a person remembers can be *seen*, in flash-cuts.
+- **When it is an action scene, let it be one.**
+- **Never yet:** a mascot ("too robot-y"), a soldier, sleek ("Starfleet"), openly feminine or openly masculine, hair flying ("too Harry Potter"), a dock on the ground carried into space, a pale tunnel, anything too fleshy or too geometric.
+- **How she answers:** warmly, and then with two or three notes about what it *means* or how much it should matter. Never yet about finish. She leaves the rest to you and wants to know what you did with it.
+
 ## *Found*, second cut (21 December 2026)
 "I liked the video, that was good. the sound was good and so was the retro look combined with the 3d"
 - Keep: hard retro surface on a real 3D space. Keep: sound carrying the scene.
@@ -63,3 +76,11 @@ Five of eight kept. "I like the simple tug" (The taking). "I like the cargo fiel
 **The one:** *Lighthouse* (`gallery/lighthouse.png`): a sunset from violet through magenta to orange, and one lamp in a tower.
 - **Kept:** Aurora, "yes, I like the photorealism although we need to do a bit about the depth"; Two lenses; Keepalive; The Keeper; The Pastor; Lookout; West wastes. **Stolen from:** the raid tableau, "OK, a bit video gamey"; Trapdoor; Last boat, rain; Full moon over the sound.
 - Reading: with *Something Out There* in the trial, that is twice her favourite has been **a coloured sky, a dark shape and one kept lamp**. Our films so far have been nearly all night. The next one should have a sunset in it.
+
+## The second film, two drafts (22 December 2026)
+The film is not public, so this says nothing of what happens in it.
+Of draft 1: "this is really good, but I want to make some revisions", "this is REALLY good work overall". Of draft 2: "this is really excellent", "This was REALLY good".
+- **Changed:** an object in a hand that explained somebody's past, "a bit too literal". In its place she asked for "a sort of cinematic language of flash-cuts (like a Christopher Nolan movie might do, showing the internal life of a character/ a vision)".
+- **Changed:** the big action scene, which had ended quietly. "More dramatic": "maneuvering", and "with sparks".
+- She gave leave for more ("you can make additional changes as appropriate"). What we added was listed for her with *Keep, Change it, Cut it*; she praised the whole and marked none of it, so nothing about the single additions is known.
+- Reading: the first draft was finished, and that is why the notes could be about meaning. She has not once asked for a draft to be rougher, or to come sooner.

@@ -1,14 +1,17 @@
 # Untitled Saga: start here (for any agent)
 
 A fork of `fablepaint` (remote `upstream`) for a series of low-dialogue, stylistic animated films by Ellie Lockhart.
-**Saga work happens in `saga/`: read `saga/STYLE.md`, then `saga/REVIEW.md`.** The rest is the studio it came from, kept
-for its tools (`backlot/`), its instruments and its history. Where they disagree about a saga film, `saga/STYLE.md` wins.
+**Saga work happens in `saga/`. Read `saga/MAKING.md` (how a film is made) and `saga/STYLE.md` (how it looks), then only what the table
+sends you to.** The rest is the studio it came from, kept for its tools (`backlot/`), its instruments and its history. Where they
+disagree about a saga film, `saga/STYLE.md` wins.
 
 | for a saga film | read | use |
 |---|---|---|
-| plan it, before anything is drawn | `saga/STORYBOARD.md`, `saga/CARRYOVER.md` | `saga/board.py` |
-| put draft art in front of Ellie to keep, steal from or kill | "The wall" in `saga/STORYBOARD.md` | `saga/wall.py` |
-| know what she has said she likes | `saga/TASTE.md` | |
+| make one, from her first words to the screening | `saga/MAKING.md`, `saga/CARRYOVER.md` | `uv run python saga/kit/make.py --help`; `saga/kit/example/` is a small one that uses all of it |
+| build some shots of somebody else's | `saga/kit/BRIEF.md` | the same |
+| draw in this style | `saga/STYLE.md`; its reasons are in `saga/REVIEW.md` | `saga/burin.py` and the parts in its table of tools |
+| put draft art in front of Ellie to keep, steal from or kill | "The wall" in `saga/MAKING.md` | `saga/wall.py` |
+| know what she has said she likes | `saga/TASTE.md`, the top first | |
 | ask an image generator a question (Ellie decides whether, per film) | `saga/IMAGE_MODELS.md` | never in a finished picture |
 | know what others are making this way, and what the studies say | `saga/FIELD.md` | |
 
@@ -40,7 +43,10 @@ Rules of the house:
   and measure it (`styles/lit-window/refs/gridref.py`), or build it in real units.
 - One thing, one model: a place, prop or creature that appears twice is built once and looked at twice.
 - You cannot see what your own picture says. Before calling a piece finished, write your verdict down, then
-  have a cold reader narrate it (`backlot/reader.py`) and compare.
+  have a cold reader narrate it (`saga/kit/make.py FILM read` for a saga film, `backlot/reader.py` for the rest) and compare.
+- An unfinished film is private: its folder is ignored by git, and its story goes into no commit, no public journal and no
+  prompt to an outside service. On Ellie's machine there are such folders and `*.local.md` files which git does not list. Look
+  for them before you plan (`ls saga saga/story`), and never commit or quote them.
 - A guide changes when a piece teaches something. Write the critique in that folder's journal first, then
   change its `STYLE.md` and add a changelog line. A library defect is fixed in the library, with a test, the
   day it is found.

@@ -46,11 +46,11 @@ Nearly all preprints, few about pictures like ours. Numbers and doubts are in th
 - **Claude is a kind judge of motion.** Opus 5.5 caught 81% of the animations people rejected, Opus 5 61%; written tests caught 97%. ([MotionGraphicsBench](https://arxiv.org/abs/2611.10592)) Opus 5.6 has not been measured.
 - **Claude Opus 5 over-inks.** It got the figure early and then buried it in texture; more ink went with *less* recognisable pictures. ([PainterBench](https://arxiv.org/abs/2609.34195)) An engraving style is where that fault hides best.
 - **A person steering makes round fifteen better than round one; a model steering makes it worse.** People's notes were 18 words and said what was wrong. ([study](https://arxiv.org/abs/2602.10473), older models)
-- **Nobody has tested whether a model reads a silent film as a person does.** Our cold reader stands on this gap.
+- **Nobody has tested whether a model reads a silent film as a person does.** Our cold reader stands on this gap. *One data point of our own (22 December):* seven readings out of seven called the same passage of our second film slow. Ellie, who heard it and saw it move, did not mention it. On who, what and why the same readers were worth every minute.
 
 ## What we take
 
-**Now, in how we work** (`STORYBOARD.md` uses these):
+**Now, in how we work** (`MAKING.md` uses these):
 
 1. *Looking is for breakage; a list is for checking.* Write numbered lines before building. Answer each with a frame number and, where one exists, a measurement. "Looks right" is not an answer.
 2. One named fault a round. Keep every version. Two rounds, then stop unless a number or a fresh critic says it improved.
