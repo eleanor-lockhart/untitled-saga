@@ -91,6 +91,15 @@ Six shadowless greys (`board.ask`), one line each to say with light, two models,
 - **Our grey misled one of them.** The strip of far ground just under the skyline comes out dark, and GPT took its lower edge for the horizon.
 - **Describe the sky every time.** The one prompt that did not say it was dark got a white one.
 
+## Running one at home (looked into 21 December, parked by Ellie)
+
+From model pages only; nothing was installed or run. The machine has a 12 GB RTX 4070 and 32 GB of memory.
+
+- **A cold reader that is not Claude:** Gemma 4 12B, quantised GGUF, about 7 GB, Apache licence. The most useful of these to us. Test it on *Found* first, where we know what readers said.
+- **Pictures that keep our layout:** Z-Image-Turbo with its Fun-Controlnet-Union (depth, grey, edges, pose), Apache; needs quantising to fit. FLUX.2 klein 4B, Apache, about 13 GB, is a tight fit.
+- **Not worth it here:** local video, 3D (TRELLIS.2 wants 24 GB), music and speech.
+- The graphics driver and the running kernel did not match that day, so the card was unusable until a restart.
+
 ## Calling one from a script
 
 See Google's [image guide](https://ai.google.dev/gemini-api/docs/image-generation) and
