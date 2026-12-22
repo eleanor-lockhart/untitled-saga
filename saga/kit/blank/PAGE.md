@@ -19,7 +19,7 @@ Everybody works from this. What is on it is decided; what is not on it is the bu
 
 ## The shots
 
-*One paragraph a shot, headed* **id, seconds, folder.** *What happens in it, in order, each event by the name of its cue. Where things are on the screen in the first frame and in the last. Where the light comes from. What it has to match: which shot, which frame. And the test: what a stranger says who has seen only this.*
+*One paragraph a shot, headed* **id, folder.** *What happens in it, in order, each event by the name of its cue. Where things are on the screen in the first frame and in the last. Where the light comes from. What it has to match: which shot, which frame. And the test: what a stranger says who has seen only this.*
 
 ## Before anybody builds, read this page once more
 

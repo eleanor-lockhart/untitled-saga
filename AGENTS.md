@@ -9,7 +9,7 @@ disagree about a saga film, `saga/STYLE.md` wins.
 |---|---|---|
 | make one, from her first words to the screening | `saga/MAKING.md`, `saga/CARRYOVER.md` | `uv run python saga/kit/make.py --help`; `saga/kit/example/` is a small one that uses all of it |
 | build some shots of somebody else's | `saga/kit/BRIEF.md` | the same |
-| draw in this style | `saga/STYLE.md`; its reasons are in `saga/REVIEW.md` | `saga/burin.py` and the parts in its table of tools |
+| draw in this style | `saga/STYLE.md`; its reasons are in `saga/REVIEW.md` | `saga/kit/scene.py`, the smallest scene, explained; then the parts in its table of tools |
 | put draft art in front of Ellie to keep, steal from or kill | "The wall" in `saga/MAKING.md` | `saga/wall.py` |
 | know what she has said she likes | `saga/TASTE.md`, the top first | |
 | ask an image generator a question (Ellie decides whether, per film) | `saga/IMAGE_MODELS.md` | never in a finished picture |
@@ -46,7 +46,7 @@ Rules of the house:
   have a cold reader narrate it (`saga/kit/make.py FILM read` for a saga film, `backlot/reader.py` for the rest) and compare.
 - An unfinished film is private: its folder is ignored by git, and its story goes into no commit, no public journal and no
   prompt to an outside service. On Ellie's machine there are such folders and `*.local.md` files which git does not list. Look
-  for them before you plan (`ls saga saga/story`), and never commit or quote them.
+  for them before you plan (`ls saga saga/story`; a clean copy has none), and never commit or quote them.
 - A guide changes when a piece teaches something. Write the critique in that folder's journal first, then
   change its `STYLE.md` and add a changelog line. A library defect is fixed in the library, with a test, the
   day it is found.

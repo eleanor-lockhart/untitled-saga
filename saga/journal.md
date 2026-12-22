@@ -181,3 +181,6 @@ stay.
 - *Ellie's desktop.* While testing the kit I typed a width where a command wanted a number of processes. 161 started, memory ran out, and her session died. The command accepted any number because I had only ever given it sensible ones. It refuses now, and looks at the free memory first.
 
 **What is still not known.** Whether a person who has been told nothing reads these films as our strangers do. Whether the sound is any good: it is measured, and Ellie liked *Found*'s; no maker has heard a second of it. Whether all this is needed for a small film.
+
+**The guide, tried on somebody.** A fresh agent on another model got a clean copy of this repository and three sentences: a bell buoy, a wave, a lamp that goes out and comes on again. It made the film (11 seconds, sound, a screening page) in 48 minutes, and a stranger retold it: "the wave knocks it flat and its lamp flickers out... the buoy swings upright, and its lamp flickers and comes back on." It also wrote down
+25 places where it stumbled. The worst: a render ignored the limit on threads that the help promised to respect; finished frames stayed in the film after their code had changed; and nothing showed how to begin a picture from nothing. Those are mended (`kit/make.py`, `kit/scene.py`), and most of the small ones. What it called the most useful page: the seven questions in `kit/BRIEF.md`.

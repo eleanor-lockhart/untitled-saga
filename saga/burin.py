@@ -134,6 +134,7 @@ def trace(scene, phase, W, H, C, P, L, far, amb, eps, floor=-1):
 @njit(parallel=True, fastmath=True)
 def engrave(M, T, F, K, ramps, nr, own, pitch, gap, lin):
     """ramps[m]: registers dark to light. Between two registers the lighter one is cut as lines `pitch` samples apart.
+    K[j, i] is the register that the last step takes from the light; -1: the material keeps its own there, as OWN does for a whole material (water beside a lamp needs it, or it goes flat yellow).
     Lines keep their spacing on the page however far off the surface is: when they would crowd, every second one dies away."""
     H, W = M.shape; out = np.zeros((H, W, 3), np.float32)
     for j in prange(H):

@@ -12,7 +12,9 @@ import sys, json, hashlib, importlib, shutil, subprocess, pathlib
 KIT = pathlib.Path(__file__).resolve().parent; MB = 1048576
 def main(film, out, w=1920, crf='22', preset='slow', page=False):
     import clock, make
-    S = importlib.import_module('screening'); d = out / 'screening'; g = lambda k, x: getattr(S, k, x); N = g('PREFIX', 'reel'); reels = []; first, last = clock.SEGS[0][4], clock.SEGS[-1][4]; R = g('REELS', [(first, last, 0)]); LEAD = 2.5
+    S = importlib.import_module('screening')
+    if S.TITLE == 'Two lamps' and film.name != 'example': raise SystemExit(f'{film / "screening.py"} is still the example\'s: its title, scenes and credits. Write this film\'s first')
+    d = out / 'screening'; g = lambda k, x: getattr(S, k, x); N = g('PREFIX', 'reel'); reels = []; first, last = clock.SEGS[0][4], clock.SEGS[-1][4]; R = g('REELS', [(first, last, 0)]); LEAD = 2.5
     if not page: shutil.rmtree(d, ignore_errors=True)
     d.mkdir(parents=True, exist_ok=True); row = lambda q: [s for s in clock.SEGS if q in (s[0], s[4])]; begins = lambda q: row(q)[0][3]; ends = lambda q: row(q)[-1][3] + row(q)[-1][2] - row(q)[-1][1]
     for q in [x for r in R for x in r[:2]] + [x for _, x in g('SCENES', [])]:

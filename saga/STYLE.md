@@ -13,8 +13,8 @@ Version 0.2, from two films: *Found* (`demos/found.mp4`, 32 seconds) and a secon
 4. **Her eyes are her own.** Register 7 whoever is lighting her, and in the dark they are what is left.
 5. **Few shapes, large.** Squint: one dark mass, one light one, and a face or a lamp where they meet. (`kit/make.py FILM strip` prints the squint under every frame.)
 6. **No text.** The only signature is the strip of sixteen, after the story is over.
-7. **Whatever is lit has three steps at least.** One flat bright area is a hole in the picture, and a spot of light with nothing in it is a disc. Light lies *on* something: show that surface's relief, with no more than half of the spot in the lamp's own register.
-8. **Black has a measure.** A close-up is about 60 per cent black; over 90 it loses its face. A wide can take far more. Whoever is dark on dark has one hard edge of light on the side that faces the lamp.
+7. **Whatever is lit has three steps at least.** One flat bright area is a hole in the picture, and a spot of light with nothing in it is a disc. Light lies *on* something: show that surface's relief, with no more than half of the spot in the lamp's own register. Broad ground or water beside a lamp keeps its own registers (`OWN` = 1, or `K` = -1).
+8. **Black has a measure** (`strip` prints it: the share of the frame in registers 0 and 1, more or less). A close-up is about 60 per cent black; over 90 it loses its face. A wide can take far more. Whoever is dark on dark has one hard edge of light on the side that faces the lamp.
 9. **Far things may stay vague.** They were praised for it, twice.
 
 ## The staging
@@ -39,6 +39,7 @@ Version 0.2, from two films: *Found* (`demos/found.mp4`, 32 seconds) and a secon
 | | |
 |---|---|
 | `kit/` | how a film is made: the clock, blocks, the cut, checks, strangers, the screening page. `kit/make.py --help`; `kit/example` is a small film that uses all of it |
+| `kit/scene.py` | **begin here:** the smallest scene, one thing and one lamp, with every number explained |
 | `burin.py` | distance-field vocabulary, the camera's pass, the printer's pass, a beam seen from the side |
 | `sky.py` | the Primary, the Worm-border, stars, haze: by direction, so it is one sky for every shot |
 | `coven.py` | the witch, her hand, the lantern, the nave of ribs, the waste; `pose(...)` is every number that moves. `press.py`: `shot(cam, pose, lights, ...)`, one frame of her world |
@@ -49,7 +50,7 @@ Version 0.2, from two films: *Found* (`demos/found.mp4`, 32 seconds) and a secon
 | `film_found.py`, `score_found.py`, `render.sh` | *Found*, which is older than the kit: `saga/render.sh film_found.py [--small]` |
 | `plates_witch.py`, `plate_pastor.py`; `designs/` | the plates; the two rounds of design, with their notes: a tug, a field of cargo, tunnels, a masked person, cloth that hangs (`designs/round2/anarchist/cloth.py`) |
 
-It runs on the CPU. A distance field that is walked past is what costs: give everything a bounding volume, and solve level ground.
+There is no water with waves, and no walking person. It runs on the CPU. A distance field that is walked past is what costs: give everything a bounding volume, and solve level ground.
 
 ## Not solved
 

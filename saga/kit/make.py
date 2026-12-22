@@ -4,17 +4,19 @@ FILM is a folder, saga/next or just next. saga/kit/example is a whole small film
   new                                begin a film: a working copy of the example with an empty page. It is private: this repository ignores the folder, and it has a history of its own
 
   for whoever builds a shot
-  still A 3.5 [w=960]                one frame, 3.5 s into shot A
-  strip A [n=8] [w=480]              n frames spread over the shot. Under each: the same frame 160 pixels wide in three values, and how much of it is black. If you cannot say what happens from the small ones, nobody will see it
-  run A 3.0 [n=12] [w=480]           n frames in a row from 3.0 s: how it moves
-  block A|all [w=640] [every=2]      the shot, moving. Drawn on every frame (every=1) it is also measured for flashing; on every second frame flashing cannot be seen, so nothing is said about it
-  time A [w=1280]                    seconds a frame
+(numbers go in this order, without a name: `strip A 8 640`)
+  still A 3.5 [W: 960]               one frame, 3.5 s into shot A
+  strip A [N: 8] [W: 480]            N frames spread over the shot. Under each: the same frame 160 pixels wide in three values, and how much of it is black. If you cannot say what happens from the small ones, nobody will see it
+  run A 3.0 [N: 12] [W: 480]         N frames in a row from 3.0 s: how it moves
+  block A|all [W: 640] [EVERY: 2]    the shot, moving. Drawn on every frame (EVERY 1) it is also measured for flashing; on every second frame flashing cannot be seen, so nothing is said about it
+  time A [W: 1280]                   seconds a frame
+  sound                              runs FILM/sound/score.py -> out/FILM/sound/mix.wav, which `join` puts under the picture. After every change of the score or the clock
 
   for whoever directs
   cut                                every piece: when, how long, what there is of it, and what the viewer knows at the end of it
-  sheet A B ... | NAME [per=2]       blocks as sheets, a row a shot; or a whole cut, so many pictures a second
-  final A|all [w=1920] [jobs=4]      finished frames, only those the cut uses and six to spare at the ends of each piece. Goes on where it stopped. --all: the whole shot. --force: again
-  queue A B ... [--w 1920]   and   farm [jobs=4] [--once]         approved shots, and something that renders them at the lowest priority while others work. It ends when out/FILM/STOP exists; --once: when the list is done
+  sheet A B ... | NAME [PER: 2]      blocks as sheets, a row a shot; or a whole cut, so many pictures a second
+  final A|all [W: 1920] [JOBS: 2]    finished frames, only those the cut uses and six to spare at the ends of each piece. Goes on where it stopped, and says so if the code has changed since. --force: again, after a change. --all: the whole shot
+  queue A B ... [--w 1920]   and   farm [JOBS: 2] [--once]         approved shots, and something that renders them at the lowest priority while others work. It ends when out/FILM/STOP exists; --once: when the list is done
   join NAME [--w 960] [--from A] [--to B] [--blocks] [--mute] [--crf 20]      the film: of every piece the best there is (finished frames, else the block, else a grey card), with out/FILM/sound/mix.wav
   check NAME                         the joined film, measured on every frame: length, flashing, buzzing, loudness
   read NAME                          a stranger reads it: see read.py          room      the page it is watched and marked on: see room.py
@@ -23,7 +25,7 @@ Everything goes to out/FILM/: wip/ block/ final/ cuts/ sound/ reads/ screening/.
 
 A shot is a function in FILM/<folder>/film.py named after it:   def A(t, W, H): return an (H, W, 3) uint8 RGB array.   t is seconds since the shot began, and the frame depends on t alone (frames are drawn in
 any order by many processes). If a shot changes only on every second frame, say A.on = 2 and nobody draws the ones between. On the path are the film's folder, its common/, the shot's own folder, saga/ and saga/kit/:
-import clock, ease, burin. NUMBA_NUM_THREADS is respected. A module that others import needs a name of its own (every folder has a film.py); never load a film.py under an invented name, it spoils numba's cache."""
+import clock, ease, burin. NUMBA_NUM_THREADS is respected, by every process of a render too. A module that others import needs a name of its own (every folder has a film.py); never load a film.py under an invented name, it spoils numba's cache."""
 import sys, os, re, time, json, shutil, subprocess, importlib, pathlib
 KIT = pathlib.Path(__file__).resolve().parent; ROOT = KIT.parents[1]
 def folder(name):
@@ -86,9 +88,16 @@ def safe(jobs):
     if fit < 1: raise SystemExit(f'only {free:.1f} GB of memory free: not starting a render')
     if fit < jobs: print(f'{fit} processes instead of {jobs}: {free:.0f} GB free', flush=True)
     return min(jobs, fit)
+def stamp(film, i):
+    """a number for the code of a shot: its folder and the film's common/"""
+    import clock, hashlib; h = hashlib.sha256(); [h.update(p.read_bytes()) for q in (film / clock.OWNER[i], film / 'common') if q.is_dir() for p in sorted(q.glob('*.py'))]; return h.hexdigest()[:16]
+def stale(film, q, i): m = q / 'made_from.txt'; return m.exists() and m.read_text() != stamp(film, i)
 def final(film, out, i, w, jobs, th, flags):
-    jobs = safe(jobs)
-    d = out / f'final/{w}/{i}'; d.mkdir(parents=True, exist_ok=True); env = {**os.environ, 'NUMBA_NUM_THREADS': str(th)}
+    jobs = safe(jobs); th = min(th, int(os.environ.get('NUMBA_NUM_THREADS') or th))
+    d = out / f'final/{w}/{i}'; d.mkdir(parents=True, exist_ok=True)
+    if '--force' in flags or not any(d.glob('f_*.png')): (d / 'made_from.txt').write_text(stamp(film, i))
+    elif stale(film, d, i): print(f'   {i}: the code in its folder has changed since these frames were made. If that was this shot, add --force', flush=True)
+    env = {**os.environ, 'NUMBA_NUM_THREADS': str(th)}
     ps = [subprocess.Popen([sys.executable, __file__, str(film), 'part', i, str(w), str(k), str(jobs), *flags], env=env) for k in range(jobs)]; bad = sum(p.wait() != 0 for p in ps)
     print(i, 'done' if not bad else f'{bad} PARTS FAILED', len(list(d.glob('f_*.png'))), 'frames', flush=True); return not bad
 def part(film, out, i, w, k, n, flags):
@@ -146,6 +155,7 @@ def join(film, out, name, W=960, first=None, last=None, blocks=False, mute=False
     x = encoder(p, W, H, F, ['-ss', str(T0), '-t', str(D), '-i', str(wav), '-c:a', 'aac', '-b:a', '192k'] if snd else [], crf, preset, 'bgr24'); n = 0; made = {}
     for i, f0, f1, _, nm in R:
         made[nm], g = source(out, i, f0, f1, blocks)
+        if made[nm].startswith('final') and stale(film, out / 'final' / made[nm].split()[1] / i, i): print(f'   {nm}: finished frames that are older than the code. --blocks takes the block instead; final {i} {made[nm].split()[1]} --force draws them again')
         for im in g:
             if im is not None: keep = (im if im.shape[1] == W else cv2.resize(im, (W, H), interpolation=cv2.INTER_AREA if im.shape[1] > W else cv2.INTER_LINEAR)).tobytes()
             x.stdin.write(keep); n += 1
@@ -159,7 +169,7 @@ def check(film, out, name):
     print(f'{n} frames at {W} wide;', 'as the clock says' if n == want else f'THE CLOCK SAYS {want}'); rough = [k for k, v in m['made'].items() if 'twos' in v or v == 'MISSING']
     if rough: print('  not finished, so what follows is TOO KIND: every second frame hides flashing.', 'Pieces: ' + ' '.join(rough))
     flash.run(str(p)); o = buzz.buzz(buzz.frames(str(p))); print('buzz: nothing' if not o else f'buzz: {len(o)} places to look at (a flag, not a verdict)')
-    for s, t, x, y in o[:6]: print(f'   {s:4.1f}% of the picture at {t:6.2f} s ({clock.shot_at(t + R[0][3] / clock.FPS)[0]}), worst at ({x}, {y})     buzz.py {p} --slice {x},{y},{max(t - 1, 0):.1f},{t + 1:.1f} out.png')
+    for s, t, x, y in o[:6]: print(f'   {s:4.1f}% of the picture at {t:6.2f} s ({clock.shot_at(t + R[0][3] / clock.FPS)[0]}), worst at ({x}, {y}), counted as if the picture were 1920 wide     buzz.py {p} --slice {x},{y},{max(t - 1, 0):.1f},{t + 1:.1f} out.png')
     i, k = loudness(p); print('no sound' if i is None else f'sound {i} LUFS, true peak {k} dBTP (the films so far: -18.5, below -1). Measured, not heard')
 def pages(out, name, per):
     """a whole cut as sheets of forty"""
@@ -192,9 +202,9 @@ def new(name):
     shutil.copytree(KIT / 'example', d, ignore=shutil.ignore_patterns('__pycache__', '*.md')); [shutil.copy(f, d / f.name) for f in sorted((KIT / 'blank').glob('*.md'))]; git = lambda *a: subprocess.run(['git', '-C', str(ROOT), *a], capture_output=True, text=True).stdout.strip()
     x = git('rev-parse', '--git-path', 'info/exclude'); x = pathlib.Path(x) if pathlib.Path(x).is_absolute() else ROOT / x; line = f'/{d.relative_to(ROOT)}/'; x.parent.mkdir(parents=True, exist_ok=True); old = x.read_text() if x.exists() else ''
     if line not in old: x.write_text(old.rstrip('\n') + f'\n# private: a film in progress, with a history of its own\n{line}\n')
-    subprocess.run(['git', 'init', '-q', str(d)], check=True)
+    subprocess.run(['git', 'init', '-q', str(d)], check=True); (d / '.gitignore').write_text('__pycache__/\ncache/\n')
     if git('check-ignore', str(d / 'PAGE.md')) == '': raise SystemExit(f'STOP: this repository does not ignore {d}. Put {line} into {x} before you write anything there')
-    print(f'{d}\nprivate: git ignores it here, and it has a history of its own (git -C {d.relative_to(ROOT)} ...).\nIt is the example under another name, so everything runs at once:  uv run python saga/kit/make.py {d.name} block all 480 2\nBegin with WORDS.md (what Ellie said, as she said it), then PAGE.md, then clock.py.')
+    print(f'{d}\nprivate: git ignores it here, and it has a history of its own (git -C {d.relative_to(ROOT)} ...).\nIt is the example under another name, so everything runs at once:  uv run python saga/kit/make.py {d.name} block all 480 2\nBegin with WORDS.md (what Ellie said, as she said it), then PAGE.md, then clock.py. Commit in there as you go. screening.py, sound/score.py and picture/film.py are still the example\'s: every one of them has to be written again.')
 
 def main():
     raw = sys.argv[1:]
@@ -204,20 +214,22 @@ def main():
     take = {'--w', '--from', '--to', '--crf', '--preset', '--ask', '--fps', '--n'}; opt, flags, kw, k = [], [], {}, 0
     while k < len(raw):
         if raw[k] in take: kw[raw[k][2:]] = raw[k + 1]; k += 2; continue
+        if '=' in raw[k]: raise SystemExit(f'{raw[k]}: numbers go in the order that --help gives, without a name')
         (flags if raw[k].startswith('--') else opt).append(raw[k]); k += 1
     film, out = enter(name); import clock; cores = os.cpu_count() or 8; each = lambda q: clock.ID if q == ['all'] else q
     if what in ('still', 'strip', 'run', 'time', 'block', 'final', 'part', 'queue', 'join', 'check', 'read') and not opt: raise SystemExit(f'{what} what?')
     if what in ('still', 'strip', 'run', 'time') or (what == 'block' and opt[0] != 'all'): look(film, out, what, opt[0], opt[1:])
     elif what == 'block': [subprocess.run([sys.executable, __file__, str(film), 'block', i, *opt[1:]]) for i in clock.ID]
     elif what == 'final':
-        w = int(opt[1]) if len(opt) > 1 else 1920; jobs = int(opt[2]) if len(opt) > 2 else 4; bad = [i for i in each(opt[:1]) if not final(film, out, i, w, jobs, max(1, cores // jobs), flags)]
+        w = int(opt[1]) if len(opt) > 1 else 1920; jobs = int(opt[2]) if len(opt) > 2 else 2; bad = [i for i in each(opt[:1]) if not final(film, out, i, w, jobs, max(1, cores // jobs), flags)]
         if bad: raise SystemExit('failed: ' + ' '.join(bad))
     elif what == 'part': part(film, out, opt[0], *map(int, opt[1:4]), flags)
     elif what == 'queue':
         out.mkdir(parents=True, exist_ok=True); L = out / 'queue.txt'; w = kw.get('w', '1920'); old = L.read_text().splitlines() if L.exists() else []
         for i in each(opt): fn(film, i) if i not in clock.LEN else None; old.append(f'{i} {w} {1 + sum(l.startswith(f"{i} {w} ") for l in old)}'); print('queued', old[-1])
         L.write_text('\n'.join(old) + '\n')
-    elif what == 'farm': safe(int(opt[0]) if opt else 4); farm(film, out, '--once' in flags, int(opt[0]) if opt else 4, max(1, cores // (int(opt[0]) if opt else 4)))
+    elif what == 'farm': n = safe(int(opt[0]) if opt else 2); farm(film, out, '--once' in flags, n, max(1, cores // n))
+    elif what == 'sound': raise SystemExit(subprocess.run([sys.executable, str(film / 'sound/score.py')]).returncode)
     elif what == 'cut':
         for i, a, b, x, n in pieces(): print(f'{x / clock.FPS:7.2f}  {n:5s} {(b - a) / clock.FPS:5.2f} s  {source(out, i, a, b)[0]:14s} {clock.KNOWS[i] if n == i or n.endswith(".1") else ""}')
         lost = [n for n, (i, t) in clock.CUES.items() if not any(a - 1e-6 <= t < b for _, a, b, _, _ in clock.uses(i))]; print(f'{clock.TOTAL:7.2f}  the end: {round(clock.TOTAL * clock.FPS)} frames, {len(clock.SEGS)} pieces' + (f'\n         cues that nobody sees, because the cut does not use that second: {" ".join(lost)}' if lost else '') + (''.join(f'\n         {i} is never used' for i in clock.ID if not clock.uses(i))))

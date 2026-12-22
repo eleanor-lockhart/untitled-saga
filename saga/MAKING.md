@@ -23,7 +23,7 @@ Try it before you trust it: `uv run python saga/kit/make.py example block all 48
 | **Builders**, up to ten agents at once | One place or one creature each, with *all* the shots that belong to it, in a folder of their own, working from `kit/BRIEF.md`. One of them is the sound, from the first hour. |
 | **Strangers** | Fresh agents who are shown frames and told nothing. One reading each. |
 
-A small film needs no builders. Be each of them in turn, in the same order; the order is what matters.
+A small film needs no builders. Be each of them in turn, in the same order; the order is what matters. Leave out the wall if nothing is new, the queue, and 1920 if nobody will see it large; keep the page, the blocks, the verdict, the stranger and `check`.
 
 ## The steps
 
@@ -38,7 +38,7 @@ shot *what the viewer knows at the end of it*. Then read the page once against t
 **4. Shared parts first.** Whatever two builders need (the person, the vehicle, a place seen from many sides) is made in the first half hour by the one it belongs to, with a docstring that says how to use it and an empty file named `..._READY` beside it.
 Nobody waits: the others block with a stand-in.
 
-**5. Everybody blocks everything.** Half an hour. Right framing, right side of the screen, right change of light, at the right second, all of it moving. `make.py NAME join rough` gives a film with grey cards where something is missing. **Nearly every
+**5. Everybody blocks everything.** Half an hour. Right framing, right side of the screen, right change of light, at the right second, all of it moving. `make.py NAME join rough` gives a film with grey cards where something is missing, and with sound once `make.py NAME sound` has been run. **Nearly every
 large mistake in the pictures could be seen at 640 pixels in the first hour.** A few finished shots would have hidden them.
 
 **6. Look, and write notes.** See *Notes*. Block again after each round, so that the film in your hands is always the best there is.
@@ -56,6 +56,8 @@ Two faults (a sleeve that looked like a hook, lines that shimmered) had been pas
 readings included. You may add what the film needs. Whatever you add is listed apart, each with what the film does without it, and she can keep it, change it or cut it.
 
 **12. Write down what it taught.** The journal first, then the rule in `STYLE.md`, `TASTE.md` or here. Commit as you go. Push when she says so.
+
+A test of these pages: another model, given nothing but this repository and three sentences, made a film of 11 seconds in 48 minutes, and a stranger could retell it. At 640 a block took it about two minutes a shot; `time A` tells you before you wait.
 
 ## Notes
 
@@ -85,6 +87,7 @@ What they had to correct, counted by hand: 155 things. The table is the checklis
 `make.py NAME read CUT`. A stranger is for **who, what, where and because of what**. Eleven readings of two films found what the makers could not see: a gaze in the wrong direction, a searchlight that was "a hatch", an effect without a cause.
 
 - **Seal your own verdict first** (the tool will not start without it). Mine was mostly right, and once quite wrong: I was sure that a shot explained itself, and it did not.
+- **They see four frames a second.** What is over in less than half a second may fall between two of them; ask with `--fps 8` before you call it missed.
 - **Landed, half, missed.** What comes only in answer to a question is half. A stranger who lists every step in the right order and then says "I couldn't tell why" has *missed* it.
 - **Same passage, same questions, new stranger:** then the difference between two versions is a measurement.
 - **Never ask one about pace or beauty.** All seven who read the whole second film were bored by the same stretch. They saw stills and heard nothing. Ellie, who heard it and saw it move, did not mention it. Trim the ends of shots on their word, and nothing more.
@@ -102,7 +105,7 @@ A private page, one question to a board, six to twelve pictures that hide who ma
 
 ## Showing it
 
-`make.py NAME room` makes the page from `screening.py`. It plays the film in one frame with the scenes marked under it, takes notes at the second they belong to, lists what she asked for with *Show me*, and lists what you added with *Keep, Change it, Cut it*.
+`make.py NAME room` makes the page from `screening.py`, which you write new for every film. It plays the film in one frame with the scenes marked under it, takes notes at the second they belong to, lists what she asked for with *Show me*, and lists what you added with *Keep, Change it, Cut it*.
 
 - **Test it on a bad line before you send the link** (`node saga/kit/room_test.mjs out/NAME/screening bad`). The first draft's page skipped to the next reel when the connection dropped. Ellie wrote that a whole scene "wasn't in the draft I saw". It was in it, at 1:51.
 - Private, always: the page belongs to her, and she shares it or not. New file names for every draft. After uploading compare sizes and sums with what is on disk.
