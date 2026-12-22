@@ -37,7 +37,7 @@ Version 0.1, from one film (`demos/found.mp4`) and three plates. Everything in `
 | `coven.py` | the witch, her hand, the lantern, the nave of ribs, the waste; `pose(...)` is every number that moves |
 | `board.py` | planning: the film moving in its own light with no line cut (`rough`), its colour strip, the plan from above, the page. See `STORYBOARD.md` |
 | `press.py` | `shot(cam, pose, lights, ...)`: one frame |
-| `flash.py`, `buzz.py` | what stills cannot show: a film that flashes, and lines that swap places. Run both on every cut |
+| `flash.py`, `buzz.py` | what stills cannot show: a film that flashes, and lines that swap places. Run both on every cut, with every frame in it: a preview on every second frame hides flashing, and two shots that pass can fail across the cut between them |
 | `film_found.py`, `score_found.py`, `render.sh` | *Found*: `saga/render.sh film_found.py [--small]` |
 | `plates_witch.py`, `plate_pastor.py` | the plates |
 

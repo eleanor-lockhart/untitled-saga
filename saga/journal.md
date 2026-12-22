@@ -133,3 +133,14 @@ A film in progress had two shots that were right in every still and wrong when t
 - **The cure is not blur and not slower.** The ruling stands still on the page and the thing moves under it. `STYLE.md` rule 2 said lines are fixed to the thing; that holds for a face and fails for a big flat plane in a fast travel. The exception is in the rule.
 - **Lit hems are hooks.** At full size a sleeve hanging in the dark was only its lit edge, and it read as a small hook. A hand that holds a lamp also keeps the lamp's light off what hangs below the hand.
 - Both were found after the film was "finished", by looking at every shot at full size. Sheets of small frames had been passed four times.
+
+
+## Entry 7. Shots add up (22 December)
+
+`flash.py` was run on shots, and on previews drawn on every second frame. Both lie, in the same direction.
+
+- **Every second frame hides it.** A shower of sparks measured 23% as a preview and 54% finished. The limit is 25%.
+- **Two shots that pass can fail together.** One ended in a steady stream of sparks (17%), the next began with a bright round rim thrown across the same place (17%). Across the cut it was 41%. Starting the second shot three frames later, at the far end of the throw, made it 19%, and a better cut: the blow is heard, and the picture starts on the way back.
+- **What flashes is rarely the thing you suspect.** In another shot it was not the sparks but the lamp: seven thick bright rays that swept. Nineteen fine ones, closer together than 12 pixels at 1920, took it from 22% to 8%.
+- **A steady stream is a ruled fan; only a burst is particles.** It is in the style, and it cures most of the flashing too.
+- `flash.py` failed on a film of a second or less. It holds the last frame now, and has a test (`--test`).
