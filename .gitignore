@@ -6,3 +6,6 @@ __pycache__/
 uv.lock
 out/
 *.local.md
+
+# pictures from image generators: looked at, listed, never committed, never read by a renderer
+saga/boards/*/gen/

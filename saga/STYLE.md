@@ -33,6 +33,7 @@ Version 0.1, from one film (`demos/found.mp4`) and three plates. Everything in `
 | `burin.py` | distance-field vocabulary, the camera's pass, the printer's pass, a beam seen from the side |
 | `sky.py` | the Primary, the Worm-border, stars, haze: by direction, so it is one sky for every shot |
 | `coven.py` | the witch, her hand, the lantern, the nave of ribs, the waste; `pose(...)` is every number that moves |
+| `board.py` | planning: the film moving in its own light with no line cut (`rough`), its colour strip, the plan from above, the page. See `STORYBOARD.md` |
 | `press.py` | `shot(cam, pose, lights, ...)`: one frame |
 | `film_found.py`, `score_found.py`, `render.sh` | *Found*: `saga/render.sh film_found.py [--small]` |
 | `plates_witch.py`, `plate_pastor.py` | the plates |
@@ -45,3 +46,5 @@ It runs on the CPU. A distance field that is walked past is what costs: give eve
 - The Pastor has his own scene file; he should move into a shared cast before he appears in a film.
 - Hair and cloth are carved, and do not hang or blow.
 - The hand is good as a silhouette and has not been seen near.
+- White is the searchlight's colour (rule 3) and also the stars'. In *Found* its arrival is therefore not an event. Decide which of them owns A.
+- Her eyes, lids, head and body have only ever moved together. `FIELD.md` has a table for moving them apart.

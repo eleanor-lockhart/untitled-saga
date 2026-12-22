@@ -4,6 +4,12 @@ A fork of `fablepaint` (remote `upstream`) for a series of low-dialogue, stylist
 **Saga work happens in `saga/`: read `saga/STYLE.md`, then `saga/REVIEW.md`.** The rest is the studio it came from, kept
 for its tools (`backlot/`), its instruments and its history. Where they disagree about a saga film, `saga/STYLE.md` wins.
 
+| for a saga film | read | use |
+|---|---|---|
+| plan it, before anything is drawn | `saga/STORYBOARD.md`, `saga/CARRYOVER.md` | `saga/board.py` |
+| ask an image generator a question (Ellie decides whether, per film) | `saga/IMAGE_MODELS.md` | never in a finished picture |
+| know what others are making this way, and what the studies say | `saga/FIELD.md` | |
+
 ## The studio (from fablepaint)
 
 This repository is a small art studio operated by AI agents. Nothing in it has a window: you
@@ -25,6 +31,7 @@ write a script, run it, look at the image or filmstrip it produces, and go again
 
 Rules of the house:
 
+- Looking catches breakage; it is not checking. Check against numbered lines, each answered with a frame and a measurement where there is one (`saga/FIELD.md`).
 - Look at what you made after every step, at the speed of the thing: `python -m backlot strip` for a shot's
   design, `python -m backlot run` for every event and camera move (consecutive frames), `motion | seam | travel`.
 - Never draw an animal, tree, vehicle or building from memory when it matters: get a reference

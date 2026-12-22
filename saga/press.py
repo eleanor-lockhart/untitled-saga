@@ -21,6 +21,10 @@ def shot(cam, P, lights, W=1920, H=1080, ss=2, amb=.05, sky=None, eyes=.0, pitch
     if shaft:
         a = np.array(shaft['to'], float) - np.array(shaft['src'], float); a /= np.linalg.norm(a)
         burin.shaft(img, Z, C, np.array(shaft['src'], float), a, math.tan(math.radians(shaft.get('half', 2.2))), shaft.get('k', .35), shaft.get('n', 22), burin.LIN, 10)
+        if shaft.get('lamp'):                                                            # the thing the beam comes out of: white, with a red eye
+            x, y = project(cam, shaft['src'], w, h); far_off = float(np.linalg.norm(np.array(shaft['src'], float) - cam.eye)); r = shaft['lamp'] * w / 1920
+            jj, ii = np.mgrid[:h, :w]; d = np.hypot(ii - x, (jj - y) * 1.5); v = Z > far_off
+            img[(d < r) & v] = burin.LIN[10]; img[(d < r * .42) & v] = burin.LIN[13]
     if glow:
         g = np.where(((M == CV.GLASS) | (M == CV.FARLAMP))[..., None], burin.LIN[15], 0).astype(np.float32); s2 = 8
         g = cv2.resize(g, (w // s2, h // s2), interpolation=cv2.INTER_AREA); b = sum(cv2.GaussianBlur(g, (0, 0), q * W / 1920 * ss / s2) * k for q, k in ((10, .5), (40, .5), (130, .5)))

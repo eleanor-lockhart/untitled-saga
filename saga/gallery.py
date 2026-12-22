@@ -32,6 +32,7 @@ def jpg(name, w):
     out = ROOT / f'site/saga/{Path(name).stem}_{w}.jpg'; out.parent.mkdir(parents=True, exist_ok=True); im = cv2.imread(str(ROOT / 'saga/demos' / name))
     if im.shape[1] > w: im = cv2.resize(im, (w, round(im.shape[0] * w / im.shape[1])), interpolation=cv2.INTER_AREA)
     cv2.imwrite(str(out), im, [cv2.IMWRITE_JPEG_QUALITY, 90]); return out.relative_to(ROOT).as_posix(), im.shape[1], im.shape[0]
+CREDIT = 'By Ellie Lockhart. Pictures, motion and sound are made by code that Claude, an AI model, writes for her, in sixteen colours. The setting, Kaledathela, was developed with Gemini, another. No image or video generator was used.'
 def page(title, desc, body, url, card, alt, base='', video=None):
     pic, w, h = card; v = f'<meta property="og:video" content="{URL}{video}"><meta property="og:video:type" content="video/mp4">' if video else ''
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(title)}</title>
@@ -48,11 +49,11 @@ def main():
         m = media(f, poster, alt); m = m if poster else f'<a href="w/{slug}.html">{m}</a>'
         figs.append(f'<figure{" class=wide" if slug == "turnaround" else ""}>{m}<h2><a href="w/{slug}.html">{e(title)}</a></h2><p>{e(line)}</p></figure>')
         (ROOT / 'w').mkdir(exist_ok=True)
-        body = f'<p><a href="../">Untitled Saga</a></p><figure style="margin-top:20px">{media(f, poster, alt, "../", True)}</figure><h1 style="margin-top:.5em">{e(title)}</h1><p>{e(line)}</p><p><a href="../saga/demos/{f}">Full-size file</a></p>{STRIP}'
+        body = f'<p><a href="../">Untitled Saga</a></p><figure style="margin-top:20px">{media(f, poster, alt, "../", True)}</figure><h1 style="margin-top:.5em">{e(title)}</h1><p>{e(line)}</p><p><a href="../saga/demos/{f}">Full-size file</a></p><footer><p>{CREDIT}</p>{STRIP}</footer>'
         (ROOT / f'w/{slug}.html').write_text(page(f'{title} · Untitled Saga', line, body, f'{URL}w/{slug}.html', jpg(poster or f, 1200), alt, video=f'saga/demos/{f}' if poster else None))
     desc = 'Low-dialogue animated films about a witch, a lamp, and the people looking for it.'
     body = f'''<h1>Untitled Saga</h1><p>{desc} Work in progress.</p><div class="grid">{''.join(figs)}</div>
-<footer><p>By Ellie Lockhart, made with Claude. The setting, Kaledathela, was developed with Gemini. Every picture is drawn by code, in sixteen colours.</p>
+<footer><p>{CREDIT}</p>
 <p><a href="https://github.com/eleanor-lockhart/untitled-saga">Source and notes</a> · <a href="https://eleanor-lockhart.github.io/fablepaint/hex.html">Earlier films in this style</a></p>{STRIP}</footer>'''
     (ROOT / 'index.html').write_text(page('Untitled Saga', desc, body, URL, jpg('the_pastor.png', 1200), WORKS[2][5])); print(len(works), 'works')
 if __name__ == '__main__': main()
