@@ -1,7 +1,7 @@
 # Storyboarding: how Ellie, Claude and an image generator plan a film
 
 Version 1, 21 December 2026. Version 0 was given to four critics who had not seen it made; what they broke and what changed is at the end. Tools: `saga/board.py`. Models and
-prices: `IMAGE_MODELS.md`. Evidence: `FIELD.md`. **One trial has been run** (21 December 2026, a throwaway scene, `trial/`) and is waiting on Ellie's blind picks, so the parts marked *untested* are still a plan, not a finding.
+prices: `IMAGE_MODELS.md`. Evidence: `FIELD.md`. **Tried and dropped for lighting**, 21 December 2026: a list written from two generated pictures lost to a list written from one Doré engraving (`trial/README.md`). Whether they help with *design* is untested; the wall will say.
 
 ## Why we need one
 
@@ -49,7 +49,10 @@ notes on spots; then picks the one she would take, says what the next round shou
 - **A winner becomes a written brief**, and the thing is then built from nothing in code. If the winner came from a generator, the credits of any film that uses it say so.
 - **The witch stays off the wall** as a design; she is settled, and both models kept making her handsomer.
 
-## Where a generator comes in (*untested*)
+## Where a generator comes in
+
+**Not for light, since the trial.** Ask an engraving. The six steps below are kept because they are how any outside picture is read, an engraving included. The one use still open is design, on the wall: many different answers
+to "what is this thing like?" It gets **two boards**. If Ellie keeps or steals from no generated picture on either, we stop asking.
 
 Two questions are worth asking one. Both belong between 1 and 6, **never after the lock**. The research disagrees about which is the better use: one report favours places, two favour light. Nobody has compared them properly.
 
@@ -92,7 +95,7 @@ Credits use only what the record supports:
 
 ## The trial: is a generator worth it?
 
-Written so that it can say no. **Ellie said go on 21 December. Pictures made, lists built, blind pairs out; no result yet** (`trial/README.md`).
+Written so that it can say no. **It said no.** C beat A on two frames of six and B on two; the bar was five (`trial/README.md`).
 
 - **Material:** six frames of a scene made to be thrown away: wides, close-ups, and one with the lamp out. Each has its sealed line.
 - **Three ways of improving the light, each by a fresh agent that cannot see the others:** (A) from the page and our own frame; (B) the same and one public-domain engraving; (C) the same and one answer each from Nano Banana 3 and GPT Image 2.6. At most seven changes. Another agent builds each list without knowing where it came from.

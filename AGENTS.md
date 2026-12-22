@@ -8,6 +8,7 @@ for its tools (`backlot/`), its instruments and its history. Where they disagree
 |---|---|---|
 | plan it, before anything is drawn | `saga/STORYBOARD.md`, `saga/CARRYOVER.md` | `saga/board.py` |
 | put draft art in front of Ellie to keep, steal from or kill | "The wall" in `saga/STORYBOARD.md` | `saga/wall.py` |
+| know what she has said she likes | `saga/TASTE.md` | |
 | ask an image generator a question (Ellie decides whether, per film) | `saga/IMAGE_MODELS.md` | never in a finished picture |
 | know what others are making this way, and what the studies say | `saga/FIELD.md` | |
 

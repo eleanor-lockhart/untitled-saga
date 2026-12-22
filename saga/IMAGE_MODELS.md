@@ -1,5 +1,7 @@
 # Image models, for looking at (December 2026)
 
+> **We tried them for deciding light and they lost to one old engraving** (21 December, `trial/README.md`). What is left to try is design, on the wall (`STORYBOARD.md`).
+
 What the current image generators are, what they cost, and how to put a question to one. How they fit our method is `STORYBOARD.md`; read that
 first. **Nothing they make goes into a film.** Compiled 21 December 2026 from vendor pages and published tests. The tables are other people's
 claims, and several testers sell a competing tool. **What we have seen ourselves is in "What happened when we asked".** This page will date quickly: re-read prices
