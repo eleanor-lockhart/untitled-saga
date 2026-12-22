@@ -3,6 +3,9 @@
 Working title. Low-dialogue animated films set on Kaledathela, in an engraved version of the Hex style, made in code.
 Start with `saga/STYLE.md`; the reasoning is in `saga/REVIEW.md`; the first tests are in `saga/demos/`.
 
+**Gallery:** https://eleanor-lockhart.github.io/untitled-saga/ (built by `saga/gallery.py`; the older `site/build.py`
+and `hex.html` mentioned below live only in the original)
+
 Forked from [fablepaint](https://github.com/eleanor-lockhart/fablepaint), whose README follows.
 
 ---

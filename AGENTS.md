@@ -21,7 +21,7 @@ write a script, run it, look at the image or filmstrip it produces, and go again
 | add to the story world | `world/night-service/BIBLE.md`, then `LOG.md` | `world/night-service/cast.py` for the characters |
 | make film for the story world | `world/night-service/STYLE.md` | `world/night-service/op/` is a worked example with its review |
 | see what is being learned next, and the test for each study | `ROADMAP.md` | `studies/` |
-| publish | "Publishing a new picture" in `README.md` | `site/build.py` |
+| publish | the top of `saga/gallery.py` | `saga/gallery.py` (add a row to `WORKS`) |
 
 Rules of the house:
 
@@ -38,4 +38,4 @@ Rules of the house:
 - Every asset is made in code here. References are for looking and measuring. Nothing generated elsewhere
   goes into a finished piece.
 - `out/` and `studio/sessions/` are scratch and are not committed. Finished work goes in its own folder and
-  gets listed in `site/build.py`.
+  gets listed in `saga/gallery.py`.

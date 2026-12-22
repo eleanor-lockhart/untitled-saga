@@ -94,4 +94,4 @@ def main(W=1920, H=1080, ss=2, out='saga/demos/the_pastor.png'):
     fall = np.clip(1.6 / np.maximum(depth, .3), .04, 1.2); r2 = cv2.remap(ref, i + rip.astype(np.float32) * 9 * ss * fall.astype(np.float32), j + rip.astype(np.float32) * 3 * ss * fall.astype(np.float32), cv2.INTER_NEAREST, borderMode=cv2.BORDER_REPLICATE)
     void = (rip > .62 + .25 * np.sin(X * .9 + depth * 2.1)); r2[void] = burin.LIN[0]; img = np.where(water[..., None], r2, img).astype(np.float32)
     Path(out).parent.mkdir(exist_ok=True, parents=True); press.save(out, burin.down(img, ss))
-if __name__ == '__main__': main(*((960, 540, 1, '/tmp/claude-1000/s/972350939882/scratchpad/p.png') if '--small' in sys.argv else ()))
+if __name__ == '__main__': main(*((960, 540, 1, 'out/pastor_small.png') if '--small' in sys.argv else ()))
