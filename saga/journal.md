@@ -99,3 +99,7 @@ on the boards, we stop using them.
 **The first board, marked.** I was wrong about it. I had the Lamp-Talker kept (it was stolen from, without much interest) and the listening dish kept (killed). The one she chose is the gas mask, which I had called the average answer and hung only to stand
 for the cliche. The average answer is also the *legible* one: a dockworker wears a respirator because dockworkers do. "Everybody drew it" is not a reason against a thing. By the test in `STORYBOARD.md` the generators have earned
 their place: both keeps and the pick are theirs. None of our four was kept.
+
+**The other two, marked.** My sealed guesses came to one right in six, and that one for the wrong reason: she did take something from the grain elevator, and it was the crane next to it. Generators against ours, over three boards:
+kept, four theirs, two ours, one Dore; the pick was theirs each time. Ours did best where the thing moves (two kept, two stolen from, none killed, of four tunnels) and worst on people. The four ships all stood on a quay in orbit because the brief said "yard" and nobody,
+me included, asked what a yard is for when nothing falls down.

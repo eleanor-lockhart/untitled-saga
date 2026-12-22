@@ -24,3 +24,19 @@ masculine, but the mask is close to good."
   "absolutely could be a character we meet, I like the KOTOR type look"; the Lamp-Talker, "an interesting character to meet, but it doesn't spark that much interest"; the lantern on the forehead, "a character we encounter maybe".
 - **Killed:** the listening dish, "nah. doesn't work for me"; dazzle paint, "nah"; the Welder, "too medieval".
 - Reading: the protagonist's mask should look like **real equipment**, not a symbol. The blank, strange faces are for other people in this world. Neither masculine nor feminine: the line has now been drawn from both sides. Not a soldier.
+
+## The yard: nine pictures, makers hidden (21 December 2026)
+**The one, though only stolen from:** the Brute (`boards/round1/gen/yard_gp.png`, generated). "a pretty decent look. I think the planet looks a bit too bright/close and the containers should be free floating but the rest is good". Nothing here was kept whole.
+- **Next round, her words:** "less like a shipyard transposed to space, but a space shipyard; for inspiration, look up X-Wing Alliance and the Azzameen family business (1999 video game)".
+- "the containers should be free floating": said of four pictures. "planet further" or too bright: of three. "I like how 'vague' the planet looks, weirdly": the Lamp-Bearer.
+- Parts she likes: the gantry (Elevator, Lamp-Bearer); "the look of the cab" (Caterpillar); "the train concept", and its containers "closer to right/less terrestrial than the others" (our Train); "I like the ship" (the Raft); the Lamp-Bearer "interesting but needs refinement".
+- Killed: the Wheel, "too much like the surface of the planet transposed to space"; the Shuttle, "not really sure what's going on here". The Runabout is "too sleek and Starfleet like".
+- Reading: nothing in the yard should need a floor. No stacks, no quay, no up. In the game the family's cargo hangs in open space in rows, each container its own object with room to fly between, and a small clawed ferry comes and takes one.
+
+## Inside a subspace tunnel: eleven pictures, makers hidden (21 December 2026)
+**The one:** the Black Sun (generated), "I like the mesmerizing".
+- **Kept:** our Rose, "good and mesmerizing"; the Maelstrom, "yes good"; our Gullet, "probably not for right now but maybe for later"; Dore's rose of heaven, "I can imagine us seeing this".
+- **Stolen:** the Nave, "the motion and imagery and the light penetrating the darkness"; the Drop-Off, "the way the light moves"; the Warp, "psychedelic/2001 a space odyssey vibe"; the Wrong Reflection, "how vague it looks".
+- **Killed:** the Bone, "too fleshy"; the Comb, "too geometric".
+- Reading: every one she kept is rings round a middle. *Mesmerizing* (twice) is the word to build to. Between flesh and geometry: made, but not by a ruler. A moving light in the dark is what she reaches for in the others.
+- "Vague" is praise, twice in one evening, of a planet and of a tunnel. We have been finishing the far things too much.
