@@ -228,3 +228,10 @@ def D6(t, W, H):
     M = cast.person(cam, W, H, lights=lt, **kw); over(img, Z, M)
     if up > .05: over(img, Z, N.hand(cam, W, H, HN.pose(**k, wrap=1., fore=M.joint('elbowr') - k['at'], forelen=.12), lt, amb=.05))
     e = sm(.02, .34, up); over(img, Z, N.lampbody(cam, W, H, lp, spin=24., lights=[light(0, (.95, .30, .05), .80 * e, -1), light(0, (-.90, -.25, .30), .34 * e, -1)], bow=.92 * e)); return burin.down(img, 2)      # an edge of light on cap and bow, when they leave the shadow of the coat
+# ------------------------------------------------------------------ S0, D0: the wreck from outside, and whoever is on it (outside.py; it is loaded only when they are drawn: it brings the ship and the tunnel with it)
+def S0(t, W, H): import outside; return outside.S0(t, W, H)
+def D0(t, W, H): import outside; return outside.D0(t, W, H)
+# ------------------------------------------------------------------ S2: before them: the mouth of the tunnel, far from any dock (mouth.py)
+def S2(t, W, H): import mouth; return mouth.S2(t, W, H)
+# ------------------------------------------------------------------ S1: the lost box, and a line of cyan that goes over it (tank.py)
+def S1(t, W, H): import tank; return tank.S1(t, W, H)

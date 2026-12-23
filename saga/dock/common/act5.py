@@ -4,11 +4,12 @@ from facenet5 import *
 from facenet5 import _edge
 import crimson
 PIV = A_([0, -22., -95.])                                            # the head turns about this point in the neck
-REST = dict(gaze=None, lid=1., lidlow=0., wide=0., browin=0., browout=0., knit=0., cheek=0., corner=0., stretch=0., part=0., jaw=0., press=0., pout=0., yaw=0., pitch=0., roll=0., drift=0., pupil=1., spark=1., body=0., lag=0., time=0., loose=1., fall=0., fallt=None, down=(0, 0, -1), burnt=1., push=0., open=0., broken=0., shards=None)
-ONE = ('gaze', 'spark', 'pupil', 'lag', 'time', 'loose', 'fall', 'fallt', 'down', 'burnt', 'push', 'open', 'broken', 'shards')
+REST = dict(gaze=None, lid=1., lidlow=0., wide=0., browin=0., browout=0., knit=0., cheek=0., corner=0., stretch=0., part=0., jaw=0., press=0., pout=0., yaw=0., pitch=0., roll=0., drift=0., pupil=1., spark=1., body=0., lag=0., time=0., loose=1., fall=0., fallt=None, down=(0, 0, -1), burnt=1., push=0., open=0., broken=0., shards=None, teeth=0.)
+ONE = ('gaze', 'spark', 'pupil', 'lag', 'time', 'loose', 'fall', 'fallt', 'down', 'burnt', 'push', 'open', 'broken', 'shards', 'teeth')
 def pose(**k):
     """every number that moves. One number, or (picture left, picture right). mm unless said: gaze a point in the world; lid 0 shut 1 rest; wide mm the upper lid goes above rest; lidlow mm up; browin, browout mm up;
-    knit mm together; cheek 0-1; corner -1..1 (1 a full smile); stretch mm outward; part lips apart mm; jaw degrees; press 0-1; yaw, pitch, roll degrees; drift degrees the eyes stand apart; pupil x; spark 0-1"""
+    knit mm together; cheek 0-1; corner -1..1 (1 a full smile); stretch mm outward; part lips apart mm; jaw degrees; press 0-1; yaw, pitch, roll degrees; drift degrees the eyes stand apart; pupil x; spark 0-1;
+    teeth 0 as before (a smile uncovers them) .. 1 the upper row below the lip whatever the corners do .. 2 both rows, clenched"""
     d = dict(REST); assert not set(k) - set(d), set(k) - set(d); d.update(k); return d
 def g(x, z, cx, cz, sx, sz): return np.exp(-((x - cx) / sx) ** 2 - ((z - cz) / sz) ** 2)
 def ss(a, b, x): t = np.clip((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t)
@@ -101,7 +102,7 @@ class Face:
             if e in w_.get('blind', ()): continue
             a, b = np.meshgrid(np.radians(np.linspace(-80, 80, 40 // lod)), np.radians(np.linspace(65, -65, 34 // lod))); L = RB * np.stack([np.sin(a) * np.cos(b), np.cos(a) * np.cos(b), np.sin(b)], -1); X = turn(L + s.eye[e])
             sheets.append((X, (L * .055 + A_([0, .35, 0])) @ R.T, np.ones(a.shape), L[..., 0] + 1000 * e, L[..., 2], none(X), 1))
-        a, b = np.meshgrid(np.linspace(-1.35, 1.35, 60), np.linspace(0, 1, 6)); ty = s.P[IX['uw0']][1]; tz = 9 * (1 - float(ss(.2, .7, np.mean(p['corner']))) * float(ss(.3, 2., p['part'] + p['jaw'])))
+        a, b = np.meshgrid(np.linspace(-1.35, 1.35, 60), np.linspace(0, 1, 6)); ty = s.P[IX['uw0']][1]; tz = 9 * (1 - max(float(ss(.2, .7, np.mean(p['corner']))) * float(ss(.3, 2., p['part'] + p['jaw'])), min(p['teeth'], 1.))) - 6.5 * max(p['teeth'] - 1, 0.)
         for kind, zt, zb, rx, y in ((3, -48, -92, 31, ty - 17), (2, -46, -69.6 + tz, 29, ty - 6.5)):
             sc = 1 + w_['lower'] * .6; X = np.stack([rx * np.sin(a), y - 34 * (1 - np.cos(a)), (zt + (zb + (5 * (1 - np.cos(a)) if kind == 2 else 0) - zt) * b) * sc + float(s.P[IX['uw0']][2] - s.P0z) * .9], -1); X = turn(X); sheets.append((X, np.stack([np.sin(a) * .8, np.cos(a), 0 * a + .1], -1) @ R.T, np.clip(1.2 - .45 * np.abs(a), .3, 1), a * 20, b * 10, none(X), kind))
         sheets += [(turn(t[0]), t[1] @ R.T) + tuple(t[2:]) for t in s.hair(p)]

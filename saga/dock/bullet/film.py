@@ -1,5 +1,6 @@
 """Alison's shots from the wall: X2 the sight, X3 the muzzle, X4 the engineer, X5 the captain, X6 the porcelain man, X8 she walks through them, A9 the screen.
 Time stands; the camera goes round. One thread of C in each, tied at both ends. Shared parts: bt.py (here), beads.py, crew5.py, bridge5.py, faces5.py."""
+import contextlib
 import crimson, old; old.use('alison/common')
 from bt import *
 from crew5 import *
@@ -197,64 +198,226 @@ def X6(t, W, H):
     k = 1 - .62 * dk
     return B.shot(cam, [p, yo], s, W, H, L=[light(1, tuple(VENT + A_([-.6, -.2, 0])), 1.2 * k, -1, 2.4, skip=-2), light(1, (1.6, -5.4, 1.9), 1.0 * k, 14, 2.4, skip=-2), light(1, (1.1, -3.9, 2.9), .9 * k, -1, 1.2, skip=-2)], ramps={**DARK, **DIM('apprentice'), B.WALL: [0, 1, 1, 2], B.FRAME: [0, 1, 2, 3], B.DOORM: [0, 0, 1, 1]}, over=over, extra=extra, sky=B.outside(3.2, 0), amb=.03, door=.0)
 # ------------------------------------------------------------------ X8
-VEIL = -.86                                                                         # a curtain of beads hangs across her way, at this y
 @once
 def _x8():
-    g = np.random.default_rng(6); o = beads.hang(81, (0, -.2, 1.35), (2.4, 2.6, 1.35), 330, small=.0020, big=.030, pairs=3, drift=.02) + beads.hang(84, (0, VEIL, 1.32), (2.3, .13, 1.40), 700, small=.0020, big=.026, pairs=4, drift=.008, core=2.)
-    for i in range(9): x = -1.65 + .41 * i + g.normal() * .06; o = o + beads.string(90 + i, [(x + g.normal() * .10, VEIL + g.normal() * .05, z) for z in (g.uniform(2.5, 3.0), 2.0, 1.35, g.uniform(.3, .8))], int(g.integers(46, 70)), r=g.uniform(.007, .011), tied=.4)
+    """the beads hang thick where she is going to walk, and nearly nowhere else: strings one behind the other down the middle of the room"""
+    g = np.random.default_rng(6); o = beads.hang(81, (0, -1.30, 1.25), (.82, 1.10, 1.15), 430, small=.0020, big=.023, pairs=3, drift=.012, core=1.3) + beads.hang(84, (0, .2, 1.45), (2.5, 2.2, 1.2), 90, small=.0020, big=.020, pairs=1, drift=.02); k = 90
+    for y, n, wide_ in ((-.78, 7, .62), (-1.05, 6, .66), (-1.38, 5, .62), (-1.80, 4, .60), (-2.20, 3, .52)):
+        for i in range(n): x = wide_ * (2 * (i + .5) / n - 1) + g.normal() * .05; k += 1; o = o + beads.string(k, [(x + g.normal() * .05, y + g.normal() * .05, z) for z in (g.uniform(2.5, 3.05), 1.95, 1.25, g.uniform(.12, .65))], int(g.integers(46, 72)), r=g.uniform(.0060, .0098), tied=.4)
     return o
+def bow(b, ax, ay, k, t):
+    """she goes along -y, now at ax, ay: a step ahead of her everything bends aside, closes behind her, and goes on swinging a little. k 0..1: how much it does that at all; what is close to her keeps off her at any time"""
+    s = ay - b[:, 1]; soft = lambda a, c, x: (lambda u: u * u * (3 - 2 * u))(np.clip((x - a) / (c - a), 0, 1)); low = soft(2.75, 1.95, b[:, 2]); x = b[:, 0] - ax; r0 = np.abs(x) + 1e-6
+    push = lambda r, R0, R1, e, g: r + (np.where(r < R1, R0 + (r / R1) ** e * (R1 - R0), r) - r) * g
+    r = push(r0, .42, .90, 1.5, soft(.62, .28, np.abs(s)) * low); g = soft(1.12, .42, s) * soft(-1.15, -.22, s) * k * low; r = push(r, .60, 1.34, 1.35, g)
+    swing = .055 * np.exp(-np.clip(-s - .5, 0, 9) / .8) * soft(-.4, -.9, s) * np.sin((s + .5) * 5.5 + b[:, 2] * 1.3) * k; b[:, 0] = ax + x / r0 * r + swing; b[:, 1] -= .10 * k * soft(1.25, .7, s) * soft(-.1, .5, s) * np.exp(-(r / .7) ** 2); return b
 def X8(t, W, H):
     tt = two(t); mw = cue('makes_way'); T_ = .92; Y0, V_ = .91, .84; q = max(tt - cue('runs_on'), 0.); run = q * q / .5 if q < .25 else q - .125                  # everything stands; then time runs again
     lag = cue('runs_on') + .125
     def ali(t):
-        d, y = walk(max(t, 0), T=T_); f = sm(mw - .65, mw - .20, t + lag) * (1 - sm(mw + 2.0, mw + 2.7, t + lag)); hand = tuple(A_(d['handr']) * (1 - f) + A_((.17, .40, 1.24)) * f); return C5.pose('alison', (.0, Y0 - y * V_, 0), frame((0, -1, 0)), **{**d, 'handr': hand, 'elbr': (1, -.4, -.5), 'curlr': .3 + .65 * f, 'idxr': .3 * (1 - f), 'fr': tuple(unit(A_((0, .35, 1)))) if f > .3 else None, 'nr': (0, 1, -.2) if f > .3 else None, 'look': (0, -5, 1.5), 'act': dict(lid=.86, corner=0., kp=.6, amb=.08)})
-    a = off(ali(run), 'buckle'); ax = a['at'][1]; shut_ = mw + 1.65
+        d, y = walk(max(t, 0), T=T_); f = sm(mw - .62, mw - .10, t + lag) * (1 - sm(mw + 1.7, mw + 2.5, t + lag)); hand = tuple(A_(d['handr']) * (1 - f) + A_((.40, .22, 1.41)) * f); return C5.pose('alison', (.0, Y0 - y * V_, 0), frame((0, -1, 0)), **{**d, 'handr': hand, 'elbr': (1, -.3, -.8), 'curlr': .3 + .65 * f, 'idxr': .3 * (1 - f), 'fr': tuple(unit(A_((.06, .10, 1)))) if f > .3 else None, 'nr': (0, 1, -.1) if f > .3 else None, 'look': (0, -5, 1.5), 'act': dict(lid=.86, corner=0., kp=.6, amb=.08)})
+    a = off(ali(run), 'buckle'); ax = a['at'][1]
     fl = lambda who, at, fwd, up, **k: C5.pose(who, at, frame(fwd, up), handr=(.46, .12, 1.0), handl=(-.44, .22, 1.12), curlr=.25, curll=.25, footr=(.14, .10, .06, 10, 24), footl=(-.12, -.10, .12, 10, 24), hips=(0, -.06, -.10), chest=(0, 8, 0), head=(0, 10, 6), gripr=0, gripl=0, **k)
-    w = math.sin(run * .35); ps = [a, fl('engineer', (-1.95, 1.9, .35), (-.5, .9, .1), (.35 + .05 * w, .1, 1)), off(fl('captain', (-1.35, .1, .25), (-.9, .3, 0), (-.36, .15, 1), broken=1.), 'rings'), fl('steward', (1.70, -.5, .30), (.8, .7, 0), (.30, -.05, 1)), fl('apprentice', (1.55, 1.2, .42), (.5, .9, 0), (-.26, .1, 1))]
+    w = math.sin(run * .35); ps = [a, fl('engineer', (-1.95, 1.9, .35), (-.5, .9, .1), (.35 + .05 * w, .1, 1)), off(fl('captain', (-1.35, .1, .25), (-.9, .3, 0), (-.36, .15, 1), broken=1.), 'rings'), fl('steward', (1.70, -.5, .30), (.8, .7, 0), (.30, -.05, 1)), adrift('apprentice', A_((1.55, 1.2, .42)) + unit((-.26, .1, 1)) * .95 * C5.WHO['apprentice']['size'], (.5, .9, 0), (-.26, .1, 1), **YOUNG)]                    # she too turned away; and in the stance that F11 will look at
     ph = (run + lag - 3.75) * 1.25; th_ = -.62 * math.sin(ph); hook = A_([-.05, -.55, 3.15]); lamp = hook + 1.09 * A_([math.sin(th_), .05 * math.sin(ph * .7), -math.cos(th_)])          # to the right while she comes, across behind her, to the left
-    # they make way: from her finger a round door opens in the curtain, its rim thick with what was in it; when she is through, it shuts behind her
-    b = _x8()(run + 2.); gap0 = np.linalg.norm(np.diff(b[:, :3], axis=0), axis=1); b[:, 0] += .030 * np.sin(b[:, 2] * 2.1 + run * 1.25 + b[:, 0] * .8) * min(run, 1.); soft = lambda u: np.clip(u, 0, 1) ** 2 * (3 - 2 * np.clip(u, 0, 1)); cx, zc, R_ = -.04, 1.30, .66; dx, dz = b[:, 0] - cx, b[:, 2] - zc; r = np.hypot(dx, dz) + 1e-6; veil = np.abs(b[:, 1] - VEIL) < .40; w = (tt - mw - r / 2.4) / .85; g_ = soft(w) * (1 + .10 * np.sin(np.clip(w - .9, 0, 1) * 6.283)) * (1 - soft((tt - shut_) / 1.15)) * veil
-    q = 1.65 * R_; to = np.where(r < q, R_ + (r / q) ** 1.8 * (q - R_), r); r2 = r + (to - r) * g_; b[:, 0] = cx + dx * r2 / r; b[:, 2] = np.clip(zc + dz * r2 / r, .03, 3.05); b[:, 1] -= .10 * np.exp(-((r - 2.4 * np.maximum(tt - mw, 0)) / .22) ** 2) * (tt > mw) * veil                      # a soft wave
-    dx = b[:, 0] - a['at'][0]; k = np.abs(dx) + 1e-6; near_ = np.clip(1.4 - np.abs(b[:, 1] - ax) / .45, 0, 1); b[:, 0] += np.where(k < .40, np.sign(dx) * (.40 - k) * .8, 0) * near_ * (b[:, 2] < 1.85)           # she touches none of them
+    b = _x8()(run + 2.); gap0 = np.linalg.norm(np.diff(b[:, :3], axis=0), axis=1); b[:, 0] += .022 * np.sin(b[:, 2] * 2.1 + run * 1.25 + b[:, 0] * .8 + b[:, 1]) * min(run, 1.); b = bow(b, a['at'][0], ax, sm(mw - .12, mw + .40, tt), tt); eye_ = A_((0, -3.95, 1.30))                    # it makes way for her, at her pace; she touches none of it
+    for at, R_, k in ((a['handR'][0] + a['handR'][1][1] * .10, .17, sm(mw - .30, mw + .05, tt) * (1 - sm(mw + 1.8, mw + 2.4, tt))), (a['H'] - (0, 0, .02), .19, sm(mw + .5, mw + 1.1, tt))):          # nothing hangs before her finger while it is up, and nothing before her face once she is near
+        d = at - eye_; D = np.linalg.norm(d); d /= D; v = b[:, :3] - eye_; z = v @ d; o = v - z[:, None] * d; r = np.linalg.norm(o[:, [0, 2]], axis=1) + 1e-6; R1 = R_ * np.clip(z / D, .05, 1.); g = k * np.clip((D - z) / .25, 0, 1); to = np.where(r < 2 * R1, R1 + r / 2, r); b[:, 0] += o[:, 0] / r * (to - r) * g; b[:, 2] += o[:, 2] / r * (to - r) * g * .35
     tear = np.r_[0, np.cumsum(np.linalg.norm(np.diff(b[:, :3], axis=0), axis=1) > 2.2 * gap0 + .003)]; b[:, 8] = np.where(b[:, 8] > 0, b[:, 8] * 100000 + tear, 0)          # a thread that is pulled too far lets go
     L = [light(1, (0, 4.9, 2.0), 1.0, 3, 3.2), light(1, tuple(lamp + .10 * unit(lamp - hook)), 1.9, 15, 1.15), light(1, (1.5, -3.6, 2.6), .35, -1, 2.4, skip=-2)]
     def extra(M, T, F, K, Z, cam):
         her = [*range(32, 60), *range(176, 192)]; edge(M, T, F, K, Z, cam, d=(.9, .3, -.2), reg=3, power=.9, hard=.45, but=HAIRS, only=her); edge(M, T, F, K, Z, cam, d=(-.9, .3, -.2), reg=3, power=.9, hard=.45, but=HAIRS, only=her)
         edge(M, T, F, K, Z, cam, at=lamp, reach=1.9, reg=15, hard=.20, but=HAIRS, only=her)
+        up = sm(mw - .55, mw - .15, tt) * (1 - sm(mw + 1.8, mw + 2.4, tt))
+        if up > 0: h, w = M.shape; (hx, hy), hz = px(cam, a['handR'][0] + a['handR'][1][1] * .05, w, h); y, x = np.ogrid[:h, :w]; q = np.isin(M, [32 + C5.SKIN, 32 + C5.GLOVE, 32 + C5.JACKET, 32 + C5.CUFF, 32 + C5.TRIM]) & (np.hypot(x - hx, y - hy) < .21 * w * cam.mm / 36 / hz); T[q] *= 1 - up; K[q] = -1          # her hand is an outline before the lit window
         buckle(M, T, F, K, Z, cam, a); o = (M >= 60) & ((M < 176) | (M >= 192)); K[o] = -1; T[o] = np.minimum(T[o], .60); lamp5(M, T, F, K, Z, cam, hook, lamp, bow=(.10 * math.cos(ph), 0, 0))
     def over(img, Z, cam): beads.lay(img, Z, cam, b, world=tuple(lamp), spark=15, reach=2.4, fill=.8, front=.55)
     cam = Cam((0, -3.95, 1.30), (0, 0, 1.27), 31); hs = [lambda s: C5.heads(ali(run - s))] + [None] * 4
     return B.shot(cam, ps, tt, W, H, L=L, ramps={**DARK, B.TUN: [0, 1, 2, 3, 3], B.GLOWM: [0, 1, 11], **LAMPS, **BUCKLE}, own=(LIT, BUCK), extra=extra, over=over, hist=hs, amb=.03, sky=B.outside(3.4 + .3 * t, .7), cut=1.)
 # ------------------------------------------------------------------ A9
-BOX = (.625, .40)
-def _scr(t, w, h):
-    """the sensors, as in the last film's M3: registers"""
-    S = np.zeros((h, w), np.uint8); k = w / 1920; c = (int(.50 * w), int(.66 * h)); R = .62 * h; q = lambda v: max(1, int(round(v * k))); pt = lambda x, y: (int(c[0] + x * R), int(c[1] - y * R)); S[np.mgrid[:h, :w][0] % q(13) < q(4)] = 1
+BOX = (.625, .40); DIAL9 = (.50, .66, .62)                                             # where the bead comes down; the round of the screen: its middle, its radius as a share of H
+HAND = 2 * math.pi / 2.4                                                             # the sweep: one turn in 2.4 s through S1, A12, A9, F10; at its pass (sweep1 + k * 2.4 s of the film) it stands at PASS on the clock, and goes as a clock's hand goes
+PASS = math.radians(112)
+def hand_at(i, t): return PASS + HAND * (clock.T(i, 0) + t - clock.cue_T('sweep1'))
+def on9(deg, r): a = math.radians(deg); return DIAL9[0] + r * math.sin(a) * DIAL9[2] * 9 / 16, DIAL9[1] - r * math.cos(a) * DIAL9[2]
+WANT = [on9(112, .35), on9(67, .44), BOX]; ECHO = [(112, .35), (67, .44), (40.5, .551), (104, .62), (16, .82), (57, .97), (94, .90), (131, .78), (152, .60), (203, .5), (236, .75), (263, 1.02), (291, .62), (324, .9), (347, .44), (28, 1.22), (83, 1.27)]          # three that she looks at; and what else the sweep brings up
+def _scr(t, w, h, th, gone, sight):
+    """the sensors, as in the last film's M3: registers. th: the hand, on the clock; gone: which returns she has thrown out; sight: where her cross-hair is, as shares of W and H"""
+    S = np.zeros((h, w), np.uint8); k = w / 1920; c = (int(DIAL9[0] * w), int(DIAL9[1] * h)); R = DIAL9[2] * h; q = lambda v: max(1, int(round(v * k))); pt = lambda x, y: (int(c[0] + x * R), int(c[1] - y * R)); S[np.mgrid[:h, :w][0] % q(13) < q(4)] = 1
     for r in (.35, .70, 1.05, 1.40): cv2.circle(S, c, int(r * R), 4 if r != 1.05 else 11, q(4))
     for a in range(0, 360, 30): x, y = math.cos(math.radians(a)), math.sin(math.radians(a)); cv2.line(S, pt(x * 1.0, y * 1.0), pt(x * 1.08, y * 1.08), 11, q(6))
-    f = cue('found'); bx, by = BOX[0] * w - c[0], c[1] - BOX[1] * h; ab = math.atan2(by, bx); sw = ab + 2.05 * (f - t); Y, X = np.mgrid[:h, :w].astype(np.float32); an = np.arctan2(c[1] - Y, X - c[0]); r = np.hypot(X - c[0], Y - c[1]) / R; d = (an - sw) % (2 * math.pi); tail = np.clip(1 - d / 1.1, 0, 1); g = an * 60 / math.pi * 1.5; ln_ = np.abs(g - np.floor(g) - .5) * 2 < tail * .75; S[(r < 1.4) & (d < 1.1) & ln_] = 4; S[(r < 1.4) & (d < .030)] = 12
-    return S
+    Y, X = np.mgrid[:h, :w].astype(np.float32); an = np.arctan2(X - c[0], c[1] - Y); r = np.hypot(X - c[0], Y - c[1]) / R; d = (th - an) % (2 * math.pi); tail = np.clip(1 - d / 1.1, 0, 1); g = an * 60 / math.pi * 1.5; ln_ = np.abs(g - np.floor(g) - .5) * 2 < tail * .75; S[(r < 1.4) & (d < 1.1) & ln_] = 4; S[(r < 1.4) & (d < .030)] = 12
+    for i, (deg, u) in enumerate(ECHO):                                                # a return flares when the hand has gone over it, and fades
+        a = math.radians(deg); lag = ((th - a) % (2 * math.pi)) / HAND; mine = i < 3 and not gone[i] and math.hypot((sight[0] - WANT[i][0]) * w, (sight[1] - WANT[i][1]) * h) < 30 * k; reg = 12 if lag < .45 or mine else 11 if lag < .95 else 4 if lag < 1.7 else 0
+        if (i < 3 and gone[i]) or not reg: continue
+        cv2.ellipse(S, c, (int(u * R), int(u * R)), 0, deg - 90 - 1.5 / u, deg - 90 + 1.5 / u, reg, q(13 if lag < .12 else 9))
+    x, y = int(sight[0] * w), int(sight[1] * h); cv2.circle(S, (x, y), q(33), 10, q(3))
+    for a in range(4): u, v = math.cos(a * math.pi / 2), math.sin(a * math.pi / 2); cv2.line(S, (int(x + u * 33 * k), int(y + v * 33 * k)), (int(x + u * 54 * k), int(y + v * 54 * k)), 10, q(3))
+    return S, an, d
 @njit(fastmath=True)
 def scene9(x, y, z, P): q, m = people(x, y, z, P); return min(q, 50.) * .92, m
 @njit(fastmath=True)
 def phase9(x, y, z, nx, ny, nz, m, P): return people_phase(x, y, z, m, P)
 old.use('dock/things'); import wiper                                                        # A9: her real hand (things/wiper.py)
+def flick9(q):
+    """one movement of one finger, q seconds from it: 0 beside the tag, 1 past it"""
+    return sm(-.06, .09, q) * (1 - sm(.22, .58, q))
+def hand9(at, point, u, a, lean=16.):
+    """her hand at the glass. point 1: one finger out, 0: flat, for wiping. at: a place on the glass; u 0..1: how far the one finger has gone past it (the wrist stays where it is); a: where the hand points, degrees from the right"""
+    HD = wiper.HD; X = lambda e: wiper.frame((math.cos(math.radians(e)) * math.cos(math.radians(lean)), math.sin(math.radians(lean)), math.sin(math.radians(e)) * math.cos(math.radians(lean))), (0, 1, 0)); sh = lambda v: HD.blend(wiper.PRESSED, {**HD.POINT, 'spread': A_([15 - 33 * v, 0., -3., -6.]), 'curl': A_([(9, 12, 6), (64, 84, 46), (70, 88, 48), (72, 84, 46)], float)}, point)
+    X0 = X(a - 5); P = HD.pose(f=X0[1], n=X0[2], shape=sh(.5), scale=wiper.SIZE); o = HD.where(P, 0, 'pad') * point + (1 - point) * sum(HD.where(P, i, 'pad') for i in range(3)) / 3; return dict(wr=A_(at, float) - o, X=X(a - 10 * u), sh=sh(u))
 def A9(t, W, H):
-    tt = two(t); w, h = W * 2, H * 2; S = _scr(tt, w, h); cam = Cam((0, -1.55, 1.52), (0, 0, 1.50), 34); D = 2.0; f = w * 34 / 36; at = lambda x, y, dy=0.: cam.eye + (cam.f + cam.r * ((x - .5) * w / f) + cam.u * ((.5 - y) * h / f)) * (D + dy); wb, fd = cue('wipes_bead'), cue('found'); land = fd + 1.05; blink = tt - fd > .5 or (tt - fd) % .25 < .125
-    u = sm(land + .45, wb - .05, tt); v = sm(wb, wb + .55, tt); bk = sm(wb + .95, wb + 1.6, tt); tip = at(BOX[0] + .004 + .085 * v, BOX[1] + .006 + .012 * v, -.004 - .05 * (1 - sm(wb - .06, wb + .16, tt))); hd = wiper.hand(tip, u, v, bk, (.30, .10, .95)); in_ = u * (1 - .7 * bk)
-    p = C5.pose('alison', (-.42 + .06 * in_ + .05 * v * (1 - bk), .03 * in_, 0), frame((.16, 1, 0)), handr_w=tuple(hd['wr']), elbr=(1 - .5 * u, -.5 + .2 * u, -.6 - .4 * u), handl=(-.30, .2, 1.0), pelvis=(0, 5 * in_, 0), chest=(9 * in_, 3 + 13 * in_, 4 * v * (1 - bk)), head=(0, 0, 2), look=tuple(at(*BOX)), turnmax=60); wiper.on(p, hd)
-    st = sm(fd + .10, land, t); pr = sm(wb - .14, wb + .04, tt); br = .034 * (1 - .8 * v) * (1 - .30 * pr); drop = at(BOX[0] + .045 * (1 - st) * math.sin(st * 5 + 1) + .085 * v, BOX[1] - .46 * (1 - st) + .012 * v, -.022 - .16 * (1 - st) + .014 * pr)      # her fingers press it flat and take it along
+    tt = t if min(abs(t - cue(q)) for q in ('flick1', 'flick2', 'flick3')) < .30 else two(t); w, h = W * 2, H * 2; cam = Cam((0, -1.55, 1.52), (0, 0, 1.50), 34); D = 2.0; f = w * 34 / 36; at = lambda x, y, dy=0.: cam.eye + (cam.f + cam.r * ((x - .5) * w / f) + cam.u * ((.5 - y) * h / f)) * (D + dy); f1, f2, wb, f3 = cue('flick1'), cue('flick2'), cue('wipes_bead'), cue('flick3'); land = 2.70; th = hand_at('A9', t)
+    ups = (cue('return1') + .14, f1 + .48, wb + .80); fl_ = (f1, f2, f3); gone = [t > q for q in fl_]
+    # where her cross-hair is; where her hand is
+    s1, s2 = sm(f1 + .10, f1 + .40, tt), sm(f2 + .12, f2 + .42, tt); sight = tuple(A_(WANT[0]) * (1 - s1) + A_(WANT[1]) * (s1 - s2) + A_(WANT[2]) * s2); v = sm(wb, wb + .50, tt)
+    m1, m2 = sm(f1 + .22, f1 + .60, tt), sm(f2 + .25, wb - .06, tt); fd = lambda i: A_(at(*WANT[i], -.045)) + A_((0, 0, .105)); wipe = A_(at(BOX[0] + .004 + .085 * v, BOX[1] + .006 + .012 * v, -.004 - .05 * (1 - sm(wb - .08, wb + .06, tt)))); m3 = sm(wb + .52, wb + .95, tt)
+    pl = fd(0) * (1 - m1) + fd(1) * (m1 - m2) + (wipe * (1 - m3) + fd(2) * m3) * m2; pt_ = 1 - sm(f2 + .35, wb - .25, tt) * (1 - sm(wb + .55, wb + .90, tt)); lift = .045 * (math.sin(math.pi * m1) + math.sin(math.pi * m3)) + .03 * math.sin(math.pi * m2); u = flick9(tt - f1) + flick9(tt - f2) + flick9(tt - f3); a_ = 96 - 8 * m1 + (52 - 20 * v - 88) * (1 - pt_) + 4 * m3
+    hd = hand9(pl - A_((0, lift, 0)), pt_, u, a_); in_ = m2; tip = pl
+    p = C5.pose('alison', (-.41 + .03 * m1 + .04 * in_ + .05 * v * (1 - m3), .03 * in_, 0), frame((.16, 1, 0)), handr_w=tuple(hd['wr']), elbr=(.9 - .4 * in_, -.4 + .1 * in_, -.7 - .3 * in_), handl=(-.30, .2, 1.0), pelvis=(0, 5 * in_, 0), chest=(9 * in_, 3 + 9 * in_, 4 * v * (1 - m3)), head=(0, 0, 2), look=tuple(at(*sight)), turnmax=60); wiper.on(p, hd)
+    st = sm(land - .85, land, t); pr = sm(wb - .14, wb + .04, tt); br = .034 * (1 - .8 * v) * (1 - .30 * pr); drop = at(BOX[0] + .045 * (1 - st) * math.sin(st * 5 + 1) + .085 * v, BOX[1] - .46 * (1 - st) + .012 * v, -.022 - .16 * (1 - st) + .014 * pr)      # her fingers press it flat and take it along
+    S, an, lag = _scr(t, w, h, th, gone, sight)
     def sky(M, T, F, K, Z, cam):
-        wiper.lay(M, T, F, K, Z, cam, p, (*at(*BOX, -.10), .9 * (tt > fd) * blink, .22))
-        if v > 0:                                                                       # the smear: strokes of a finger
-            Y, X = np.mgrid[:h, :w].astype(np.float32); a = (X / w - (BOX[0] - .018)) / .115; b = (Y / h - (BOX[1] + .004) - .012 * a) / .036; e = (np.abs(b + .12 * np.sin(a * 9)) < 1 - .5 * np.clip(a, 0, 1) ** 2) & (a > 0) & (a < v * 1.02); g = np.abs((b * 4.2) % 1. - .5) * 2 > .10 + .75 * np.clip(a, 0, 1) ** 1.6; S[e & g] = 13
-        if tt >= fd: z = 32 * w / 1920 * (1 + 1.2 * (1 - sm(fd, fd + .25, tt))); x, y = BOX[0] * w, BOX[1] * h; S[int(y - z * 1.12):int(y + z * 1.12), int(x - z * 1.12):int(x + z * 1.12)] = 0; sign_draw(S, BOX[0] * w, BOX[1] * h, z, reg=13 if blink else 2, frame=15)
-        edge(M, T, F, K, Z, cam, d=(.80, .40, -.30), reg=12, hard=.28, but=HAIRS); edge(M, T, F, K, Z, cam, d=(-.9, .10, -.35), reg=11, power=.8, hard=.66, but=HAIRS)
+        wiper.lay(M, T, F, K, Z, cam, p)
+        if v > 0:                                                                       # the smear: it was a bead, so it begins round, with a thicker rim where it lay, and out of that come the strokes of a finger
+            Y, X = np.mgrid[:h, :w].astype(np.float32); a = (X / w - (BOX[0] - .018)) / .115; b = (Y / h - (BOX[1] + .004) - .012 * a) / .036; e = np.abs(b + .12 * np.sin(a * 9)) < 1 - .5 * np.clip(a, 0, 1) ** 2; g = np.abs((b * 4.2) % 1. - .5) * 2 > .10 + .75 * np.clip(a, 0, 1) ** 1.6
+            x, y = (X - BOX[0] * w) * 1920 / w, (Y - (BOX[1] + .0016) * h) * 1080 / h; r, q = np.hypot(x, y), np.arctan2(y, -x); c = np.clip(np.cos(q), 0, 1); R = (38.4 + 3.4 * c + .9 * np.sin(3 * q + .8) * c) * (.82 + .18 * min(v / .10, 1)); disc = r < R; rim = 5.6 * c ** .6          # in points of a picture 1920 wide, round the place where the bead lay; q: 0 is the left
+            e = np.where(x < 0, disc, e & (disc | (a < v * 1.02 - .17 * (1 - v) * (1 - np.sqrt(np.clip(1 - b * b, 0, 1)))) & (a < 1.02))); S[e & (g | disc & (r > R - rim)) & ~((c > .12) & (r < R - rim) & (r > R - rim - 2.2)) & (S != 12) & (S != 10)] = 13
+        edge(M, T, F, K, Z, cam, d=(.80, .40, -.30), reg=11, hard=.38, but=HAIRS); T2, K2 = T.copy(), K.copy(); edge(M, T2, F, K2, Z, cam, d=(.80, .40, -.30), reg=12, hard=.16, but=HAIRS); edge(M, T2, F, K2, Z, cam, d=(-.80, .40, -.30), reg=12, hard=.40, but=HAIRS); q = (lag < .75) & (M >= 32); T[q] = T2[q]; K[q] = K2[q]          # where the hand goes by behind her, her edge is bright
+        edge(M, T, F, K, Z, cam, d=(-.9, .10, -.35), reg=11, power=.8, hard=.66, but=HAIRS)
         b_ = M < 0; M[b_] = 16 + S[b_]; T[b_] = .5; F[b_] = 0; K[b_] = -1; Z[b_] = D * 1.02
     def over(img, Z, cam):
-        if t > fd and v < .9:
+        near = Z < D * .985; keep = img[near]
+        for i, (a, q) in enumerate(zip(ups, fl_)):                                      # blank tags of light, as in X2: one comes up, one finger throws it off
+            if t < a or t > q + .62: continue
+            z = max(t - q, 0.); o = A_(at(*WANT[i], -.03)) + cam.u * .030; tag(img, Z, cam, o + cam.r * (1.55 * z + 1.6 * z * z) + cam.u * (.30 * z - .5 * z * z), pop(t, a), tilt=.05 - 4.6 * z, yaw=7. * z, w_=.062)
+        img[near] = keep
+        if t > land - .85 and v < .9:
+            body = Z < D * 1.0199; mine_ = img[body]                                     # whatever is not the glass is on this side of it: the bead goes under her fingers, never over them (sky() puts the glass at D * 1.02)
             x, y, d_ = project(cam, drop, w, h); r_ = br / d_ * f; e = 1 - st; k_ = np.zeros(img.shape[:2], np.uint8); cv2.circle(k_, (int(x + r_ * (.14 + e)), int(y + r_ * (.20 + 1.6 * e))), int(r_ * 1.10), 1, -1) if st > .55 else 0; img[(k_ > 0) & (Z > D)] = burin.LIN[0]          # its shadow on the glass comes to meet it
             beads.lay(img, Z, cam, np.array([[*drop, br, .08 * math.exp(-max(t - land, 0) * 3) * math.sin(t * 11) * (t > land) + .05 * math.sin(t * 5) * (t < land), 0, 0, 0, 0]]), key=(-.45, .6, .7), spark=10, fill=1.)
-        fl = np.delete(beads.hang(91, (.1, -.2, 1.5), (1.1, .5, .75), 46, small=.003, big=.018)(t + 3), (6, 11, 41), 0); beads.lay(img, Z, cam, fl, key=(.2, .1, -.95), spark=12, fill=.35)
-    g = 1 + .3 * sm(fd, fd + .3, tt); L = [light(1, (.25, .85, 1.75), 1.5 * g, 12, .8), light(0, (-.9, .25, .5), .5, -1), light(0, (.9, .35, .3), .35, -1), light(1, tuple(at(*BOX, -.15)), .8 * (tt > fd) * blink, 13, .30, skip=-2)]
+            if t > wb - .30: img[body] = mine_
+        fl = np.delete(beads.hang(91, (.1, -.2, 1.5), (1.1, .5, .75), 46, small=.003, big=.018)(t + 3), (6, 11, 41), 0); q = [project(cam, b[:3], 1., .5625) for b in fl]; fl = fl[[not (.47 < x < .72 and .16 < y < .46) for x, y, _ in q]]; beads.lay(img, Z, cam, fl, key=(.2, .1, -.95), spark=12, fill=.35)
+    L = [light(1, (.25, .85, 1.75), 1.5, 12, .8), light(0, (-.9, .25, .5), .5, -1), light(0, (.9, .35, .3), .35, -1)]
     return C5.picture(scene9, phase9, cam, pack([p]), L, [(p, None)], {**MINE, **{16 + r: [r, r] for r in range(16)}, **wiper.RAMPS}, W, H, 2, t=tt, far=12, amb=.03, own=OWNS + list(range(16, 32)), sky=sky, over=over, key=(0, .8, .5))
+# ------------------------------------------------------------------ A12: a room full of the people she has killed, and a lighthouse
+SCR, SCN = A_((2.95, 3.12, 1.70)), unit((-.44, -.90, .04)); SCX = unit(np.cross((0, 0, 1.), SCN)); SCY = np.cross(SCN, SCX); SCR_R = .88         # the round screen at the desk: its middle, where it looks, its right and up as one sees them from the room
+GL0, GL1, GL2, GL3, SW, SWF, SWL, SWW = range(264, 272); SWEEP = {SWL: [0, 13, 13], SWW: [0, 4, 12, 10], GL0: [0, 1], GL1: [0, 4], GL2: [11, 11], GL3: [12, 12], SW: [0, 4, 11, 12], SWF: [0, 4, 11, 12]}; CHINA = np.zeros(400, np.bool_); CHINA[[C5.ACT['steward'] + 16, C5.MAT('steward') + C5.PORC]] = True
+TUCKED = {**C5.STANCE2, 'head': (0, -16, 0), 'gripr': 0., 'gripl': 0.}                  # the stance the young one copied from Alison in A2
+SLACK = dict(handr=(.40, .36, 1.20), handl=(-.42, .30, 1.12), elbr=(1, -.5, -.5), elbl=(-1, -.5, -.5), curlr=.35, curll=.35, footr=(.13, -.10, .10, 10, 40), footl=(-.12, -.22, .20, 8, 48), kneer=(.15, 1, 0), kneel=(-.2, 1, 0), hips=(0, -.05, -.06), chest=(0, 11, 0), head=(4, 15, 5), gripr=0., gripl=0.)
+def adrift(who, c, fwd, up, spin=(0, 0, 1), deg=0., **k):
+    """somebody who hangs in the air, his middle at c, turned by deg round spin"""
+    A = frame(unit(fwd), unit(up)); a = unit(spin); A = A @ C5.turn(a, deg).T; return C5.pose(who, A_(c, float) - A[2] * .95 * C5.WHO[who]['size'], A, **{**SLACK, **k})
+@once
+def _b12():
+    o = beads.hang(121, (2.2, -.2, 1.9), (1.1, 1.2, .75), 170, small=.0022, big=.028, pairs=3, drift=.012)
+    for i, (c, r, n) in enumerate((((-.6, 1.4, 1.5), (.9, .7, .5), 80), ((.4, -1.5, 1.2), (.9, .7, .6), 90), ((3.2, 1.6, 1.3), (.6, .8, .6), 70), ((-2.0, -.4, 1.9), (.8, .7, .5), 50))): o = o + beads.hang(130 + i, c, r, n, small=.0022, big=.024, pairs=1, drift=.012)
+    return o + beads.string(140, [(1.2, .6, 2.3), (1.7, .2, 1.9), (2.6, .1, 2.0), (3.1, -.4, 1.5)], 40, r=.007, tied=.4)
+def slip(img, Z, cam, c, right, up, k=1., **kw):
+    """the yellow plate with its hole, adrift: common/plate5.py laid into the linear picture, hidden by what is before it"""
+    import plate5 as P5
+    im, a = P5.strip(wiped=1., **kw); hh, ww = a.shape; h, w = Z.shape; c = A_(c, float); r = unit(right); u = A_(up, float); u = unit(u - r * (u @ r)); q = [c + r * x * P5.WIDE / 2 * k + u * y * P5.HIGH / 2 * k for x, y in ((-1, 1), (1, 1), (1, -1), (-1, -1))]; v = np.float32([project(cam, p, w, h)[:2] for p in q]); lo = np.maximum(np.floor(v.min(0)).astype(int) - 2, 0); hi = np.minimum(np.ceil(v.max(0)).astype(int) + 3, (w, h))
+    if (hi <= lo).any(): return
+    m = cv2.getPerspectiveTransform(np.float32([(0, 0), (ww, 0), (ww, hh), (0, hh)]), v - lo.astype(np.float32)); f = max(1, int(ww / max(np.linalg.norm(v[1] - v[0]), 1.))); g = np.dstack([im * a[..., None], a]).astype(np.float32); g = cv2.blur(g, (f, f)) if f > 1 else g; g = cv2.warpPerspective(g, m, tuple(int(e) for e in hi - lo), flags=cv2.INTER_LINEAR); s = slice(lo[1], hi[1]), slice(lo[0], hi[0]); al = g[..., 3:] * (Z[s] > np.linalg.norm(c - cam.eye))[..., None]; img[s] = img[s] * (1 - al) + g[..., :3] * (al > 0)
+HIT = A_((4.17, .62, 1.42))                                                            # where A5's shot went into the right wall (figure/film.py: HIT, wound). It is cold now
+def _torn(M, Z, cam):
+    """the hole in the wall, about half a metre: what is hole, and what is its torn edge"""
+    g = np.random.default_rng(12); a = np.linspace(0, 2 * math.pi, 48, endpoint=False); an = np.r_[a, 2 * math.pi]; q = .50 + .16 * np.sin(2 * a + .6) + .13 * g.uniform(-1, 1, 48) + .10 * (np.arange(48) % 2) * g.random(48); q = np.r_[q, q[0]]; h, w = M.shape;                    # figure/film.py's own _tear()
+    m = M == B.WALL; j, i = np.nonzero(m); f = w * cam.mm / 36; d = cam.f + ((i + .5 - w / 2) / f)[:, None] * cam.r + ((h / 2 - j - .5) / f)[:, None] * cam.u; p = cam.eye + d / np.linalg.norm(d, axis=1)[:, None] * Z[j, i][:, None]
+    y, z = p[:, 1] - HIT[1], p[:, 2] - HIT[2]; e = np.hypot(y, z * 1.25) - np.interp(np.arctan2(z, y) % (2 * math.pi), an, q); on = p[:, 0] > 4.05; H_, R_ = np.zeros_like(m), np.zeros_like(m); k = on & (e < 0); H_[j[k], i[k]] = True; k = on & (e >= 0) & (e < .024 + .02 * np.sin(np.arctan2(z, y) * 9)); R_[j[k], i[k]] = True; return H_, R_
+def hand12(t):
+    """the same hand, which in this room needs longer where the young one is (the right wall, at the cue) and catches up behind Alison's back; at the cut it is where A9 has it"""
+    q = hand_at('A12', t) - PASS; return PASS + q - .38 * math.sin(q) * (1 - sm(4.3, 5.2, t))
+GONE = [(A_(f, float) * 1.15, A_(r, float) * 1.1) if k != 5 else (A_((0, 900, -900), float), A_((0, 0, 0), float)) for k, (f, r) in enumerate(AWAY)]                    # the porcelain half has broken off his face (X6)
+YOUNG = {**C5.STANCE2, 'handr': (-.075, .085, 1.235), 'handl': (.080, .125, 1.200), 'elbr': (.6, .5, -1), 'elbl': (-.6, .5, -1), 'curlr': .8, 'curll': .8, 'gripr': 0., 'gripl': 0., 'chest': (0, -9, 0)}         # the stance of A2 for an outline: the elbows before her, the hands put away
+LOCK11 = [(-.074, .056, .050), (-.112, .022, .036), (-.138, -.036, .010), (-.144, -.100, .006), (-.134, -.160, .036), (-.118, -.205, .092)]                    # her red lock seen from the side: from the temple back over the dark hair, and out of it with a turn upwards
+LOCK12 = [(-.074, .056, .050), (-.112, .010, .062), (-.108, -.060, .078), (-.070, -.135, .092), (-.010, -.205, .118), (.050, -.255, .172)]                    # and from her other side: round behind her head, where one sees it
+RED_ = C5.ACT['apprentice'] + act5.EXTRA
+@once
+def _plain(): w = act5.PEOPLE['apprentice']; return w.get('cls', act5.Face)({**w, 'hair': lambda s, p: (lambda o: o[:1] + o[3:-2])(faces5.cut_like_hers(s, p))})
+@contextlib.contextmanager
+def plain_head():
+    """her real head without its floating locks: young() gives her the cloud, which leaves her face free from the side"""
+    old_ = act5.face('apprentice'); act5.FACES['apprentice'] = _plain()
+    try: yield
+    finally: act5.FACES['apprentice'] = old_
+def young(M, T, F, K, Z, cam, p, t, ls, lock=None):
+    """what the young one has on her that crew5's figure has not: the collar turned up behind, the cloud of hair, her red lock whole"""
+    YO = C5.MAT('apprentice'); collar_up(M, T, F, K, Z, cam, p, ls, YO + C5.JACKET, YO + C5.JACKET, gap=84, steep=2.0, low=.045); cloud_hair(M, T, F, K, Z, cam, p, YO + C5.HAIR, t=t, free=84.); wisp(M, T, F, K, Z, cam, p, RED_, [((-.6, -.3, .6), .9)], lock or LOCK11, r=.0110, taper=.62); M[M == YO + C5.CUFF] = YO + C5.JACKET
+_a12 = {}
+CAM12 = Cam((-2.45, -2.55, 1.98), (.55, .15, 1.62), 29.5)                                       # A3's way of looking, a third nearer
+def spot12(u, v, d): c = CAM12; return c.eye + (c.f + c.r * (u - .5) * 36 / c.mm + c.u * (.5 - v) * 9 / 16 * 36 / c.mm) * d          # the place that is at u, v of the frame (shares of W and H), d metres deep
+def A12(t, W, H):
+    tt = two(t); w, h = W * 2, H * 2; cam = CAM12; th = hand12(t); YO, AL = C5.MAT('apprentice'), C5.MAT('alison')
+    if _a12.get('k') != (tt, W):
+        sh = A_((2.34, 2.61, 1.42)); glass = sh + cam.r * .27 + A_((0, 0, .41)) + cam.f * (1, 1, 0) * .15
+        ali = C5.pose('alison', (2.18, 2.66, 0), frame((.34, 1, 0)), footr=(.07, .02, 0, 8, 0), footl=(-.17, -.16, .22, 14, 44), kneel=(-.5, 1, 0), hips=(.03, 0, .0), chest=(0, 6, 0), handr_w=tuple(glass), elbr=(1, -.2, -.9), fr=(.12, .25, 1), nr=(0, 1, -.2), curlr=.12, handl=(-.36, .10, 1.0), look=tuple(SCR), gripr=0., gripl=.2)
+        yo = spot12(.625 - .008 * (tt - 3.2), .395 + .80 * math.exp(-(tt - .8) / .62) - .020 * (tt - 3.2), 1.95); f_ = math.radians(48 + 58 + 6 * (tt - 3.2))                # up from below, in the dark: at the first sweep she is not in the picture yet
+        YG = {**YOUNG, 'head': (-24, -22, 0), 'act': dict(lid=.6, corner=0., kp=.5, amb=.03)}; yp = adrift('apprentice', yo, (math.sin(f_), math.cos(f_), 0), (.05, -.06, 1), **YG); yp = off(adrift('apprentice', yo * 2 - yp['H'], (math.sin(f_), math.cos(f_), 0), (.05, -.06, 1), **YG), 'collar'); yp['H'] = yp['H'] + (yp['Cx'][2] * .034 + yp['Cx'][1] * .020) * yp['s']          # her head is where I said
+        ps = [ali, adrift('engineer', spot12(.155, .455, 4.9), (.06, -.34, 1), (-.88, .44, .16), (1, 0, .1), 3 * tt - 6), off(adrift('captain', spot12(.885, .50, 4.7), (-.55, .75, .1), (.20, -.10, 1), (.1, .3, 1), -4 * tt, broken=1., bend_to=(.2, .1, 1.), handr=(.72, .16, 1.36), elbr=(.3, -.4, -1), tails=.5), 'rings'),
+              adrift('steward', spot12(.612 - .004 * tt, .525 + .006 * tt, 5.2), (-.80, .45, .15), (-.38, -.20, 1), (.2, .2, 1), 5 * tt - 4, act=dict(lid=.5, kp=.6, amb=.05, shards=GONE)), yp]
+        L = np.array([light(1, (0, 5.2, 2.1), .55, 3, 3.2, skip=-2), light(1, tuple(SCR + SCN * .12 - SCY * .1), 1.0, 4, .9)], float); th_ = [B.grille(), *[f for f in B.floaters(60 + tt) if np.linalg.norm(f[1:4] - cam.eye) > 2.4]]
+        P = B.pack5(ps, B.room(0, 0, None, 1, 0), th_); V = C5.variants(P); M, T, F, K, Z = C5.trace(B.scene, B.phase, w, h, cam.row(), V, L, 30., .03, .5 / cam.mm * 36 / w); B._floorlines(M, F, cam.row()); 
+        with plain_head(): C5.dress(M, T, F, K, Z, cam, [(p, None) for p in ps], L, tt, 1., (0, 0, -1), (-.4, -.5, .7))
+        B.outside(3.6 + .05 * tt, .35)(M, T, F, K, Z, cam)
+        torn = _torn(M, Z, cam); ls = [((-.6, .6, .3), .3)]; young(M, T, F, K, Z, cam, yp, tt, ls, LOCK12); q = M == RED_; M[q] = YO + C5.HAIR; T[q] = 0; collar_up(M, T, F, K, Z, cam, ali, ls, AL + C5.JACKET, AL + C5.JACKET, size=1.05)
+        rings(M, T, F, K, Z, cam, coil(ps[2], .9 + .06 * math.sin(tt), 0.), [light(1, (0, 5.2, 2.1), .5, 3, 3.2)]); st = ps[3]; at = st['H'] + (st['Hx'][1] * (.30 + .012 * tt) + st['Hx'][0] * -.10 + st['Hx'][2] * -.05) * st['s']; q = C5.turn(A_((.2, .1, 1.)), 14 * tt - 20); D = q @ A_([cam.r * -.9 + cam.f * .3, -cam.f, cam.u]).T
+        old_ = dict(act5.SLOT); act5.SLOT.update(C5.ACT); faces5.shard(M, T, F, K, Z, cam, 'smile', at, right=unit(D[:, 0]), up=unit(D[:, 2]), key=tuple(unit(SCR - at)), kp=.30, scale=st['s'] * 1.15, amb=.05); act5.SLOT.clear(); act5.SLOT.update(old_)                        # the piece with the half smile, still beside him
+        her = (M >= YO) & (M < YO + 28) | (M >= C5.ACT['apprentice']) & (M < C5.ACT['apprentice'] + 24); q = K == 4; q &= M < 32; M[q] = SW; K[q] = -1; T[q] = np.clip(T[q] * .95 - .055, 0, .25)                                         # what the glass itself lights: ruled in 4
+        leg = np.isin(M, [YO + C5.TROUSER, YO + C5.BOOT]); _a12.clear(); _a12.update(k=(tt, W), v=(M, T, F, K, Z, V, ps), hole=torn, her=her, up=~leg)
+    hole, rag = _a12['hole']; her = _a12['her']; M, T, F, K, Z, V, ps = _a12['v']; M, T, F, K, Z = M.copy(), T.copy(), F.copy(), K.copy(), Z.copy()
+    B.draw_hoops(M, T, F, K, Z, cam, C5.hoops(9 + tt), [light(1, (0, 5.2, 2.1), .5, 3, 3.2)])
+    dial(M, T, F, K, Z, cam, SCR, SCN, SCX, SCY, SCR_R, th, (GL0, GL1, GL2, GL3)); v = head_at(ps[4]) - SCR; lag = (th - math.atan2(v @ SCX, v @ SCY)) % (2 * math.pi)
+    if lag < 1.5: wisp(M, T, F, K, Z, cam, ps[4], SWL, [((-.6, .6, .3), .5)], LOCK12, r=.0125, taper=.62)                    # her red lock is seen only when the sheet has been on it
+    l_ = M == SWL; edge(M, T, F, K, Z, cam, d=(-.75, .35, -.35), reg=2, power=.95, hard=.45, but=[*HAIRS, SWL]); lp = SCR + (SCX * math.sin(th) + SCY * math.cos(th)) * SCR_R * .95 + SCN * .06
+    sweep(B.scene, C5._who, M, T, K, Z, cam.row(), V, SCR, SCN, SCX, SCY, th, math.radians(82), .014, lp, 1.9, 6., SW, SWF, CHINA, SWW); T[l_] = .97; M[l_] = SWL; K[l_] = -1
+    k = (hole | rag) & ((M == SW) | (M == B.WALL)); q = k & rag; T[q] = np.where(M[q] == SW, np.minimum(T[q] * 2.2 + .15, .97), .20); M[q] = SW; q = k & hole; M[q] = GL0; T[q] = 0; K[k] = -1                    # the hole in the wall, cold: black, its torn edge catches the light
+    k = sm(3.40, 3.75, t)
+    if k > .1: q = rimline(M, T, K, her & (Z < 4) & ~l_, max(1., 2.6 * w / 3840 * 2 * k), -1, side=(1, .45), only=_a12['up']); M[q] = SWF; T[q] = .99                              # the glass draws one line round her: hair, collar, shoulder
+    dark = {**{C5.MAT(q) + i: [0, 0, 1, 2] for q in ORDER for i in range(28)}, **{C5.ACT[q] + i: [0, 0, 0, 1] for q in ('apprentice', 'steward') for i in range(24)}}
+    RA, NR, OW = C5.ramps({**B.RAMPS, B.WALL: [0, 0, 0, 1], B.FLOOR: [0, 0, 1, 2], B.FRAME: [0, 0, 0, 1], B.DESK: [0, 0, 1, 2], B.TUN: [0, 1, 2, 3, 3], B.GLOWM: [0, 1, 4], B.LAMPM: [0, 0], B.STEELM: [0, 0, 1, 2], B.DOORM: [0, 0], **dark, **SWEEP}, B.OWN + tuple(SWEEP)); img = burin.engrave(M, T, F, K, RA, NR, OW, 6.6 * w / 1920, .10, burin.LIN)
+    a = math.radians(-14 + 9 * tt); slip(img, Z, cam, spot12(.155 + .006 * tt, .80 - .006 * tt, 2.6), cam.r * math.cos(a) + cam.u * math.sin(a) + cam.f * .35, cam.u * math.cos(a) - cam.r * math.sin(a) + cam.f * .2, n=90, lit=(.5,) * 5)
+    # beads: what the sheet touches lights up, and those by the glass; the others are only in the way
+    b = _b12()(20 + tt); v = b[:, :3] - SCR; lag = (th - np.arctan2(v @ SCX, v @ SCY)) % (2 * math.pi); hot = lag < math.radians(50); beads.lay(img, Z, cam, b[~hot], world=tuple(SCR + SCN * .2), reach=1.1, spark=0, fill=.06, front=.3); beads.lay(img, Z, cam, b[hot], world=tuple(lp), spark=12, fill=.9, front=.5)
+    return burin.down(img, 2)
+LOCK_ = [(-.070, .060, .060), (-.118, .085, .076), (-.180, .075, .056), (-.242, .050, .072), (-.292, .040, .118)]                    # her red lock, floating: in the axes of her head
+# ------------------------------------------------------------------ F11: what the smile finds
+def px(cam, p, W, H):
+    """a point of the world on the picture, and how far"""
+    v = np.asarray(p, float) - cam.eye; d = float(v @ cam.f); f = W * cam.mm / 36; return np.array([W / 2 + f * (v @ cam.r) / d, H / 2 - f * (v @ cam.u) / d]), d
+def burr(M, T, F, K, Z, cam, p, reg=14, side=1, dark=.35, lock=True):
+    """(copied from figure/film.py, where it is young(), so that she has the outline of A2) from far away the young one's head is a burr of thin locks and the wall behind shows through it: a body without a head. Here it is made one mass: what lies between the locks near the skull is filled with black, only the rim stays broken; one clean edge of light down the forehead, the nose and the chin (side 1: the picture's right, -1: its left; reg None: none); the dyed lock as thick as a line has to be. Call it last"""
+    a = C5.ACT['apprentice']; H, W = M.shape; (x, y), z = px(cam, p['H'], W, H); f = W * cam.mm / 36 / z; r = .38 * f; S = (slice(max(int(y - r), 0), max(int(y + r) + 1, 0)), slice(max(int(x - r), 0), max(int(x + r) + 1, 0))); m, t, k_, zz = M[S], T[S], K[S], Z[S]; hd = (m >= a) & (m < a + 24)
+    if not hd.any(): return
+    el = lambda d: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (max(int(round(d * f)), 1) * 2 + 1,) * 2); morph = lambda q, o, d: cv2.morphologyEx(q.astype(np.uint8), o, el(d)) > 0; D = np.linalg.norm(p['H'] - cam.eye); free = zz > D - .17; solid = hd | ((cv2.GaussianBlur(hd.astype(np.float32), (0, 0), max(.0105 * f, .8)) > .44) & free); mass = morph(solid, cv2.MORPH_OPEN, .009) & solid
+    gap = solid & ~hd; m[gap] = a + 8; t[gap] = 0.; k_[gap] = -1; zz[gap] = D; h = m == a + 8; t[h] *= dark; k_[h] = -1
+    if lock:                                                                    # his one lock: her red, from the parting back over the skull, on the side that we see
+        l_ = morph(m == a + 23, cv2.MORPH_DILATE, .005) & solid; m[l_] = a + 23; t[l_] = .95; k_[l_] = -1
+        if l_.sum() < (.022 * f) ** 2:
+            sg = 1. if (cam.eye - p['H']) @ p['Hx'][0] > 0 else -1.; q = np.linspace(0, 1, 15); V = np.stack([np.interp(q, [0, .25, .5, .75, 1], v) for v in ((.050, .076, .092, .096, .090), (.082, .036, -.026, -.078, -.112), (.066, .092, .078, .036, -.024))], 1) * p['s']; V[:, 0] *= sg; P_ = [px(cam, p['H'] + v @ p['Hx'], W, H)[0] - A_((S[1].start, S[0].start)) for v in V]; c = A_(P_); e = np.gradient(c, axis=0); e /= np.linalg.norm(e, axis=1, keepdims=True); n_ = np.stack([-e[:, 1], e[:, 0]], 1) * (.0115 * f * np.interp(q, [0, .2, .6, 1], [.45, 1., .85, .05]))[:, None]; b = np.zeros(m.shape, np.uint8); cv2.fillPoly(b, [np.round(np.concatenate([c + n_, (c - n_)[::-1]]) * 16).astype(np.int32)], 1, cv2.LINE_8, 4); b = (b > 0) & (free | hd); m[b] = a + 23; t[b] = .95; k_[b] = -1; zz[b] = D - .1; mass |= b; solid |= b
+    if reg is not None: n = max(int(round(W * .0019)), 1); o = np.zeros_like(solid); (o.__setitem__((slice(None), slice(0, -n)), solid[:, n:]) if side > 0 else o.__setitem__((slice(None), slice(n, None)), solid[:, :-n])); e = mass & ~o & free & (m != a + 23); m[e] = C5.MAT('captain') + C5.JACKET; t[e] = .97; k_[e] = reg
+CUF, TILT11, TURN11 = 30, -17., 17.                                                 # her orange cuffs in the dark. How far her axis is tilted in the middle of the shot; how far she turns round the end of the thread while we look
+YAW11 = (4., -4.); LEG11, HAND11, HAIR11 = (5., -3., 1.05), (2., 12., 1.3), (3., 14., 1.6)          # and a little round her own axis, so that the lock comes to our side. How far they stay behind the turn, in degrees: when we come, at last, and in how many seconds
+def F11(t, W, H):
+    """A2's last picture of the young one once more, only adrift: the same stance from the same side, tilted; black before the violet window, with her red lock, her two orange cuffs, and one line of cyan on the side the thread comes from. She turns round the end of the thread, and what is loose on her comes after: the bent leg, the hands, the hair last. The thread does not move"""
+    tt = two(t); AB, fb = A_((.20, 2.62, 0)), unit((-.52, -1, 0)); c = AB + (0, 0, .90); cam = Cam((-2.75, -.62, 1.30), tuple(c + (.02, -.02, .02)), 38); YO = C5.MAT('apprentice')
+    u = (lambda q: 1.05 * q - .05 * max(q, 0.) ** 3)(tt / 2.2); late = lambda a, b, tau: b + (a - b) * math.exp(-tt / tau)          # steady, she was turning before we came; a very little slower at the end. late: from a to b, how far something stays behind
+    A = frame(fb) @ C5.turn((0, 0, 1.), mix(*YAW11, u)).T @ C5.turn(cam.f, TILT11 - TURN11 * (u - .5)).T; A0 = frame(fb) @ C5.turn(cam.f, TILT11).T; into = lambda v, deg: A_(v, float) @ C5.turn(A @ cam.f, deg).T          # into: a direction of hers, turned in the plane of the picture; + stays behind
+    how = dict(turnmax=44, head=(0, 9, 0), handl=(.205, .205, 1.175), curll=.06, curlr=.22, act=dict(lid=.83, corner=.30, fall=.40, down=(0, -.35, -.90), loose=.8, kp=.8, amb=.1, time=3 + tt)); look = A_((.39, 4.03, 2.2)); eyes_ = lambda p: C5.head_at(p) + (p['Hx'][1] * .098 + p['Hx'][2] * .020) * p['s']          # her left hand comes a little farther out than in A2: there one saw it by its light, here only what sticks out is seen
+    q0 = C5.stance('apprentice', (0, 0, 0), np.eye(3), look=tuple(look), **{**how, 'fl': (1, .05, .1)}); e0 = eyes_(q0); eyes = c + (e0 - (0, 0, .90)) @ A0; at = eyes - e0 @ A; w_ = lambda v: at + A_(v) @ A          # v: right, forward, up of where she would stand. Her eyes are the one point of her that stays
+    sz = q0['s']; hip, foot, knee = q0['j']['hl'] / sz, A_(C5.STANCE2['footl'][:3]), A_(C5.STANCE2['kneel']); dl, dh, dr = late(*LEG11), late(*HAND11), late(*HAIR11)
+    p = C5.stance('apprentice', at, A, look=tuple(w_(look)), **{**how, 'fl': tuple(into((1, .05, .1), dh)), 'fr': tuple(into(C5.STANCE2['fr'], dh)), 'footl': (*(hip + into(foot - hip, -dl)), *C5.STANCE2['footl'][3:]), 'kneel': tuple(into(knee, -dl))})
+    def extra(M, T, F, K, Z, cam):
+        h, w = M.shape; cloud_hair(M, T, F, K, Z, cam, p, YO + C5.HAIR, t=tt, long=.165, r=.0095, free=40., drag=(cam.f, dr)); burr(M, T, F, K, Z, cam, {**p, 'Hx': p['Hx'] @ C5.turn(cam.f, .5 * dr).T}, None); who = M >= 32; red = M == RED_; n_, lab, st, _ = cv2.connectedComponentsWithStats(red.astype(np.uint8), connectivity=8); red = lab == 1 + st[1:, 4].argmax() if n_ > 1 else red; y, x = np.mgrid[:h, :w]; f = w * cam.mm / 36; cuff = np.zeros(M.shape, bool)
+        for q in 'rl':                                                              # a band across the forearm, not the whole roll of cloth: 43 % of its length, straight sides, one dark line round it
+            (a, b), z = px(cam, p['j']['w' + q], w, h); e_ = unit(px(cam, p['j']['w' + q], w, h)[0] - px(cam, p['j']['e' + q], w, h)[0]); H_ = p['hand' + q.upper()]; e_ = unit(.25 * e_ + .75 * unit(px(cam, H_[0] + H_[1][1] * .14, w, h)[0] - (a, b))) if q == 'l' else e_; c_ = (M == YO + C5.CUFF) & (np.hypot(x - a, y - b) < .13 * f / z)
+            if not c_.any(): continue
+            d = (x - a) * e_[0] + (y - b) * e_[1]; lo, hi = d[c_].min(), d[c_].max(); d = (d - (lo + hi) / 2) / (hi - lo) - (.13 if q == 'l' else 0.); m = c_ & (np.abs(d) < .215)
+            if q == 'l' and m.any(): e = (y - b) * e_[0] - (x - a) * e_[1]; lo, hi = e[m].min(), e[m].max(); m = who & (np.abs(d) < .215) & (np.abs(e - (lo + hi) / 2) < .44 * (hi - lo))          # this one lies before her: its ends are cut straight too
+            cuff |= m & (np.abs(d - .075) > .020)
+        line_ = ~red & ~cuff & ~np.isin(M, HAIRS) & ((M < C5.ACT['apprentice']) | (M >= C5.ACT['apprentice'] + 24)); M[who & ~red & ~cuff] = YO + C5.JACKET; T[who] = 0.; K[who] = -1; rimline(M, T, K, who, max(1., 3.6 * w / 3840), 12, side=(1, .45), only=line_)          # one black: not even the white of an eye
+        T[red] = .97; M[cuff] = CUF; T[cuff] = .97; K[cuff] = -1; B.outside(3. + .02 * tt, .0)(M, T, F, K, Z, cam); e = (M == B.TUN) & ~who; r = np.hypot((x / w - .5) / .60, (y / h - .5) / .66); T[e] = np.clip((T[e] * .58 + .54) * (1.04 - np.clip((r[e] - .40) / .60, 0, 1) ** 1.3 * 1.04), 0, .97)
+    def over(img, Z, cam):
+        thread(img, Z, cam, eyes - cam.r * 2.6 + cam.u * .62 - cam.f * .9, eyes, root=.0, dart=0., r=.0022, lo=1.5)
+        b = beads.hang(131, tuple(c + cam.r * .92 + cam.u * .12), (.34, .4, .48), 10, small=.006, big=.026, pairs=1)(4 + tt); b[:, :3] = eyes + (b[:, :3] - eyes) * (1 + (tt - 1.1) / 7.5); beads.lay(img, Z, cam, b, key=(-.6, .5, .5), spark=10, fill=.6)          # the drops left her when it hit her, all at once: the farther out, the faster
+    return B.shot(cam, [p], tt, W, H, L=[light(0, (0, 0, 1), .01, -1, 1.)], blank=True, extra=extra, over=over, amb=.0, own=(CUF,), ramps={CUF: [14, 14], B.TUN: [0, 1, 2, 3, 3]})

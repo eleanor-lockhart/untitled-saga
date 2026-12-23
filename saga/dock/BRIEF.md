@@ -1,6 +1,22 @@
 # For whoever builds in this film
 
-First `saga/kit/BRIEF.md`: all of it holds, and above all its seven questions. Here is only what is different tonight.
+First `saga/kit/BRIEF.md`: all of it holds, and above all its seven questions. Here is only what is different in this film.
+
+## Draft 2 (23 December, daytime; this part is right wherever it disagrees with the rest)
+
+Ellie has seen draft 1 and likes it; she wants another full pass. **Read `PAGE2.md` whole, your shots twice; the new `clock.py`; the docstrings of the shared parts your shots use** (`common/navy.py`, `common/boom.py`, `common/plate5.py`; all three are ready), and what the second critic wrote about your shots (`grep` their ids in `out/dock/review/fable/2_critique.md` and `1_cold.md`). `PAGE.md` you know.
+
+**The clock today, local time.** Blocks of ALL your shots by about **12:40**, crude but moving. Notes come while you work. **At 14:00 what is there gets rendered.** Ellie is awake and at this machine: the gate matters more than ever.
+
+**What is not in your message does not change by one pixel.** If you touch shared code (`act5`, `faces5`, `crew5`, `bridge5`, `admiral5`, `station`, `sickle`, `beads`, `sign`, `whiteline`), add a parameter whose default is the old picture. Nobody edits `navy.py`, `boom.py` or `plate5.py` but the director: say what you miss, or wrap it in your own folder.
+
+**A shot that changes** may keep all of its old code: change what the page names, and protect the rest. The pictures of draft 1 are in `out/dock/draft1/frames/ID/`. **A new shot** is a function with its new name in your own `film.py`. If a shot has come to you from another folder, copy what you need out of that folder's `film.py`; do not edit there.
+
+**Explosions, white light, glare: measure the flashing** on every frame (`block ID 640 1`, limit 25 %).
+
+**Your last message** today: at most 150 words.
+
+## Everything else
 
 **Read, in this order:** `saga/kit/BRIEF.md`; `saga/STYLE.md`; this film's `WORDS.md` (Ellie's; private); its `PAGE.md`, all of it once, your shots twice; its `clock.py`. Then only the code your message names. Reading is at most a quarter of an hour.
 

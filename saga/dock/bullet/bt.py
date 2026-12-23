@@ -166,3 +166,96 @@ def lamp5(M, T, F, K, Z, cam, hook, at, bow=(0, 0, 0), size=1.):
     rings(M, T, F, K, Z, cam, [(*(at + a * .030 * k), *a, .171 * k, .0060 * k)], L, mat=LIT, amb=.55)
     top = at - a * .130 * k; g = np.linspace(0, 1, 30); line = hook + (top - hook) * g[:, None] + A_(bow, float) * (np.sin(math.pi * g) * g ** .5)[:, None]; ribbons(M, T, F, K, Z, cam.row(), line[None], np.full((1, 30), .0060 * k), np.ones((1, 30)), A_([SHADE]), L, .42, 1.)
 def project(cam, p, W, H): v = A_(p, float) - cam.eye; d = v @ cam.f; f = W * cam.mm / 36; return W / 2 + f * (v @ cam.r) / d, H / 2 - f * (v @ cam.u) / d, d
+# ------------------------------------------------------------------ the round screen, and its sweep that leaves the glass (A12)
+@njit(parallel=True, fastmath=True)
+def sweep(scene, who_, M, T, K, Z, C, V, S, N, X, Y, th, tail, line, lp, pw, reach, room_, folk, china, white):
+    """what the sheet of light has touched: the half plane through the screen's axis, th on the clock (0 up, then to the right). Its edge is bright; behind it the light falls off over `tail` radians, on the room (material room_) and on people (folk; what is of `china` becomes white). line: how thick the sheet is, metres. lp: the lamp"""
+    H, W = M.shape; f = C[12] * W; P = V[V.shape[0] - 1]; a = max(1, W // 1900); O = np.full((H, W), -1., np.float32); tau = 2 * math.pi; none = V[0]
+    def at(i, j):
+        sx, sy = (i + .5 - W / 2) / f, (H / 2 - j - .5) / f; q = Z[j, i] / math.sqrt(1 + sx * sx + sy * sy); return C[0] + (C[3] + C[6] * sx + C[9] * sy) * q, C[1] + (C[4] + C[7] * sx + C[10] * sy) * q, C[2] + (C[5] + C[8] * sx + C[11] * sy) * q
+    for j in prange(a, H - a):
+        for i in range(a, W - a):
+            if M[j, i] < 0 or Z[j, i] > 40: continue
+            x, y, z = at(i, j); vx, vy, vz = x - S[0], y - S[1], z - S[2]
+            if vx * N[0] + vy * N[1] + vz * N[2] < .01: continue
+            pa, pb = vx * X[0] + vy * X[1] + vz * X[2], vx * Y[0] + vy * Y[1] + vz * Y[2]; dd = th - math.atan2(pa, pb); dd -= tau * math.floor(dd / tau)
+            if dd > tail: continue
+            man = M[j, i] >= 32
+            if man:                                                                    # heads and hair are not in the scene: their shape is in Z
+                zz = Z[j, i]; l, r = Z[j, i - a], Z[j, i + a]; u, d = Z[j - a, i], Z[j + a, i]
+                if abs(l - zz) < abs(r - zz): px, py, pz = at(i - a, j); hx, hy, hz = x - px, y - py, z - pz
+                else: px, py, pz = at(i + a, j); hx, hy, hz = px - x, py - y, pz - z
+                if abs(u - zz) < abs(d - zz): px, py, pz = at(i, j - a); kx, ky, kz = px - x, py - y, pz - z
+                else: px, py, pz = at(i, j + a); kx, ky, kz = x - px, y - py, z - pz
+                nx, ny, nz = hy * kz - hz * ky, hz * kx - hx * kz, hx * ky - hy * kx
+            else: e = .012; q0 = scene(x + e, y - e, z - e, none)[0]; q1 = scene(x - e, y - e, z + e, none)[0]; q2 = scene(x - e, y + e, z - e, none)[0]; q3 = scene(x + e, y + e, z + e, none)[0]; nx, ny, nz = q0 - q1 - q2 + q3, -q0 - q1 + q2 + q3, -q0 + q1 - q2 + q3
+            n = ln(nx, ny, nz) + 1e-12; nx /= n; ny /= n; nz /= n; lx, ly, lz = lp[0] - x, lp[1] - y, lp[2] - z; D = ln(lx, ly, lz); lx /= D; ly /= D; lz /= D; nl = nx * lx + ny * ly + nz * lz; v = pw / (1 + (D / reach) ** 2) * (max(nl + .30, 0.) / 1.3 if man else .34 + .66 * max(nl, 0.)); O[j, i] = 0.
+            if v < .02 or (nl < -.05 and not man): continue
+            sh = 1.; s = .02; ox, oy, oz = x + nx * .008, y + ny * .008, z + nz * .008
+            if man: s = .16                                                         # nobody shades himself: his edge is lit all along
+            Q = V[who_(ox, oy, oz, lx, ly, lz, D, P, .04)]
+            for _ in range(80):
+                if s > D - .12: break
+                q, m = scene(ox + lx * s, oy + ly * s, oz + lz * s, Q)
+                if q < .0015: sh = 0.; break
+                sh = min(sh, q / max(s / 40., .004)); s += max(q * .9, .006)
+            if man: gx, gy, gz = C[0] - x, C[1] - y, C[2] - z; g = 1 - abs(nx * gx + ny * gy + nz * gz) / ln(gx, gy, gz); v = v * .8 + 1.5 * g ** 4 * clamp(nl * 3 + 1.2, 0., 1.)          # and a bright edge
+            v = min(v, 1.) * clamp(sh, 0., 1.); u_ = 1 - dd / tail; w = v * (.62 * u_ ** .7 + .38 * math.exp(-dd / .15)) if man else v * (.33 * u_ ** .8 + .36 * math.exp(-dd / .42) + .31 * math.exp(-dd / .06))          # people keep the light longer than the room does
+            if dd * math.sqrt(pa * pa + pb * pb) < line and sh > .2 and (not man or nl > .05): w = .995
+            O[j, i] = w
+    for j in prange(H):
+        for i in range(W):
+            if O[j, i] > .03 and O[j, i] > T[j, i] * .5 - .02: T[j, i] = O[j, i]; M[j, i] = (white if china[M[j, i]] else folk) if M[j, i] >= 32 else room_; K[j, i] = -1
+    return O
+def rimline(M, T, K, who, n, reg, side=(1, .35), power=.97, only=None):
+    """one thin line of light along an outline, on the side `side` looks away from (right, down): who: True where it is him. n: how thick, pixels"""
+    dx, dy = int(round(side[0] * n)), int(round(side[1] * n)); h, w = who.shape; q = np.zeros_like(who); y0, y1, x0, x1 = max(dy, 0), h + min(dy, 0), max(dx, 0), w + min(dx, 0); q[y0:y1, x0:x1] = who[y0 - dy:y1 - dy, x0 - dx:x1 - dx]; r = who & ~q
+    if only is not None: r &= only
+    T[r] = power; K[r] = reg; return r
+def dial(M, T, F, K, Z, cam, S, N, X, Y, R, th, mats, tail=1.15, dots=()):
+    """the round screen as a thing in the room: rings, marks, the hand with its tail. mats: dark, faint, ring, light. dots: [(clock angle, radius 0..1, how bright 0..1)]"""
+    h, w = M.shape; f = w * cam.mm / 36; c = project(cam, S, w, h); r_ = f * R * 1.12 / c[2]; i0, i1, j0, j1 = max(int(c[0] - r_), 0), min(int(c[0] + r_) + 2, w), max(int(c[1] - r_), 0), min(int(c[1] + r_) + 2, h)
+    if i1 <= i0 or j1 <= j0: return
+    J, I = np.mgrid[j0:j1, i0:i1].astype(np.float32); sx, sy = (I + .5 - w / 2) / f, (h / 2 - J - .5) / f; d = cam.f + sx[..., None] * cam.r + sy[..., None] * cam.u; t = ((S - cam.eye) @ N) / (d @ N); p = cam.eye + d * t[..., None] - S; a, b = p @ X / R, p @ Y / R; r = np.hypot(a, b); z = t * np.sqrt(1 + sx * sx + sy * sy); px = c[2] / f / R      # one pixel, in radii
+    s = slice(j0, j1), slice(i0, i1); ok = (z < Z[s]) & (r < 1.07); an = np.arctan2(a, b); lag = (th - an) % (2 * math.pi); m = np.full(r.shape, mats[1]); tn = np.clip(.90 - .34 * r * r, .3, .9).astype(np.float32); ph = b * R * 260
+    m[r > 1.] = mats[0]
+    line = lambda q, wd: np.abs(q) < max(wd, 1.0 * px)
+    for q in (.30, .60, .90): m[line(r - q, .008)] = mats[2]
+    m[line(r - 1.0, .014)] = mats[3]; q = np.abs((an / (math.pi / 6) + .5) % 1 - .5) * (math.pi / 6) * r; m[line(q, .010) & (r > .82) & (r < .90)] = mats[2]
+    g = (an * 60) % 1; fan = (lag < tail) & (r < 1) & (np.abs(g - .5) * 2 < np.clip(1 - lag / tail, 0, 1) * .9); m[fan] = mats[2]; m[(lag * r < max(.022, 1.5 * px)) & (r < 1)] = mats[3]
+    for q, u, k in dots:
+        if k > .05: m[np.hypot(a - u * math.sin(q), b - u * math.cos(q)) < max(.020, 1.6 * px) * (.6 + .5 * k)] = mats[3] if k > .45 else mats[2]
+    M[s][ok] = m[ok]; T[s][ok] = tn[ok]; F[s][ok] = ph[ok]; K[s][ok] = -1; Z[s][ok] = z[ok]
+def collar_up(M, T, F, K, Z, cam, p, lights, mat, lining, size=1.12, gap=34., amb=.05, steep=.7, low=0.):
+    """the young one's collar, turned up: a funnel round the neck, high behind, open before (the numbers of faces5's coat, a little larger). lights: [(direction to it, power)]; mat: its outside, lining: its inside"""
+    from crew5 import head_at
+    C, s = p['Cx'], p['s'] * size; o = head_at(p); a = np.radians(np.linspace(gap, 360 - gap, 73)); v = np.linspace(0, 1, 15); A, V_ = np.meshgrid(a, v, indexing='ij'); back = .5 - .5 * np.cos(A); hi = -.088 - low * (1 - back ** steep) + .058 * back ** steep + .016 * np.exp(-((A - a[0]) / .22) ** 2) + .016 * np.exp(-((A - a[-1]) / .22) ** 2); r = V_ ** 1.25
+    x = -(.074 + .066 * r) * np.sin(A); y = (.074 + .056 * r) * np.cos(A) - .012; z = -.186 + (hi + .186) * V_; X = o + (np.stack([x, y, z], -1) @ C) * s; n = np.cross(np.gradient(X, axis=0), np.gradient(X, axis=1)); n /= np.linalg.norm(n, axis=2, keepdims=True) + 1e-12; mid = X.mean((0, 1)); n *= np.sign(((X - mid) * n).sum(2).mean() + 1e-9); see = (n * (cam.eye - X)).sum(2) > 0
+    tone = amb + sum(k * np.clip(n @ unit(d), 0, 1) for d, k in lights); tin = amb + .30 + sum(.5 * k * np.clip(-(n @ unit(d)), 0, 1) for d, k in lights); q = see[:-1, :-1]
+    sheet(M, T, F, K, Z, cam, X, np.clip(tone, .02, .97), V_ * 14 + A * 1.0, mat, seen=q); sheet(M, T, F, K, Z, cam, X + n * -.0015, np.clip(tin, .02, .97), V_ * 14, lining, seen=~q)
+    e = np.repeat(X[:, -1][:, None], 2, 1); from people import ribbons; ribbons(M, T, F, K, Z, cam.row(), X[:, -1][None], np.full((1, 73), .0030 * s), np.ones((1, 73)), A_([lining]), A_([light(0, tuple(unit(d)), k, -1) for d, k in lights], float), .42, 1.)
+def wisp(M, T, F, K, Z, cam, p, mat, lights, pts, r=.0068, amb=.30, taper=0.):
+    """one lock of hair that floats: pts in the axes of the head (right, forward, up; metres), from its root to its tip; five hairs' breadths that part at the end"""
+    from people import ribbons
+    q = np.asarray(pts, float); n = len(q); u = np.linspace(0, n - 1, 40); i = np.clip(u.astype(int), 0, n - 2); f = (u - i)[:, None]; pad = np.vstack([2 * q[0] - q[1], q, 2 * q[-1] - q[-2]]); a, b, c, d = pad[i], pad[i + 1], pad[i + 2], pad[i + 3]; C = .5 * (2 * b + (c - a) * f + (2 * a - 5 * b + 4 * c - d) * f ** 2 + (3 * b - a - 3 * c + d) * f ** 3); w = np.linspace(0, 1, 40); P, R = [], []
+    for k in range(5): o = A_([(k - 2) * .0026, 0, (k - 2) * .0034]) * (.35 + 1.7 * w[:, None] ** 2.4); P.append(p['H'] + ((C + o) @ p['Hx']) * p['s']); R.append(r * p['s'] * (.55 + .45 * np.sin(np.pi * np.clip(w * 1.3 + .12, 0, 1))) * np.clip((1.02 - w) * 3.2, 0, 1) ** .8 * (1 - .1 * abs(k - 2)) * (1 - taper * w))
+    ribbons(M, T, F, K, Z, cam.row(), A_(P), A_(R), np.ones((5, 40)), np.full(5, mat), A_([light(0, tuple(unit(d)), k, -1) for d, k in lights], float), amb, 1.6)
+def cloud_hair(M, T, F, K, Z, cam, p, mat, lights=(), t=0., seed=4, long=.255, r=.0125, amb=.06, groups=36, free=62., drag=None):
+    """the young one's hair as F1 and X7 have it, for a picture from the side: a big cloud of floating spikes in tufts, each a thick curved lock that thins out to a point; they leave the skull to all sides, go back a little and turn up. free: degrees to each side of her nose that stay empty, so that one sees her face. drag: (an axis in the world, degrees): it stays behind a turn of the head, nothing at the root and all of it at the tips"""
+    from people import ribbons
+    g = np.random.default_rng(seed); k = np.linspace(0, 1, 18); X, s = p['Hx'], p['s']; o = p['H'] + (X[1] * -.010 + X[2] * .026) * s; P, R = [], []; tu = []
+    for i in range(900):
+        f = g.uniform(-180, 180); e = math.degrees(math.asin(g.uniform(-.55, 1.)))
+        if abs(f) < free + 30 * (e < 10) and e < 58: continue
+        d = A_([math.sin(math.radians(f)) * math.cos(math.radians(e)), math.cos(math.radians(f)) * math.cos(math.radians(e)), math.sin(math.radians(e))])
+        if all(d @ q < .90 for q in tu): tu.append(d)
+        if len(tu) >= groups: break
+    for f, e in ((-52, 40), (-26, 52), (4, 46), (30, 54), (58, 42)): tu.append(A_([math.sin(math.radians(f)) * math.cos(math.radians(e)), math.cos(math.radians(f)) * math.cos(math.radians(e)), math.sin(math.radians(e)), 1.]))                              # what falls over her forehead: short
+    for i, d in enumerate(tu):
+        short = len(d) == 4; d = d[:3]; L0 = long * g.uniform(.72, 1.15) * (1 - .30 * max(d[2], 0)) * (.42 if short else 1.); end = unit(d * .55 + (A_([0, .55, -.25]) if short else A_([0, -.35, .75])) + g.normal(size=3) * .30); ph = g.uniform(0, 6)
+        for j in range(5):
+            v = unit(d + g.normal(size=3) * .16); e = unit(end + g.normal(size=3) * .20); L_ = L0 * (1., .86, .72, .58, .45)[j] * g.uniform(.9, 1.1); q = k[:, None]; u = v * (1 - q) ** 1.5 + e * q ** 1.1 + np.cross(d, [0, 0, 1.]) * (.10 * math.sin(t * .6 + ph) * q); u /= np.linalg.norm(u, axis=1, keepdims=True); c = v * .078 * A_([.95, 1.06, 1.06]) + np.vstack([[0, 0, 0], np.cumsum((u[1:] + u[:-1]) / 2, 0)]) * L_ / 17
+            P.append(o + (c @ X) * s); R.append(r * s * (1., .85, .8, .75, .7)[j] * np.clip(1.06 - k ** 1.25, 0, 1) * np.clip(.55 + k * 3, 0, 1) * (k < .999))
+    n = len(P)
+    if drag is not None: a_ = unit(A_(drag[0], float)); g_ = (np.radians(drag[1]) * k ** 1.2)[:, None]; v = A_(P) - o; P = o + v * np.cos(g_) + np.cross(a_, v) * np.sin(g_) + (v @ a_)[..., None] * a_ * (1 - np.cos(g_))
+    ribbons(M, T, F, K, Z, cam.row(), A_(P), A_(R), np.ones((n, 18)), np.full(n, mat), A_([light(0, tuple(unit(d)), q, -1) for d, q in lights] or [light(0, (0, 0, 1), 0., -1)], float), amb, 1.2)

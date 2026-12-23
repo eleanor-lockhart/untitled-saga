@@ -4,8 +4,8 @@
 Two lights, two families of registers: cold (bone, 0 1 8 9 A: the light nobody sees) and warm (F falling to E: lamps, and the stones when they answer). A place belongs to whichever is stronger there."""
 import sys, os, math, pathlib
 HERE = pathlib.Path(__file__).resolve(); COMMON = HERE.parents[1] / 'common'
-for q_ in (COMMON / 'sickle.py',):                                                          # numba does not notice when what we call has changed; so we do
-    if q_.stat().st_mtime > HERE.stat().st_mtime: os.utime(HERE)
+import hashlib as _hl, numba as _nb                                                        # numba compares the contents of this file only, not its time, and it never looks at what we call: so what is compiled here lies in a folder named after the contents of both
+_HOME = str(HERE.parent / '__pycache__' / _hl.md5((COMMON / 'sickle.py').read_bytes() + HERE.read_bytes()).hexdigest()[:10])
 import old; old.use('shift/derelict', 'shift/common', 'shift/yard')
 import numpy as np, cv2, burin, sickle
 from numba import njit, prange
@@ -22,6 +22,7 @@ for m_ in sickle.RAMPS: ramp(m_, sickle.RAMPS[m_], sickle.WARM[m_])
 for m_ in (PLANE, RIM, FLOOR): ramp(m_, [0, 1, 8, 9, 10], [0, 1, 8, 14, 15])
 _W = {0: [0, 1, 2, 14, 15], 1: [1, 8, 14, 15], 2: [0, 1, 8, 15], 5: [0, 1, 8, 14], 6: [0, 1, 8, 14, 15], 7: [2, 14, 14, 15], 8: [0, 1, 8, 14], 9: [2, 14, 14, 15], 11: [1, 14, 15]}
 for m_, r_ in MINI_RAMPS.items(): ramp(MINI + m_, [q if q != 3 else 8 for q in r_], _W.get(m_, r_))
+_WAS, _nb.config.CACHE_DIR = _nb.config.CACHE_DIR, _HOME
 @njit(fastmath=True, cache=True)
 def shipward(ox, oy, oz, dx, dy, dz, S, t0, t1):
     """where a ray (in the ship's axes) enters and leaves the box round it"""
@@ -89,6 +90,7 @@ def shade_at(x, y, z, dx, dy, dz, e, t, kind, m, w, E, U, PO, VE, SL, LV, Q, HR,
             lv, lw = aa + 2.6 - v, wp * 0. - (Y - wp) * .55; g = ln(lv, lw, 0.) + 1e-6                                  # the stones light the flank that is turned toward them
             h0 = lay(X + .5, Zz, S, Q[1])[1] - v; h1 = lay(X, Zz + .5, S, Q[1])[1] - v; h2_ = math.sqrt(h0 * h0 + h1 * h1) + 1e-9; h0 /= h2_; h1 /= h2_; c1 = max((a * h0 + c * h1) * lv / g + b * lw / g, 0.)
             t0 = (b0 * A[4] * (.10 + .95 * key) + A[3] + A[8] * bak * bak) * oc; t1 = b1 * A[11] * (c1 * A[16] + .05 + clamp((37. - s) / 7., 0., 1.) * A[13] * (.06 + .9 * key)) * (.4 + .6 * oc)
+        if A[21] > A[20]: g = clamp((z - A[20]) / (A[21] - A[20]), 0., 1.); t0 *= 1. - (1. - A[22]) * g * g * (3. - 2. * g)
         rx, ry, rz = x + nx * e * 4, y + ny * e * 4, z + nz * e * 4
     else:
         f0 = mini(x + e, y - e, z - e, MP)[0]; f1 = mini(x - e, y - e, z + e, MP)[0]; f2 = mini(x - e, y + e, z - e, MP)[0]; f3 = mini(x + e, y + e, z + e, MP)[0]; nx, ny, nz = f0 - f1 - f2 + f3, -f0 - f1 + f2 + f3, -f0 + f1 - f2 + f3; g = ln(nx, ny, nz) + 1e-12; nx /= g; ny /= g; nz /= g
@@ -118,7 +120,7 @@ def way(i, j, W, H, C):
 @njit(parallel=True, fastmath=True, cache=True)
 def trace(W, H, C, PO, VE, SL, LV, Q, HR, HO, MP, L, B0, B1, GL, TL, A):
     """LV (n, 4): how bright each plane is now, cold and warm, and how much it takes of the light of the stones, cold and warm. TL (n, 5): the stones as lamps: x y z cold warm; A[12] their reach. HR, HO: how the ship stands. MP: the figure (stance), MP[60]: 0 none, 1 there, 2 only its shadow. L rows: x y z power reach, on the planes 0..1, on the ship, on the figure, near, hard; 10-12 aim, 13 14 cosines (an open lamp: 13 = 2)
-    B0, B1: light along the ship, cold and warm, one value for every DS metres; GL: how much each stone shines by itself. A: 0-2 the way the cold light comes from, 3 what there is everywhere, 4 how much of the cold light the body takes, 5-7 a second cold light, from behind, 8 its strength, 9 ship there?, 10 what the figure gets from nowhere, 11 how much light a stone's own shine throws on the body, 19 samples that lie on one thing are lit once, four at a time
+    B0, B1: light along the ship, cold and warm, one value for every DS metres; GL: how much each stone shines by itself. A: 0-2 the way the cold light comes from, 3 what there is everywhere, 4 how much of the cold light the body takes, 5-7 a second cold light, from behind, 8 its strength, 9 ship there?, 10 what the figure gets from nowhere, 11 how much light a stone's own shine throws on the body, 19 samples that lie on one thing are lit once, four at a time, 20-22 between these two heights the cold light on the ship falls to this much of itself
     A thick ray goes first for every 8 x 8 samples and says how far all of them are free of the ship"""
     M = np.full((H, W), -1, np.int16); T = np.zeros((H, W), np.float32); F = np.zeros((H, W), np.float64); G = np.full((H, W), -1., np.float32); Z = np.full((H, W), 1e9, np.float32); K = np.full((H, W), -1, np.int8); O = np.full((H, W), -1, np.int32); N8 = 8; HB, WB = (H + N8 - 1) // N8, (W + N8 - 1) // N8; FR = np.zeros((HB, WB))
     S = Q[0]; ex, ey, ez = C[0], C[1], C[2]; pix = 1. / (C[12] * W); px_, py_, pz_ = ex - HO[0], ey - HO[1], ez - HO[2]; E = (HR[0, 0] * px_ + HR[0, 1] * py_ + HR[0, 2] * pz_, HR[1, 0] * px_ + HR[1, 1] * py_ + HR[1, 2] * pz_, HR[2, 0] * px_ + HR[2, 1] * py_ + HR[2, 2] * pz_); wide = .7072 * N8 * pix * 1.02
@@ -177,20 +179,24 @@ def trace(W, H, C, PO, VE, SL, LV, Q, HR, HO, MP, L, B0, B1, GL, TL, A):
                     else: F[j, i] = (z if m != 9 and m != 7 else z + x) * 150.; m += MINI
                     c0, c1 = t0 * keep, t1 * keep + tl; fam = c1 > c0; M[j, i] = m + (FAM if fam else 0); T[j, i] = (c1 + .3 * c0) if fam else (c0 + .3 * c1)
     return M, T, F, G, Z
+_nb.config.CACHE_DIR = _WAS
 def lamp(at, power, reach, planes=1., ship=1., mini=1., near=.15, hard=26., aim=None, half=180., soft=10.):
     a = unit(aim) if aim is not None else (0, 0, -1); return [*at, power, reach, planes, ship, mini, near, hard, *a, 2. if aim is None else math.cos(math.radians(half)), math.cos(math.radians(half + soft))]
 NB_ = len(sickle.ship()[2])
 S_AT = np.arange(NB_) * DS - EXT                                                            # metres along the ship for the entries of bright and warm
-def press(model, cam, W, H, bright=0., warm=0., glow=None, level=None, lamps=(), figure=None, shadow_only=False, ship=True, key=(-.42, -.80, -.42), amb=.0, body=.55, back=(.2, .9, .3), rim=0., nowhere=0., throw=1., ss=2, pitch=5.6, gap=.08, after=None, hall=None, raw=False, stones=None, reach=15., haft=0., top=0., topw=0., flank=1.15, low=(0., 0.), quick=False):
-    """bright, warm: light along the ship, cold and warm: numbers, or arrays like S_AT. glow: a number for every stone, how much it shines by itself (F). level: (n, 4), how bright each plane of the model is, cold and warm, and how much of the stones' own light it takes, cold and warm (default: 1 0 0 0); reach: how far that light goes; haft: how much of the warm light the handle shows, which has no stones; top, topw: no fold gets brighter than this, cold and warm (0: no such limit); flank: how much of the warm light of the stones falls on the horn beside them; low: between these two heights the folds lose themselves in the dark, so that the line of the floor is not seen; quick: light four samples at once where they lie on one thing (close views)
+def press(model, cam, W, H, bright=0., warm=0., glow=None, level=None, lamps=(), figure=None, shadow_only=False, ship=True, key=(-.42, -.80, -.42), amb=.0, body=.55, back=(.2, .9, .3), rim=0., nowhere=0., throw=1., ss=2, pitch=5.6, gap=.08, after=None, hall=None, raw=False, stones=None, reach=15., haft=0., top=0., topw=0., flank=1.15, low=(0., 0.), quick=False, crossed=0., lace=None, fade=(0., 0., 1.)):
+    """bright, warm: light along the ship, cold and warm: numbers, or arrays like S_AT. glow: a number for every stone, how much it shines by itself (F). level: (n, 4), how bright each plane of the model is, cold and warm, and how much of the stones' own light it takes, cold and warm (default: 1 0 0 0); reach: how far that light goes; haft: how much of the warm light the handle shows, which has no stones; top, topw: no fold gets brighter than this, cold and warm (0: no such limit); flank: how much of the warm light of the stones falls on the horn beside them; low: between these two heights the folds lose themselves in the dark, so that the line of the floor is not seen; quick: light four samples at once where they lie on one thing (close views); crossed: how the laced stone is mended (sickle.ship); lace: other registers for its cord, cold and warm; fade: (z0, z1, k), between these heights the cold light on the ship falls to k of itself
     lamps: rows of lamp(...). figure: props.stance(...). key, back: where the two cold lights come from; body: how much of the cold light the horn takes; rim: the light from behind on its edges; throw: how much the shining stones light the horn; stones: other registers for a stone in warm light; after(img, Z, w, h): draw on top"""
-    PO, VE, SL = model if isinstance(model, tuple) else model.arrays(); w, h = W * ss, H * ss; Q = sickle.ship(); HR, HO = hall or sickle.HALL; ful = lambda q: np.full(NB_, float(q)) if np.isscalar(q) else np.asarray(q, float); gl = np.zeros(40); g = np.zeros(0) if glow is None else np.asarray(glow, float); gl[:len(g)] = g
+    PO, VE, SL = model if isinstance(model, tuple) else model.arrays(); w, h = W * ss, H * ss; Q = sickle.ship(crossed=crossed); HR, HO = hall or sickle.HALL; ful = lambda q: np.full(NB_, float(q)) if np.isscalar(q) else np.asarray(q, float); gl = np.zeros(40); g = np.zeros(0) if glow is None else np.asarray(glow, float); gl[:len(g)] = g
     MP = np.zeros(64)
     if figure is not None: MP[:len(figure)] = figure; MP[60] = 2 if shadow_only else 1
-    LV = np.tile([1., 0., 0., 0.], (len(PO), 1)) if level is None else np.asarray(level, float); L = np.array(lamps, float) if len(lamps) else np.zeros((0, 15)); A = np.array([*unit(key), amb, body, *unit(back), rim, 1. if ship else 0., nowhere, throw, reach, haft, top, topw, flank, *low, 1. if quick else 0.], float); b_, w_ = ful(bright), ful(warm); TL = np.array([[*q['at'], float(np.interp(q['s'], S_AT, b_)), gl[k]] for k, q in enumerate(sickle.TEETH)], float)
+    LV = np.tile([1., 0., 0., 0.], (len(PO), 1)) if level is None else np.asarray(level, float); L = np.array(lamps, float) if len(lamps) else np.zeros((0, 15)); A = np.array([*unit(key), amb, body, *unit(back), rim, 1. if ship else 0., nowhere, throw, reach, haft, top, topw, flank, *low, 1. if quick else 0., *fade], float); b_, w_ = ful(bright), ful(warm); TL = np.array([[*q['at'], float(np.interp(q['s'], S_AT, b_)), gl[k]] for k, q in enumerate(sickle.TEETH)], float)
     M, T, F, G, Z = trace(w, h, cam.row(), PO, VE, SL, LV, Q, HR, HO, MP, L, b_, w_, gl, TL, A)
     R_, N_ = R, NR
-    if stones is not None: R_, N_ = R.copy(), NR.copy(); R_[FAM + TOOTH:FAM + TOOTH + 40, :len(stones)] = stones; N_[FAM + TOOTH:FAM + TOOTH + 40] = len(stones)
+    if lace is not None:
+        R_, N_ = R.copy(), NR.copy()
+        for f_, r_ in ((0, lace[0]), (FAM, lace[1])): R_[f_ + sickle.LACE] = 0; R_[f_ + sickle.LACE, :len(r_)] = r_; N_[f_ + sickle.LACE] = len(r_)
+    if stones is not None: R_, N_ = R_.copy(), N_.copy(); R_[FAM + TOOTH:FAM + TOOTH + 40, :len(stones)] = stones; N_[FAM + TOOTH:FAM + TOOTH + 40] = len(stones)
     img = engrave(M, T, F, G, np.full(M.shape, -1, np.int8), R_, N_, OWN, pitch * ss * W / 1280, gap, LIN)
     if raw: return img, Z, M, T
     if after: after(img, Z, w, h)

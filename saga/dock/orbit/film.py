@@ -6,11 +6,13 @@ from numba import njit, prange
 from burin import Cam, light, LIN, h2, clamp, vn
 from ease import sm, mix, two, keys
 from clock import cue, LEN, greet, TURN, GREET
-import station as S, ykit as Y, empire as E, pastor
+import station as S, ykit as Y, navy as E, pastor
 from yfar import sky, edge, milky, page_stars, NOPLANET, STAR, STARA, STARD, STAR2, STAR3
 from field_kit import planet
 def S0(t, W, H): import over; return over.S0(t, W, H)                                       # only when they are drawn: they bring the ship and the wreck with them
 def D0(t, W, H): import over; return over.D0(t, W, H)
+def Y7(t, W, H): import blast7; return blast7.Y7(t, W, H)                                   # the blast: blast7.py
+def Y10(t, W, H): import blast7; return blast7.Y10(t, W, H)
 V = lambda *a: np.array(a, float)
 def unit(v): v = np.array(v, float); return v / np.linalg.norm(v)
 def facing(yaw, pitch, roll, mm, eye=(0, 0, 0)):
@@ -36,9 +38,7 @@ def yard(img, Z, cam, things, L, amb=.05, haze=1e6, casters=False, pitch=6.5, li
     if white is not None:
         _, T2, _, K2 = Y._light(O, I, D, C, w, h, eps, np.array(white, float), amb * .2, 1e6, 1, CAP, Y.GLOW, .22); k = np.asarray(on, np.float32)[np.maximum(I, 0)]; T = T * (1 - k) + T2 * k; K = np.where(k > .5, K2, K); M = np.where((M >= 0) & (k > .5), M + Y.NM, M)
     size = s * O[:, 13] / (w / 1920); pit = np.where(size < lines_from, 0., np.clip(size / 14., 3.4, pitch)) * w / 1920; im = Y.cut(M, T, F, K, np.where(I >= 0, pit[np.maximum(I, 0)], 0.).astype(np.float32), BOTH, BNR, BOWN, .08, LIN); q = (I >= 0) & (D < Z); img[q] = im[q]; Z[q] = D[q]; return I
-def steel(img, Z, cam, things, L, amb=.05, casters=False, pitch=6.5):
-    """the same for the empire's machines (../common/empire.py)"""
-    h, w = Z.shape; I, D, M, T, F, K, P = E._raw(things, cam, L, w, h, amb, 1e6, casters, pitch, 8., .22, w / 1920); im = E.cut(M, T, F, K, P, E.R, E.NR, .08, LIN); q = (I >= 0) & (D < Z); img[q] = im[q]; Z[q] = D[q]
+def steel(img, Z, cam, things, L, amb=.05, casters=False, pitch=6.5): E.into(img, Z, cam, things, L, amb, casters, pitch)                      # the same for the empire's machines (../common/navy.py)
 def dot(img, x, y, r, reg, Z=None, a=1.):
     """a round spot, sizes in pixels of a 1920 page"""
     h, w = img.shape[:2]; k = w / 1920; x, y, r = x * k, y * k, max(r * k, .75); j0, j1, i0, i1 = max(int(y - r - 1), 0), min(int(y + r + 2), h), max(int(x - r - 1), 0), min(int(x + r + 2), w)
@@ -137,7 +137,7 @@ def y7_turn(t):
     if t <= b: return TURN * t
     u = t - b; d = s - b; v = TURN * b + TURN * (min(u, d) - min(u, d) ** 2 / (2 * d)); return v + 1.5 * math.exp(-u * 3.2) * math.sin(u * 21.)
 Y7_N = 26
-def Y7(t, W, H):
+def Y7_first(t, W, H):                                                                            # of the first draft: not in the film any more
     b, s = cue('blast'), cue('stopped'); st = sm(b, s + .35, t); cam = Cam(Y7_E, Y7_E + Y7_F.f, 28, -5.); P = S.state(turn=y7_turn(t) + Y7_A, stopped=st, t=min(t, b), dark=-1. if t < b else 262 * min((t - b) / (s - b), 1.) + 6); img, Z = ground(cam, W, H, sky(limb(cam, (560, 3700), (900, 800), (240, 850), .5, 14., .25), .3))
     L = [light(0, unit((.85, -.42, .30)), .95, 10), light(0, unit((-.6, -.2, .7)), .22, -1)]; S.draw(img, Z, cam, P, L, amb=.07, halo=4.)
     if t >= b:                                                                                      # what was not made fast goes on the way it was going
@@ -165,13 +165,15 @@ def _sickle(img, cx, cy, r, sx, sy, thin, lin, regs, pitch):
             z = math.sqrt(1 - q * q); l = x * sx + y * sy; v = l * math.sqrt(1 - thin * thin) - z * thin                       # the light stands a little behind its edge
             t = clamp((v - .0) / .52, 0., 1.) ** .62; u = t * (n - 1); a = int(u); f = u - a; a2 = min(a + 1, n - 1); s = (1 - q) * r / pitch; s = s - math.floor(s); px = 1. / (pitch * k); m = clamp((f * .5 - min(s, 1 - s)) / px + .5, 0., 1.) if f < 1 else 1.
             for c in range(3): img[j, i, c] = lin[regs[a], c] * (1 - m) + lin[regs[a2], c] * m
+K8_AT, K8_WAY = (742, 476), (714, 738, 812, 702)
 def K8(t, W, H):
     cam = facing(0, 0, 0, 40); img, Z = ground(cam, W, H, sky(NOPLANET, .16)); cx, cy, r = 1130., 566., 440.; h, w = Z.shape; a = math.radians(196.)
     j, i = np.mgrid[:h, :w]; k = w / 1920; img[np.hypot((i + .5) / k - cx, (j + .5) / k - cy) < r] = LIN[0]; _sickle(img, cx, cy, r, math.cos(a), math.sin(a), .80, LIN, np.array([0, 1, 2, 3, 13, 14, 15, 15, 10]), 5.2)
-    P = S.state(turn=50., stopped=1., t=0.); D = 19000.                                           # as Y7 left it: a star of three arms, the lowest one broken
-    x, y = mix(744, 724, t / 7.), mix(486, 480, t / 7.); at = ray(cam, x, y) * D; S.draw(img, Z, cam, P, [], at=at, A=S.tip(24., -20., 10.), amb=.0, halo=0.)
-    x, y = 400 - 26 * t, 250 - 15 * t; dot(img, x, y, 3.4 * (1 - .07 * t), 10)
-    for q in range(4): v = math.pi / 4 + q * math.pi / 2; rule(img, (x, y), (x + math.cos(v) * 9, y + math.sin(v) * 9), 10, 1., .8 * (1 - t / 9.))
+    import blast7 as Q, blown as B
+    D = 17000.; at = ray(cam, *K8_AT) * D; Q.haze(img, Z, cam, at, 520. + 46. * t, t=t); B.draw(img, Z, cam, Q.STILL(50.), [], at=at, A=S.tip(24., -20., 10.), amb=.0, halo=0., wires=False)          # as Y10 left it: a star of three arms, one of them broken at its root; and what came out of it, still opening
+    u = (t - cue('cross_passes')) / .9                                                         # the warship, black, small: it goes across the lit edge and is gone
+    if -1. < u < 2.5:
+        x, y = mix(K8_WAY[0], K8_WAY[2], u), mix(K8_WAY[1], K8_WAY[3], u); d = mix(24500., 27500., u); I = E._raw([E.warship(ray(cam, x, y) * d, E.turn(84., 6., 6.), 0., 0.)], cam, [], w, h, 0., 1e6, False, 6.5, 8., .22, w / 1920)[0]; img[(I >= 0) & (Z > D)] = LIN[0]
     return burin.down(img, 2)
 # ------------------------------------------------------------------ S1: the lost box
 def S1(t, W, H):

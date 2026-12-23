@@ -1,4 +1,4 @@
-"""P1: strokes on rock, a glove wipes the dirt from them. P4: the same strokes, very near; red runs along the crease and out into one after another."""
+"""P4: the writing, very near. Red comes down the rock into one stroke, fills it, spills over into the next, and the next. (P1 and P4_1 are the first draft's: P1 is in wipe.py now, and in P4_1 the red ran along the crease and was one red arrow.)"""
 from memkit import *
 import hand as HN
 from marks import cut, find
@@ -64,7 +64,7 @@ def P1(t, W, H, ss=2):
     for q, (tq, xq) in enumerate(((.05, -.05), (.14, .12), (.22, .27), (.32, .42))):
         n = 70; p = np.c_[xq + r.uniform(-.03, .03, n), r.uniform(-.13, .16, n), np.full(n, .05)]; v = np.c_[r.uniform(.5, 1.7, n), r.uniform(-.5, .6, n), r.uniform(.1, 1.0, n)]; V.append(Clods(q, p, v, .0012 + .0055 * r.random(n) ** 3, tq).tris(t))
     tris(B, cam, np.concatenate(V), DIRT, L, amb=.10, freq=1500.); img = ink(B); glow(img, (B.M == LAMP) * 1., 14, ss, H, 1.1, ((8, .8), (30, .5), (120, .5))); return burin.down(img, ss)
-def P4(t, W, H, ss=2):
+def P4_1(t, W, H, ss=2):
     P = np.zeros(G0 + GN * GN); P[0] = t; P[1] = clock.cue('runs_red'); P[2] = -.075; P[3] = .52; P[4] = .62; P[14:17] = -.20, -.17, .40 / GN; lay(P, True, False)
     cam = aim((.052, -.155, .285), (.050, .004, .0), 34, roll=-4.); L = [light(0, (-.93, .10, .30), .98, -1), light(0, (.6, -.5, .6), .10, -1, skip=-2)]; B = trace(scene4, phase4, cam, W, H, P, L, ss, far=2., amb=.05)
     j, i, X = world(B, cam, B.M == ROCK); M = paint(X, P); q = M > 0; B.M[j[q], i[q]] = RED; B.T[j[q], i[q]] = np.clip(B.T[j[q], i[q]] * .95 + .22, 0, 1); return burin.down(ink(B), ss)
@@ -75,3 +75,55 @@ def paint(X, P):
         x, y = X[n, 0], X[n, 1]; z, c = bare(x, y); g = max(cut(x + U0_, y, 0), .8 * math.exp(-(c / .0050) ** 2)); w = wet(x, c, P)
         if w > 0 and g > .22 - .10 * min(w / .1, 1.): o[n] = 1
     return o
+# ------------------------------------------------------------------ the second draft's red. Every stroke by itself: where its middle line is (x at y = 0, lean), where the red comes in (y), when, how fast it runs from there
+ROLL = 36.; DOWN = np.array([math.sin(math.radians(ROLL)), -math.cos(math.radians(ROLL))])          # the camera leans, so that the line of writing goes down to the right: what fills one stroke runs over its lower lip into the next
+STR = np.array([[.0000, -.1015, .034, .150, .72], [.0405, -.0748, -.026, .312, .66], [.0837, -.0052, -.014, .452, 1.10]])
+def _path(p, t0, v, r, n=9):
+    """a thin run of it over the rock: a curve through these places, when it starts, how fast, how thick -> rows x0 y0 x1 y1 s0 s1 t0 v r"""
+    p = np.array(p, float); k = np.linspace(0, len(p) - 1, n + 1); i = np.clip(k.astype(int), 0, len(p) - 2); f = (k - i)[:, None]; e = lambda j: p[np.clip(j, 0, len(p) - 1)]; a, b, c, d = e(i - 1), e(i), e(i + 1), e(i + 2)
+    q = .5 * (2 * b + (c - a) * f + (2 * a - 5 * b + 4 * c - d) * f ** 2 + (3 * b - a - 3 * c + d) * f ** 3); l = np.r_[0, np.cumsum(np.hypot(*np.diff(q, axis=0).T))]; return np.c_[q[:-1], q[1:], l[:-1], l[1:], np.full(n, t0), np.full(n, v), np.full(n, r)]
+def _down(x, y, l, w=.0022, seed=0.):
+    """places along which it runs down from here, l metres"""
+    n = max(int(l / .022), 2); r = np.random.default_rng(int(seed)); return [(x + DOWN[0] * l * k / n + (r.normal(0, w) if 0 < k < n else 0.), y + DOWN[1] * l * k / n + (r.normal(0, w) if 0 < k < n else 0.)) for k in range(n + 1)]
+_f = lambda x, y, l: (x - DOWN[0] * l, y - DOWN[1] * l)
+RUNS = np.concatenate([_path(_down(*_f(-.0050, .034, .16), .162, seed=3), -.02, .97, .0031, 14),                                                              # down the rock, into the upper end of the first
+                       _path(_down(.0090, -.004, .035, .0008, 5), .268, .70, .0052, 6), _path(_down(.0505, .012, .036, .0008, 7), .410, .75, .0056, 6),                # over its lip into the second; over that into the third. One place each: with more of them it had legs
+                       _path(_down(.0035, -.037, .16, .0024, 9), .420, .22, .0024, 12), _path(_down(.0965, .010, .20, .0024, 10), .560, .55, .0044, 12)])               # and on, down
+@njit(fastmath=True)
+def _run(x, y, t):
+    """how high a run of it stands on the rock here, metres"""
+    h = 0.
+    for k in range(RUNS.shape[0]):
+        q = RUNS[k]; f = (t - q[6]) * q[7]
+        if f <= q[4]: continue
+        ux, uy = q[2] - q[0], q[3] - q[1]; l = q[5] - q[4]; u = clamp(((x - q[0]) * ux + (y - q[1]) * uy) / (ux * ux + uy * uy), 0., min((f - q[4]) / l, 1.)); s = q[4] + u * l; r = q[8] * (1. + .22 * math.sin(s * 260. + k * .01) + .10 * math.sin(s * 610.)); e = f - s
+        if f < q[5] + .03: r *= 1. + .42 * math.exp(-(e / .0045) ** 2)                      # its head is a drop
+        d = r * r - (x - q[0] - ux * u) ** 2 - (y - q[1] - uy * u) ** 2
+        if d > 0: h = max(h, math.sqrt(d))
+    return h
+@njit(fastmath=True)
+def _full(x, y, t):
+    """how deep the stroke is here, and how long the red has been in it (seconds; < 0: not yet)"""
+    g = cut(x + U0_, y, 0); w = -1.
+    if g > .02:
+        for k in range(STR.shape[0]):
+            if abs(x - STR[k, 0] - STR[k, 1] * y) < .018: w = t - STR[k, 3] - abs(y - STR[k, 2]) / STR[k, 4] - .035 * (1 - min(g * 1.2, 1.)) - .012 * vn(x * 260, y * 90)
+    return g, w
+@njit(parallel=True, fastmath=True)
+def lay4(P):
+    for j in prange(GN):
+        for i in range(GN):
+            x, y = P[14] + i * P[16], P[15] + j * P[16]; z, c = bare(x, y); g, w = _full(x, y, P[0]); z -= .013 * g
+            if w > 0 and g > .10: f = min(w / .045, 1.); z += .0092 * min(g, 1.) ** 1.3 * f * (1. + .35 * math.exp(-(w / .02) ** 2))
+            P[G0 + j * GN + i] = z + .8 * _run(x, y, P[0])
+@njit(parallel=True)
+def paint4(X, t):
+    o = np.zeros(len(X), np.int8)
+    for n in prange(len(X)):
+        x, y = X[n, 0], X[n, 1]; g, w = _full(x, y, t)
+        if (w > 0 and g > .22 - .10 * min(w / .1, 1.)) or _run(x, y, t) > 0: o[n] = 1
+    return o
+def P4(t, W, H, ss=2):
+    P = np.zeros(G0 + GN * GN); P[0] = t - clock.cue('runs_red') + .15; P[14:17] = -.20, -.20, .46 / GN; lay4(P)
+    cam = aim((.052, -.155, .285), (.050, .004, .0), 34, roll=ROLL); L = [light(0, (-.93, .10, .30), .98, -1), light(0, (.6, -.5, .6), .10, -1, skip=-2)]; B = trace(scene4, phase4, cam, W, H, P, L, ss, far=2., amb=.05)
+    j, i, X = world(B, cam, B.M == ROCK); M = paint4(X, P[0]); q = M > 0; B.M[j[q], i[q]] = RED; B.T[j[q], i[q]] = np.clip(B.T[j[q], i[q]] * .95 + .22, 0, 1); return burin.down(ink(B), ss)

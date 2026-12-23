@@ -41,28 +41,9 @@ from r3 import R3
 # ------------------------------------------------------------------ R6: the stair
 from r6 import R6
 # ------------------------------------------------------------------ R4: a halo round the bearing
-import r4_set as S4
-R4RAMPS = {S4.STILL_: ([0, 1, 2, 8, 9, 10], [0, 1, 2, 3, 14], [0, 1, 2, 3, 14]), S4.ROLL: ([0, 0, 1, 2, 8, 9], [0, 0, 1, 2, 14], [0, 0, 1, 2, 14]), S4.TURNS: ([0, 1, 2, 3, 8, 9], [0, 1, 2, 3, 14], [0, 1, 2, 3, 14]), S4.ARM: ([0, 0, 1, 2, 3, 8], [0, 1, 2, 3, 14], [0, 1, 2, 3, 14]), S4.BOSS: ([0, 0, 1, 2, 3], [0, 1, 2, 3, 14], [0, 1, 2, 3, 14]), S4.PANE: [0, 14, 14], S4.CHG: ([0, 0, 1, 8, 9], [0, 0, 1, 2, 14], [0, 0, 1, 2, 14]), S4.CHL: [0, 10, 10]}
-CAM4 = Cam((0, -20, 0), (0, 0, 0), 36 * 20 / (13.6 * 16 / 9))
-BEAT4 = (cue('charge1'), (cue('charge1') + cue('halo')) / 2, cue('halo'))
-def around4(t):
-    """how far round they have gone (degrees), how much they are walking"""
-    a = -20.; w = 0.
-    for q in BEAT4: u = min(max((t - q + 1.12) / .98, 0.), 1.); a += 20. * u; w = max(w, 1. if 0 < u < 1 else 0.)
-    b = min(max((t - BEAT4[2] - .55) / .55, 0.), 1.); return a - 9. * b, max(w, 1. if 0 < b < 1 else 0.)
-def rim(a, r=S4.RI, y=0.): q = math.radians(90 - a); return np.array([r * math.cos(q), y, r * math.sin(q)])                     # a, degrees: a clock's hand, from the top, clockwise
-def R4(t, W, H):
-    t2 = two(t); cam = CAM4; th = math.radians(clock.TURN * t); G = once(('r4', W, H), lambda: stage(W, H, cam, S4.trace_r4s, [0.], (-6.2, -.8, -6.2), (6.2, .8, 6.2))).copy(); far = stage(W, H, cam, S4.trace_r4t, [math.cos(-th), math.sin(-th), math.cos(-th / 2), math.sin(-th / 2)], (-19., -.8, -14.), (19., 11.2, 14.)); G.lay(far)
-    B = []; lamps = []; a0, wk = around4(t2); s = np.radians(a0) * S4.RI / 1.30
-    for k in range(6):
-        a = a0 + 60 * k + 10.; p = rim(a, S4.RI - .02, -.10); up = -p / np.linalg.norm(p) * (1, 0, 1); q = math.radians(90 - a); fwd = np.array([math.sin(q), 0, -math.cos(q)]); b = trooper(p, R=upto(up, fwd + (0, -.35, 0)), k=k, step=s, walk=wk); B.append(b)
-    n = 0
-    for j, q in enumerate(BEAT4):
-        if t2 < q - .01: continue
-        for k in range(6): p = rim(20. * j + 60 * k + 17., S4.RI + .40, -.72); G.add(S4.trace_chg, cam, np.zeros(1), (-.36, -.2, -.36), (.36, .2, .36), p, base=SET + S4.CHG, owner=0); lamps.append(wash(p + (0, -.42, 0), .95, .85, wrap=0.)); n += 1
-    page(G, cam, B); lamps.append(wash((-14, -16, 12), .30, 40.)); lamps += [wash(b.lamp, .8, .5) for b in B]
-    return finish(G, cam, B, lamps, R4RAMPS, amb=.20, rimk=1.2, lit={SET + S4.PANE: .95, SET + S4.CHL: .95})
-R4.on = 1
+from r4 import R4
+from r11 import R11, R12
+from r13 import R13
 # ------------------------------------------------------------------ R7: window by window
 from r7 import R7
 # ------------------------------------------------------------------ R2: a big hand takes a small one

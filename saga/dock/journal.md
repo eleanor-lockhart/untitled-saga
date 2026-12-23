@@ -122,3 +122,49 @@ Nineteen shots had been drawn again since the sixth pass, and nobody but me had 
 New at the director's desk: `flips`, which finds what changes and is as before again within four drawings. Half a minute for the whole film. Over the other 65 shots it found only hands going by, shots, and lamps that signal.
 
 **The film after the eighth pass:** 9,431 frames, 392.96 s, nothing missing; flashing 3.6 % over the whole picture, 18 % in the worst place (the limit is 25), none over it; -16.0 LUFS, -1.2 dBTP. All 84 finished shots were compared with the present code, one frame of each: the same (R5 but for rounding, 308 pixels). Both pages tested in a browser, on a good line and on one that breaks; every file on the server has the same sum as here. Not done: nobody has heard it. The sound was measured and looked at, never listened to.
+
+# Draft 2 (23 December 2026)
+
+## Before a line was drawn
+
+Ellie saw draft 1 in the morning: "OK! this was good ... I want to do another full pass with revisions", six notes, and the wish for a second critic. I read the whole film again in strips and wrote down what I thought before I opened what the other one had written. Both lists have the same names in about half the places. The other half is the reason to have two.
+
+- **What only the stranger could see:** that the masked digger and the keeper were one person to it, through the whole film; and that the young one was Alison's accomplice, and lived. I could not have found either: I know who they are. Both come from a picture that *shows* the right thing and is *read* as something else (a grey ramp with a glow on it; a barrel that slides in beside a happy face).
+- **What only the one who had made it could see:** a woman of twenty with the folds of fifty, legs without a filling, what costs how much, and which shot can be left alone.
+- **What both saw:** the white disc on the hub was no explosion; nobody planted anything; the ship never had a body; the admiral does nothing; there is no picture with the ship and the dock in it.
+- **What neither had asked for and Ellie had:** that a man does not find an inhaler. It made the scene better at once: a thing that is *gone* is this film's own subject. The row with one missing had been in the rack, in the cargo and in the teeth; now it is in the evidence.
+
+## While it was drawn (12:00 to 14:00)
+
+About fifty shots went from the builders to three workers as soon as each was right. I looked at every block. What I passed, and what then found it:
+
+- **A8: a person without a head.** The young one stands in the middle of the picture for three seconds, seen from behind and turned away. Two hundred thin locks that stand off the skull are a head of hair when one is near; far away and before a wall of the same violet they were a few specks, and between them one saw the wall. I had looked at it on a strip and taken it. It was found by enlarging every figure once, for no particular reason. Now the hair is one mass with a broken rim, and he looks to the side, so that there is a face.
+- **S0: a wall that flashed over 65 % of a patch.** The folded leaves were lit from below, and with every drawing another set of lines caught the light. No still shows it. Now the leaves are dark with a white edge, and the light comes with the lamp: 4 %.
+- **Y6: ships out of nothing.** Three times a whole ship stood there in one frame which had not been there in the one before. They start inside the hull now and come down through its hatches; the leader lowers itself out of the light as a black shape, which is better than what was planned. New at the desk: `pops`. It pushes every picture along its own movement onto the next one, and what is left over is new. It found all three in the old version, and nothing in the new one.
+- **B4: the lamp was gone.** She puts it into the eye of the fighter, the eye goes white, and in the next frame there is no lamp, no ring and no rod. It had been taken away on purpose (*so bright that one sees nothing*). It stays now, and is the pupil.
+- **X7: a finger through a lock of hair. R11: a joint in the wall that vanishes when the claws bite. A7: an elbow like a box. F11: cuffs like balls.** All four on finished frames, all four seen by somebody who had not made them.
+
+**What it taught.** Two kinds of fault do not exist on a strip: what is wrong with *one small thing* and what is wrong *between two pictures*. The first needs one enlarged look at every figure, by whoever approves. The second needs a script, before anything is drawn at 1920.
+
+## The second reading (13:06 to 13:16), and what came of it
+
+One who had seen nothing got all of draft 2, four pictures a second, no sound. It retold thirteen of my fifteen beats as I had sealed them, and the young one's death, the deleted picture, the charges and the blast without being asked. Three things it had wrong, and all three were mine:
+
+- **It took the freighter for a tower inside the dock,** and so the wreck and the old ship as well: a quarter of the film in the wrong place. S0 opens on a lit cabin on a tower in a round shaft, straight after a dock that is round and has a hub. I asked which picture would have told it otherwise: *"that ship against the stars, or lying somewhere away from the wheel"*. There was none in the film. I had known since draft 1 that this was half understood, and had mended S0 twice, from the inside. Now there is S2: the hole in the stars, a ship lying in it, and we roll into it until she is the tower. Twenty minutes, and one of the best pictures we have.
+- **It took the finger in W3 for the captain's,** because the shot before ends on his hand. Now the glass that she wipes black shows her. That was the third of Ellie's notes, and it had been told from the wrong end: we saw *that* something was deleted, not that *she* had done it. From there on one waits for him to find it.
+- **It believed that the red-haired one was aiming at the masked one,** because her eye at the sight came straight after D9. D8 and D9 stand earlier now.
+
+The critic looked again as well, and gave me five weakest places. Taken: R5 begins at the jolt; F11 turns; the head of the spire (*a toy glider on a steeple*). Not taken: the crosses off the lids of the troop ships, and the axis of Y6 (what belongs to the enemy is symmetrical here, and nothing else is); the order S1 after A9 (we know that it is there, and she does not: that is the scene). One it had wrong: the banded drum in Y4 is no old fighter but the next piece of freight, with the light on it. The stranger had read it right.
+
+**What it taught.** A stranger who has got something wrong knows the cure, if one asks: *which picture would have told you otherwise?*
+
+## The last hour (13:30 to 14:15)
+
+- **A2: a pencil beside her head that was gone in the next drawing.** The rule *leave out what floats nearer than 1.3 m* was asked again in every picture, and the pencil drifted across the line. What is in a shot is decided once now. It stands in the builders' brief.
+- **A9: a bite out of a finger.** Her finger lies exactly in the plane of the glass, and the shadow of the bead asked "am I behind the glass?" at that place. Her hand is laid over the bead now. Both were found by somebody whose only task was to look for drawing mistakes, on pictures that three others had passed; both cost under half an hour, because only the pictures concerned were drawn again (delete those, then `final` without `--force`).
+- **Y3: from below.** Seen from above, the fighters over the freight were white crumbs with needles. The builder turned one of them round its own axis until it was a knife with an eye, tried fifteen placings as white silhouettes on black, and only then lit it. Eleven minutes, and it is the best picture of the fleet. *First the angle from which the thing is itself, then the placing as cut paper, then the light.*
+
+**Draft 2 is finished: 14:20, 7:02.8, 10,147 pictures, 95 shots, 53 of them new or changed.** Checked: every drawing is there; the highest flashing is 22 % (D0; the limit is 25); the finished frames are what the code draws today, for all 95; nothing appears out of nothing in the sixteen shots drawn last; the sound is as long as the film to the picture, -16.0 LUFS. The page and the single file went up at 14:27 and 14:28; every file there is the same as here. **Not checked: nobody has listened to it.**
+
+Left as they are, and known: the crosses on the troop ships (much church; one line to change); the porcelain man's nose under his mask from far away; the captain's coat, which begins like a box; on a phone's speaker the blast, the dawn and the big ship's answer lose their low end.
+

@@ -9,7 +9,7 @@ S = importlib.import_module('score_next' if 'next' in sys.argv else 'score')    
 from dock_inst import *
 OUT = S.OUT; Q = S.Q; EDGE = np.geomspace(150, 6000, 19)
 STAYS = ('gaps_meet', 'grows')                                                                                       # these are heard because something that sounds already changes
-FALLS = ('rays_gone', 'stopped', 'dawn_drowned', 'gaps_seen', 'breath_held', 'eyes_covered', 'closed_in')                                       # these are heard by what is no longer there
+FALLS = ('rays_gone', 'stopped', 'dawn_drowned', 'gaps_seen', 'breath_held', 'eyes_covered', 'closed_in', 'wiped', 'tick_gone')                                       # these are heard by what is no longer there
 def dbv(x): return 20 * np.log10(np.sqrt((np.asarray(x, float) ** 2).mean()) + 1e-9)
 def band(x, a=None, b=None, k=4):
     s = signal.butter(k, [a, b] if a and b else (a or b), 'band' if a and b else 'high' if a else 'low', fs=SR, output='sos'); return S.by_parts(x.copy(), s)
@@ -55,9 +55,12 @@ def main():
     for nm, cue, sc, tr, k in (('K1', 'hello_hook', 1., 0, 3), ('Y4', 'hello_worker', 1., 12, 3), ('R10', 'hello_end', 1., 0, 2), ('D11', 'hello_ship', 1., 0, 3), ('D12', 'answers', 1., -24, 3)):
         if nm in S.HAVE: print('  %-4s' % nm, '   '.join('%.2f-%.2f s: %+3.0f c, %3.0f dB, %5.1f LUFS' % (a * sc, b * sc, *tone(y, Q(cue) + a * sc + .01, Q(cue) + b * sc, m + tr), lk(Q(cue) + a * sc, Q(cue) + b * sc)) for (a, b), m in list(zip(C.GREET, HELLO))[:k]), '| before it %.1f LUFS' % lk(Q(cue) - .5, Q(cue)))
     print('\nsilences, the loudest 20 ms, dB RMS:'); w = N(.02)
-    for a, b, o, i, nm in S.quiet(): s = y[int((a + o + .002) * SR):int((b - i - .002) * SR)]; print('  %-34s %-4s %.2f s: %.0f   (the .4 s before: %.0f LUFS; after: %.0f)' % (nm, C.shot_at(a)[0], b - a, max(dbv(s[k:k + w]) for k in range(0, max(1, len(s) - w), w)), lk(a - .4, a), lk(b, b + .4)))
+    for a, b, o, i, nm in S.quiet() + getattr(S, 'holes', list)(): s = y[int((a + o + .002) * SR):int((b - i - .002) * SR)]; print('  %-34s %-4s %.2f s: %.0f   (the .4 s before: %.0f LUFS; after: %.0f)' % (nm, C.shot_at(a)[0], b - a, max(dbv(s[k:k + w]) for k in range(0, max(1, len(s) - w), w)), lk(a - .4, a), lk(b, b + .4)))
+    print('\nthe blows: the .6 s before; the loudest .4 s; a second later; and the first two on a small speaker (over 220 Hz), LUFS')
+    for q, w_ in (('shot1', .3), ('runs_again', .5), ('break', .3), ('all_turn', .3), ('tug_bursts', .5), ('blast', .5), ('fire_comes', .3), ('jolt', .3), ('answers', .6)):
+        if C.CUES[q][0] in S.HAVE: T = Q(q); top = lambda c_: max(lk(T + u, T + u + .4, c_) for u in np.arange(0, w_, .02)); print('  %-10s %-4s %6.1f %6.1f %6.1f | %6.1f %6.1f' % (q, C.CUES[q][0], lk(T - .62, T - .02), top(cs), lk(T + 1.1, T + 1.5), lk(T - .62, T - .02, sk), top(sk)))
     # does it stop? The hum in every shot of the dock, and after
-    f0 = hz(38); dockband = band(y, 62, 84, 2); dn = [i for i in ('K1', 'K2', 'K3', 'K4', 'Y1', 'K5', 'Y4', 'R1', 'R2', 'K6', 'R3', 'R4', 'Y7', 'R5', 'R6', 'R7', 'R8', 'R9', 'R10', 'K7') if i in S.HAVE]; print('\nthe note of the dock and what sits on it (62-84 Hz), dB RMS, the quietest half second of each shot:', ', '.join('%s %.0f' % (i, min(dbv(dockband[int(t * SR):int((t + .5) * SR)]) for t in np.arange(S.on(i), max(S.on(i) + .01, (Q('blast') if i == 'Y7' else S.off(i)) - .5), .25))) for i in dn))
+    f0 = hz(38); dockband = band(y, 62, 84, 2); dn = [i for i in ('K1', 'K2', 'K3', 'K4', 'Y1', 'K5', 'Y4', 'R1', 'R2', 'K6', 'Y9', 'R3', 'R11', 'R4', 'R12', 'Y7', 'R13', 'R5', 'R6', 'R7', 'R8', 'R9', 'R10', 'K7', 'D12', 'D13', 'END') if i in S.HAVE]; print('\nthe note of the dock and what sits on it (62-84 Hz), dB RMS, the quietest half second of each shot:', ', '.join('%s %.0f' % (i, min(dbv(dockband[int(t * SR):int((t + .5) * SR)]) for t in np.arange(S.on(i), max(S.on(i) + .01, (Q('blast') if i == 'Y7' else S.off(i)) - .5), .25))) for i in dn))
     v = [(lk(t, t + .4), t) for t in np.arange(0, C.TOTAL - .4, .1)]; o = []
     for l, t in sorted(v)[::-1]:
         if all(abs(t - u) > 2.5 for _, u in o): o.append((l, t))

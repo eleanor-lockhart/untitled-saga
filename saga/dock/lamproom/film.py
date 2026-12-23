@@ -180,39 +180,92 @@ R8.on = 1
 # ------------------------------------------------------------------ R9: where is it?
 SIGN9, HALF9 = V(.30, 0., 1.56), .285
 CAM9 = Cam((.40, -6., 1.42), (.40, 0., 1.42), 36 * 6. / 2.80)
-def keeper9(t):
-    """afloat, small, her hand on the edge of the counter. The plate goes to the sign; then up to the hook, and rests there: she knows whose it is; and then round to him, and stays shut"""
-    a, b, c = cue('sign_shown'), cue('she_looks'), cue('she_turns'); bob = .012 * math.sin(t * 1.1); hk = float(track(t, (b, 0.), (b + .55, 1.), (c - .10, 1.), (c + .50, 0.)))
-    F = track(t, (a + .18, V(-1., -.34, -.04)), (a + .62, V(-1., .34, -.10)), (b, V(-1., .34, -.10)), (b + .38, V(-.74, .06, .62)), (c - .08, V(-.74, .06, .62)), (c + .42, V(-1., -.50, .02))); tilt = float(track(t, (a + .18, 3.), (a + .7, 0.), (b, 0.), (b + .45, -7.), (c - .1, -7.), (c + .5, 9.)))
-    r = rot((0, 1, 0), -34 + 7 * hk); B = turned(r @ V(-.93, -.36, 0), r @ V(0, 0, 1)); c0 = V(1.42, -.74, 1.20 + bob) + hk * V(-.030, .015, .022)
-    k = dict(lean=16, look=aimed(B, F, tilt), fold=.62, flare=.10, phase=.4 * t); P = D.keeper(**k); at = D.placed(P, B, c0); inv = lambda p: D.to_her(B, at, p); way = lambda v: B.T @ np.asarray(v, float); grip = V(1.13, -.93, .925); mine = D.joint(P, B, at, CHE) + V(-.18, -.16, -.06)
-    P = D.keeper(**k, handl=dict(at=inv(grip), f=way((-.93, -.2, -.25)), n=way((0, 0, -1)), shape=HN.RELAXED), handr=dict(at=inv(mine), f=way((-.3, -.8, .5)), n=way((.6, .2, .3)), shape=HN.FIST), polel=tuple(way((.5, -.6, .2))), poler=tuple(way((-.2, .3, -1.)))); return P, B, D.placed(P, B, c0)
 def scarf9(t, P, B, at):
     """its loose end, over her shoulder: its first third lies before the shoulder and not in it; the root stays in the wound scarf"""
     s = np.linspace(0, 1, 44); S = D.scarf(D.joint(P, B, at, HED) - B[:, 2] * .17 + B[:, 1] * .02 - B[:, 0] * .10, t, length=1.15, n=44, start=60, curl=(-70, 60), wave=(22, 1.1, .10), depth=(12, .9, .08), twist=(15, 100, .05)); return nearer(S, CAM9.eye, .15 * soft_(s / .16) * (1 - soft_((s - .25) / .35)))
-def swarm9():
-    def f():
-        g = np.random.default_rng(3); p = [(-.05, -2.1, 2.02), (.62, -.55, .88), (1.12, -2.3, 1.98), (-.72, -.40, 2.47), (1.72, -.35, 1.92), (.12, -1.9, .84), (.72, -.35, 2.12)]; v = [(.035, .0, -.015), (.02, .01, .02), (.022, .0, .008), (.01, .0, .0), (.012, .0, -.035), (.02, .0, .015), (-.022, 0, .006)]
-        return Swarm(p, v, [rot(g.normal(size=3), g.uniform(20, 150)) for _ in p], g.normal(size=(len(p), 3)) * .22, on=-1., begin=0., until=LEN['R9'] + .3, walls=[((0, -1, 0), .02)])
-    return once('swarm9', f)
 def wall_sign(G, cam, lamp, c, half, T9):
     """the light through the plate, on the wall y = 0. The far side of it is a little bigger, as it is further off"""
     w = np.nonzero(G.M == WALL); f = cam.f * cam.mm / 36; d = f + ((w[1] + .5) / G.w - .5)[:, None] * cam.r + ((G.h / 2 - w[0] - .5) / G.w)[:, None] * cam.u; s = -cam.eye[1] / d[:, 1]; x, z = cam.eye[0] + d[:, 0] * s, cam.eye[2] + d[:, 2] * s; k = 1 + .16 * (x - c[0]) / half; return w, sign.cut((x - c[0]) / half / k, (z - c[2]) / half / k, .15, .035), np.hypot(x - c[0], z - c[2])
-def R9(t, W, H):
-    t2 = two(t); a = cue('sign_shown'); cam = CAM9; G = room(W, H, cam, 'wide9').copy(); S = swarm9(); lamps, caps = [], []; show = 0. if t2 < a - .001 else 1.; raise_ = sm(a - .75, a - .04, t2)
-    aim = SIGN9 - V(-.13, -1.15, 1.33); yaw = -104.; Q0 = LD.lead((-.44, -1.12, 0.), yaw, nod=-3, turn=0); L_ = LD.lamp(Q0); w = (SIGN9 - L_) / np.linalg.norm(SIGN9 - L_); low = L_ + V(.02, -.20, -.34); c = lerp(low, L_ + w * .235, raise_); Q = LD.lead((-.44, -1.12, 0.), yaw, nod=-4, turn=0, hold=(c, lerp(V(.3, .5, .8), w, raise_))); caps += LD.put(G, cam, Q, LEAD, MAN)
+# Her own light gives her away. He asks with white rays; she answers, and does not mean to, with orange ones. It is K1's picture, small, from one slat
+LOWERS9 = 5.75                                                                                           # he needs no answer any more: the plate goes down, the sign goes out and the hook is dark, as R10 begins (None: the sign stays to the end)
+ON_HER, ON_HOOK = (-36., 19.), (0., -3.)                                                                  # his helmet (turn, nod): the whole cross, bowed to her; and in profile, level, to the hook. (In leader.py a nod above 0 looks DOWN)
+def still9(t):
+    """the clock of all that drifts: lamps, scarf, breath. It runs down as she looks up, stands while her light lies on the hook, and goes on when he turns his head"""
+    def f(): b, x = cue('she_looks'), cue('cross_turns'); g = np.linspace(0, LEN['R9'] + .5, 2801); v = np.array([1 - sm(b - .50, b, u) * (1 - sm(x, x + 1.2, u)) for u in g]); return g, np.r_[0., np.cumsum((v[1:] + v[:-1]) / 2 * np.diff(g))]
+    g, q = once('still9', f); return float(np.interp(t, g, q))
+def swarm9():
+    """the lamps of draft 1; but the one that hung at the top before the wall over the hook is now over her, further right: there the big shadow falls"""
+    def f():
+        g = np.random.default_rng(3); p = [(-.05, -2.1, 2.02), (.62, -.55, .88), (1.12, -2.3, 1.98), (-.72, -.40, 2.47), (1.72, -.35, 1.92), (.12, -1.9, .84), (1.16, -.35, 2.13)]; v = [(.035, .0, -.015), (.02, .01, .02), (.022, .0, .008), (.01, .0, .0), (.012, .0, -.035), (.02, .0, .015), (-.012, 0, .006)]
+        return Swarm(p, v, [rot(g.normal(size=3), g.uniform(20, 150)) for _ in p], g.normal(size=(len(p), 3)) * .22, on=-1., begin=0., until=LEN['R9'] + .3, walls=[((0, -1, 0), .02)])
+    return once('swarm9', f)
+def slat9(t):
+    """her one slat, frame by frame -> (how far it is open, how much of its fan of light is left). Two frames half open (the round is there, in ruled lines), twelve open; then it closes in four steps, and each takes a ray from either side, so that the hook is the last thing she lights"""
+    n = math.floor((t - cue('she_looks')) * 24 + 1e-6); return (0., 1.) if not 0 <= n < 18 else (.75, 1.) if n < 2 else (1., 1.) if n < 14 else (1., (.7, .5, .3, .1)[n - 14])
+def keeper9(t, v=0.):
+    """afloat, small, her hand on the edge of the counter. The plate goes to the sign; then up to the hook, and there her light falls out of her; and then round to him, and it is shut"""
+    a, b, c = cue('sign_shown'), cue('she_looks'), cue('she_turns'); u = still9(t); bob = .012 * math.sin(u * 1.1); hk = float(track(t, (b - .50, 0.), (b, 1.), (c - .10, 1.), (c + .50, 0.)))
+    F = track(t, (a + .18, V(-1., -.34, -.04)), (a + .62, V(-1., .34, -.10)), (b - .42, V(-1., .34, -.10)), (b, V(-.80, -.14, .58)), (c - .08, V(-.80, -.14, .58)), (c + .42, V(-1., -.50, .02))); tilt = float(track(t, (a + .18, 3.), (a + .7, 0.), (b - .42, 0.), (b, -7.), (c - .1, -7.), (c + .5, 9.)))
+    r = rot((0, 1, 0), -34 + 7 * hk); B = turned(r @ V(-.93, -.36, 0), r @ V(0, 0, 1)); c0 = V(1.42, -.74, 1.20 + bob) + hk * V(-.030, .015, .022)
+    k = dict(lean=16, look=aimed(B, F, tilt), fold=.62, flare=.10, phase=.4 * u, open=float(v > 0)); P = D.keeper(**k); at = D.placed(P, B, c0); inv = lambda p: D.to_her(B, at, p); way = lambda v: B.T @ np.asarray(v, float); grip = V(1.13, -.93, .925); mine = D.joint(P, B, at, CHE) + V(-.18, -.16, -.06)
+    P = D.keeper(**k, handl=dict(at=inv(grip), f=way((-.93, -.2, -.25)), n=way((0, 0, -1)), shape=HN.RELAXED), handr=dict(at=inv(mine), f=way((-.3, -.8, .5)), n=way((.6, .2, .3)), shape=HN.FIST), polel=tuple(way((.5, -.6, .2))), poler=tuple(way((-.2, .3, -1.)))); return P, B, D.placed(P, B, c0)
+SWING9, M9, C9, O9, R9_ = math.radians(24), 1.61, V(.650, 0., 1.885), V(.622, 0., 1.890), .270             # how the hook hangs; how many times bigger its shadow is; where on the wall its middle falls (all of it in the picture, its bend over the corner of the sign); the round of light about it, a little further from the hook itself, and half its width
+def her_light(swing):
+    """where a light has to stand to throw the middle of the hook on C9, so many times bigger. (It is her mouth's light; that it stands a little lower than her mouth nobody can see)"""
+    B = np.array(hook_caps(swing))[:-1]; h = (B[:, :3].min(0) + B[:, 3:6].max(0)) / 2; return (M9 * h - C9) / (M9 - 1)
+def aim9(cam, m):
+    """her fan of light as it lies in the picture: from where on the wall (as we see it), which way, how far, and half its angle"""
+    e = cam.eye; q = e + (m - e) * e[1] / (e[1] - m[1]); v = O9 - q; d = math.hypot(v[0], v[2]); return q, math.atan2(v[2], v[0]), d, math.asin(min(R9_ / d, .99)) * .95
+def fan9(cam, m, W, H, left):
+    """where her light still falls when only this share of the fan is left: a wedge about its middle ray; and her chin and her hand, behind it"""
+    q, w, _, half = aim9(cam, m); u, v = (np.arange(W) + .5) / W - .5, (H / 2 - np.arange(H) - .5) / W; d = (cam.f * cam.mm / 36)[None, None] + u[None, :, None] * cam.r + v[:, None, None] * cam.u; x = cam.eye + d * (-cam.eye[1] / d[..., 1])[..., None] - q; c, s = math.cos(w), math.sin(w); on, off = x[..., 0] * c + x[..., 2] * s, np.abs(x[..., 2] * c - x[..., 0] * s)
+    return (on < 0) | (off < on * math.tan(half * left) + .006 * left + .0035)
+def her_rays(cam, m, l, caps, left=1., n=11):
+    """ruled lines from her slat to the far edge of the pool, as in K1: one that meets the hook ends there, and none is drawn over the hook's shadow"""
+    e = cam.eye; wall = lambda x: e + (x - e) * e[1] / (e[1] - x[1]); q, w, D_, half = aim9(cam, m); r = R9_; L = []; B = np.array(caps, float); wide = V(-math.sin(w), 0, math.cos(w)) * .006
+    for k in range(n):
+        g = 2 * k / (n - 1) - 1
+        if abs(g) > left + 1e-6: continue
+        an = half * g; s = D_ * math.cos(an) + math.sqrt(max(r * r - (D_ * math.sin(an)) ** 2, 0.)); f = m + wide * g; p = V(q[0] + s * math.cos(w + an), -.004, q[2] + s * math.sin(w + an)); a = None; S = np.linspace(0, 1, 161)
+        for i, x in enumerate(S):
+            y = f + (p - f) * x; g_ = wall(y) - SIGN9; stop = x > 0 and (shaded(*e, *wall(y), B[:-1], .002) or (g_[0] < HALF9 * .985 and abs(g_[2]) < HALF9 * 1.02)); hid = stop or i == len(S) - 1 or shaded(*l, *wall(y), B, .011)      # stop: here the ray meets the hook, as we see it, or comes to the edge of the white sign: there his light is
+            if hid and a is not None: L.append((f + (p - f) * a, y, 3.4 - 2.2 * a, 3.4 - 2.2 * x)); a = None
+            elif not hid and a is None: a = x
+            if stop: break
+    return L
+def one_slat(G, cam, P, B, at, z0=.006, half=.0085):
+    """for finish(paint=): her whole mouth is lit; all of it but one slat goes black"""
+    def f(T, K):
+        s = (G.M == KEEP + KP.MLIT) | (G.M == KEEP + KP.MCORE)
+        if not s.any(): return
+        j, i = np.nonzero(s); q = cam.f * cam.mm / 36; d = q + ((i + .5) / G.w - .5)[:, None] * cam.r + ((G.h / 2 - j - .5) / G.w)[:, None] * cam.u; d /= np.linalg.norm(d, axis=1, keepdims=True); x = (cam.eye + d * G.Z[j, i][:, None] - at) @ B / D.SIZE - P[HED:HED + 3]; z = x @ P[HU:HU + 3] - PZ + .046; k = np.abs(z - z0) > half; T[j[k], i[k]] = 0.; K[j[k], i[k]] = 0
+    return f
+def draw9(t, W, H, v, left=1.):
+    """the drawing: her slat open by v, and this much of her fan of light left"""
+    t2 = two(t); u, u2 = still9(t), still9(t2); a, x = cue('sign_shown'), cue('cross_turns'); cam = CAM9; G = room(W, H, cam, 'wide9').copy(); S = swarm9(); lamps, caps = [], []; z = LOWERS9 or 99.; show = 1. if a - .001 <= t2 < z - .001 else 0.; raise_ = sm(a - .75, a - .04, t2) * (1 - sm(z - .06, z + .62, t2)); he = sm(x - .01, x + .95, t2)
+    yaw = -104.; Q0 = LD.lead((-.44, -1.12, 0.), yaw, nod=-3, turn=0); L_ = LD.lamp(Q0); w = (SIGN9 - L_) / np.linalg.norm(SIGN9 - L_); low = L_ + V(.02, -.20, -.34); c = lerp(low, L_ + w * .235, raise_); Q = LD.lead((-.44, -1.12, 0.), yaw, turn=mix(ON_HER[0], ON_HOOK[0], he), nod=mix(ON_HER[1], ON_HOOK[1], he), hold=(c, lerp(V(.3, .5, .8), w, raise_))); caps += LD.put(G, cam, Q, LEAD, MAN)
     for k in range(S.n):
-        p, B = S(k, t); D.put_lamp(G, cam, p, B, LI, LAMPS + k); lamps += lit(p, B, k, power=.80, reach=.26, wall=.16, far=.8); lamps.append(lantern(p, .34, E_, -1., .5, LAMPS + k, only=KPR, wrap=.1)); lamps.append(lantern(p, .30, E_, -1., .5, LAMPS + k, only=MAN, wrap=.1))
-    put_hook(G, cam, math.radians(24) + .02 * math.sin(t * .8)); P, B, at = keeper9(t2); caps += D.put(G, cam, P, B, at, KEEP, KPR); caps += D.put_scarf(G, cam, scarf9(t2, P, B, at), KEEP, KPR)
-    ws, s, dist = wall_sign(G, cam, L_, SIGN9, HALF9, None); rays = []
+        p, B = S(k, u); D.put_lamp(G, cam, p, B, LI, LAMPS + k); lamps += lit(p, B, k, power=.80, reach=.26, wall=.16, far=.8); lamps.append(lantern(p, .34, E_, -1., .5, LAMPS + k, only=KPR, wrap=.1)); lamps.append(lantern(p, .30, E_, -1., .5, LAMPS + k, only=MAN, wrap=.1))
+    put_hook(G, cam, SWING9); P, B, at = keeper9(t2, v); caps += D.put(G, cam, P, B, at, KEEP, KPR); caps += D.put_scarf(G, cam, scarf9(u2, P, B, at), KEEP, KPR)
+    ws, s, dist = wall_sign(G, cam, L_, SIGN9, HALF9, None); rays = []; hc = hook_caps(SWING9); mine = ()
     if show:
         k = s > .5; G.M[ws[0][k], ws[1][k]] = SIGNM; e = L_ + w * .245; r = w * 0 + V(1, 0, 0); r = r - w * (r @ w); r /= np.linalg.norm(r); u_ = np.cross(r, w)
-        for x, y in ((-1, 1), (1, 1), (1, -1), (-1, -1), (0, 1), (1, 0), (0, -1), (-1, 0)): X = .85 * x / (1 - .136 * x); rays.append((e + (r * x + u_ * y) * LD.PL * .85, SIGN9 + V(X, 0, .85 * y * (1 + .16 * X)) * HALF9 + V(0, -.004, 0), 1.5, 2.2))    # from the corners of his plate to the corners of the sign
+        for X_, y in ((-1, 1), (1, 1), (1, -1), (-1, -1), (0, 1), (1, 0), (0, -1), (-1, 0)): X = .85 * X_ / (1 - .136 * X_); rays.append((e + (r * X_ + u_ * y) * LD.PL * .85, SIGN9 + V(X, 0, .85 * y * (1 + .16 * X)) * HALF9 + V(0, -.004, 0), 1.5, 2.2))    # from the corners of his plate to the corners of the sign
+    white = 1 - .45 * v
+    lamps += [lantern(L_, .8, 0, -1., .30, MAN, only=MAN, wrap=.05), lantern(L_ + V(-.1, -1.6, .9), .55, 0, -1., 1.6, only=MAN, wrap=.0), lantern((.55, -.45, 1.5), 1.0 * show, 0, -1., .75, only=KPR, wrap=.1), lantern((.44, -.20, 1.61), 3.2 * show * white, 0, -2., .45, only=-5, wrap=-.05), lantern((.40, -1.2, 1.75), .62 * show * white, 0, -2., 2.0, only=-5, wrap=.55), lantern((.75, -2.8, 2.1), .60, 0, -1., 2.2, only=KPR, wrap=.1)]
+    if v > 0:
+        m = D.mouth(P, B, at); l = her_light(SWING9); mine = her_rays(cam, m[0] + m[1] * .02, l, hc, left) if v > .9 else ()
+        lamps += [pool(l, .42 * v, O9, R9_, holder=KPR), lantern(m[0] + m[1] * .055 - m[2] * .075, .7 * v, E_, -1., .11, KPR, only=KPR, wrap=.1), lantern(BOW + V(.24, -.28, -.08), 1.5 * v, E_, -2., .5, only=-5, wrap=-.12)]
+        if v > .7: j, i = np.nonzero(G.M == SIGNM); d = cam.f * cam.mm / 36 + ((i + .5) / G.w - .5)[:, None] * cam.r + ((G.h / 2 - j - .5) / G.w)[:, None] * cam.u; k = thrown(cam.eye - d * (cam.eye[1] / d[:, 1])[:, None], l, np.array(hc, float), .02, np.ones(len(j))) < .5; G.M[j[k], i[k]] = WALL    # on the white sign it is as black as beside it
     def over(L):
         if not show: return
         m = G.M[::2, ::2]; j, i, p = points(G, cam, (m == SIGNM)); q = np.hypot(p[:, 0] - SIGN9[0] + .06, p[:, 2] - SIGN9[2] + .05); L[j, i] = 0; L[j, i, 0] = (.98 - .85 * (q / .40) ** 2).astype(np.float32); j, i, p = points(G, cam, (m == WALL) | (m == IRON_)); q = np.hypot(p[:, 0] - SIGN9[0], p[:, 2] - SIGN9[2]); L[j, i, 0] += (.26 * np.exp(-(np.maximum(q - .26, 0) / .30) ** 1.4)).astype(np.float32)
-    lamps += [lantern(L_, .8, 0, -1., .30, MAN, only=MAN, wrap=.05), lantern(L_ + V(-.1, -1.6, .9), .55, 0, -1., 1.6, only=MAN, wrap=.0), lantern((.55, -.45, 1.5), 1.0 * show, 0, -1., .75, only=KPR, wrap=.1), lantern((.44, -.20, 1.61), 3.2 * show, 0, -2., .45, only=-5, wrap=-.05), lantern((.40, -1.2, 1.75), .62 * show, 0, -2., 2.0, only=-5, wrap=.55), lantern((.75, -2.8, 2.1), .60, 0, -1., 2.2, only=KPR, wrap=.1)]
-    return finish(G, cam, lamps, caps + hook_caps(math.radians(24)), .13, 1.3, tongue(0.), shoulder=False, over=over, rays=rays, ray=10, ramps={**HOOK_, LHOOK: ([0, 1, 8, 9, 10, 10] if show else [0, 0, 1, 2], [0, 0, 1, 2], [0, 1, 8, 15]), SIGNM: ([2, 8, 9, 10, 10],) * 3})
+        if v > 0: j, i, p = points(G, cam, (m == WALL) | (m == IRON_) | (m == SIGNM)); g = sms(R9_ * 1.12, R9_ * .80, np.hypot(p[:, 0] - O9[0], p[:, 2] - O9[2])); s_ = g > 0; j, i = j[s_], i[s_]; un = thrown(p[s_], her_light(SWING9), np.array(hc, float), .02, np.ones(len(j))); L[j, i] *= (1 - min(v * 1.4, 1.) * .9 * g[s_] * (1 - un))[:, None].astype(np.float32)
+    return finish(G, cam, lamps, caps + hc, .13, 1.3, tongue(v), shoulder=False, over=over, rays=rays, ray=10, paint=one_slat(G, cam, P, B, at, half=.0085 * max(left, .4)) if v > 0 else None, after=(lambda im, Z: rule(im, Z, cam, mine, 14)) if len(mine) else None, ramps={**HOOK_, LHOOK: ([0, 1, 8, 9, 10, 10] if show else [0, 0, 1, 2], [0, 1, 2, 14, 14] if v > 0 else [0, 0, 1, 2], [0, 1, 8, 15]), SIGNM: ([2, 8, 9, 10, 10],) * 3})
+def R9(t, W, H):
+    v, left = slat9(t)
+    if left == 1: return draw9(t, W, H, v)
+    m = D.mouth(*keeper9(two(t), v)); return np.where(fan9(CAM9, m[0] + m[1] * .02, W, H, left)[..., None], draw9(t, W, H, v, left), draw9(t, W, H, 0.))
 R9.on = 1
 
 # ------------------------------------------------------------------ R10: short, short

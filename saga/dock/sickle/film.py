@@ -1,4 +1,4 @@
-"""D7 to D12: the old ship. uv run python saga/kit/make.py saga/dock strip D7      (through out/dock/slot)"""
+"""D7 to D13: the old ship. uv run python saga/kit/make.py saga/dock strip D7      (through out/dock/slot)"""
 import crimson
 import sys, math, functools, pathlib
 import numpy as np, cv2, burin, clock, sickle, stage
@@ -7,6 +7,7 @@ from burin import Cam, LIN
 from stage import *
 from along import D8
 from within import D9, D10, D11
+from oldhook import D13
 cue = clock.CUES
 def C(name): return clock.CUES[name][1]
 def V3(*a): return np.array(a, float)

@@ -84,6 +84,29 @@ def laced(p, q, d, at, h):
         t = math.hypot(r2, d0 - .030 + .045 * (2 * l - 1) ** 2) - .040; r2 = math.hypot(abs(e) - hx, q - k * g - (hy if e > 0 else -hy)); d = max(d, min(.062 - r2, d + .2)); t = min(t, math.hypot(r2, d0 + .02) - .052)
         if t < d: d = t; c = True
     return d, c
+XG, XH, XR = .36, .27, .025                                                                 # for S[38] = 1: from hole to hole along the crack, from the crack to a hole, half as thick as the cord
+@njit(fastmath=True, cache=True)
+def _lie(l): u = clamp(min(l, 1 - l) / .17, 0., 1.); return XR * .85 - .15 * (1 - u) ** 2                 # how high the cord lies over the stone: at both ends it goes down into its hole
+@njit(fastmath=True, cache=True)
+def _sill(e): return .040 * ss(-.11, .11, e)                                                # the right edge of the crack stands 4 cm lower. The stone does that at once, the cord on its way over (at once, it had a black cut in the middle of every crossing)
+@njit(fastmath=True, cache=True)
+def _cords(e, q, d0, h):
+    """the nearest cord, crossed over the crack from hole to hole like a boot's -> distance, how far along it (metres), which way round it one is, distance to the middle of the nearest hole"""
+    k0 = math.floor(q / XG); t = 9.; al = an = 0.; L = math.sqrt(4 * XH * XH + XG * XG); top = math.floor((h - .7) / XG)
+    for k in range(k0 - 1, k0 + 2):
+        if k < 2 or k >= top: continue
+        for sg in (-1., 1.):
+            ux, uy = 2 * XH * sg, XG; px, py = e + XH * sg, q - k * XG; l = clamp((px * ux + py * uy) / (L * L), 0., 1.); a, b = px - ux * l, py - uy * l; c = _lie(l) + (1.75 * XR * math.exp(-((l - .5) / .12) ** 2) if sg > 0 else 0.); f = math.hypot(math.hypot(a, b), d0 - c) - XR
+            if f < t: t = f; al = l * L; an = math.atan2(d0 - c, (a * uy - b * ux) / L)
+    k = clamp(math.floor(q / XG + .5), 2., top); return t, al, an, math.hypot(abs(e) - XH, q - k * XG)
+@njit(fastmath=True, cache=True)
+def laced_x(p, q, d, at, h):
+    """the same stone, mended so that one sees how (S[38] = 1, for D8): a crack with two edges and the dark between them, holes with worn rims on both sides of it, and a cord that goes in and out of them. -> distance, is it the cord"""
+    e = p - at - rift(q); dc = d + _sill(e)
+    if abs(e) > .9: return d, False
+    if e > 0: d = d + .040
+    d0 = d; w = .052 + .020 * tri(q * 2.1) + .010 * tri(q * 5.3 + .3) + .55 * max(d0 + .030, 0.); d = max(d, min(w - abs(e), d + .60)); t, al, an, r = _cords(e, q, dc, h); d = max(d, min(.054 + .75 * max(d0 + .034, 0.) - r, d0 + .30)); t *= .8
+    return (t, True) if t < d else (d, False)
 @njit(fastmath=True, cache=True)
 def field(x, y, z, Q):
     S, G, T, RR, TE, NB = Q; bx = max(abs(x) - S[4], 0.); by = max(abs(y - S[8]) - S[5], 0.); bz = max(abs(z) - S[7], 0.); far = ln(bx, by, bz)
@@ -134,7 +157,8 @@ def field(x, y, z, Q):
             if t[10] > 0:
                 far_ = e > .6; e = e + .25 if far_ else tooth(p, q, ww, t); mt = TOOTH + int(t[27])
                 if int(t[27]) == LACED and not far_ and S[37] > 0:
-                    e, c_ = laced(p, q, e, LACED_AT, h)
+                    if S[38] > 0: e, c_ = laced_x(p, q, e, LACED_AT, h)
+                    else: e, c_ = laced(p, q, e, LACED_AT, h)
                     if c_: mt = LACE
                 if e < d: d = e; m = mt
             elif q < 1. and t[26] >= 0: d = max(d, min(min(hw - .1 - abs(p), 1.3 + q), .62 - abs(ww)))              # its empty socket
@@ -159,7 +183,16 @@ def skin(x, y, z, nx, ny, nz, m, Q):
             if q < .35: keep *= .35 + .65 * ss(-.3, .35, q)
             return ph, keep, m
         return q * 15., keep, m
-    if m == LACE: return (x + z) * 70., 1., m
+    if m == LACE:
+        if S[38] > 0:                                                                   # twisted, like any cord
+            i = int(clamp((s + EXT) / DS, 0., NB.shape[0] - 1.))
+            for j in range(3):
+                k = NB[i, j]
+                if k < 0: break
+                t = TE[k]
+                if t[10] <= 0 or int(t[27]) != LACED: continue
+                dx, dz = x - t[0], z - t[1]; p, q = dx * t[2] + dz * t[3], dx * t[4] + dz * t[5]; e = p - LACED_AT - rift(q); d0 = tooth(p, q, y - t[6], t); f, al, an, r = _cords(e, q, d0 + _sill(e), t[8]); return (al + 1.1 * XR * an) * 160., 1., m
+        return (x + z) * 70., 1., m
     if m == CORD: e = s - crack(math.atan2(w / b, v / a), S); return (e + math.atan2(w / b, v / a) * a * .8) * 26., 1., m
     if m == TANG:
         if S[34] > 0 and s < .4: return math.atan2(v, s + S[33]) * 60. if abs(ny) > .6 else w * 30., 1., m
@@ -238,7 +271,7 @@ def build(V):
         TE.append(t); info.append(dict(i=i, k=None if i in gone else tn, s=s, w=w, h=hb, own=np.array([t[0], t[6], t[1]]), up=np.array([t[4], 0., t[5]]), side=np.array([t[2], 0., t[3]]))); tn += i not in gone
     TE = np.array(TE); ce = np.array([q['s'] for q in info]); sT = np.arange(len(T)) * DS - EXT; NB = np.argsort(np.abs(sT[:, None] - ce[None]) - np.array([q['w'] / 2 for q in info])[None], axis=1)[:, :3].astype(np.int64); D = np.abs(sT[:, None] - ce[None]); NB[np.take_along_axis(D, NB, 1) > 16.] = -1
     S = np.zeros(40); S[0:3] = -half[0], -half[1], GH; S[4] = box[0]; S[5] = b.max() + np.abs(wp).max() + .8; S[7] = box[1]; S[8] = 0.; S[9] = V['tang']; S[10] = L - V.get('snap', 0.); S[12] = V.get('narrow', .40); S[13] = V.get('ridge', -.12); H = V['hood']; S[14:20] = H['s'], H['l'], H['h'], H['w'], H['slit'], H['open']
-    M = V['mend']; S[20:22] = M['s'], M['zig']; S[22:24] = V['tip']; S[24:27] = V['tangsize']; S[27:32] = M['step'], M['n'], M['long'], M['slant'], M['thick']; S[32] = L * .62; S[37] = V.get('laced', 0.); S[33:37] = V.get('ring', (0, 0, 0, 0))
+    M = V['mend']; S[20:22] = M['s'], M['zig']; S[22:24] = V['tip']; S[24:27] = V['tangsize']; S[27:32] = M['step'], M['n'], M['long'], M['slant'], M['thick']; S[32] = L * .62; S[37] = V.get('laced', 0.); S[38] = V.get('crossed', 0.); S[33:37] = V.get('ring', (0, 0, 0, 0))
     if S[34] > 0: h = np.array([X[0] - c[0] * S[33], Z[0] - s_[0] * S[33]]); S[4] = max(S[4], np.abs(h[0]) + S[34] + S[35] + 1.); S[7] = max(S[7], np.abs(h[1]) + S[34] + S[35] + 1.)
     q = lambda s, v: np.array([np.interp(s, u, X) - np.interp(s, u, s_) * v, np.interp(s, u, wp), np.interp(s, u, Z) + np.interp(s, u, c) * v])
     return (S, G, T, RR, TE, NB), dict(teeth=[t for t in info if t['k'] is not None], gaps=[t for t in info if t['k'] is None], u=u, a=a, b=b, X=X, Z=Z, th=th, q=q, L=L, S=S, hood=H, mend=M, box=box)
@@ -270,7 +303,11 @@ HALL = (_turn(), np.array(HALL_AT, float))                                      
 def world(p): return HALL[1] + np.asarray(p, float) @ HALL[0]
 @functools.lru_cache(None)
 def _ship(k): return build(VARIANTS[k])
-def ship(k=None): return _ship(k or SHIP)[0]
+def ship(k=None, crossed=0.):
+    """crossed 1: the laced stone is mended with a crossed cord that goes in and out of its holes (D8, close); 0: as everybody sees it from further off"""
+    Q = _ship(k or SHIP)[0]
+    if crossed: S = Q[0].copy(); S[38] = crossed; Q = (S, *Q[1:])
+    return Q
 def facts(k=None): return _ship(k or SHIP)[1]
 def edge(n=200, tips=False, hall=True, a=None, b=None):
     """points along its inner edge, from the hood to the broken tip (a, b: other places, metres along it)"""

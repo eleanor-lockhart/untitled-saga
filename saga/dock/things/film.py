@@ -19,51 +19,62 @@ def turning(t, rest=.85, go=.75):
     u = t / (rest + go); n = math.floor(u); return math.pi * (n + sm(rest / (rest + go), 1., u - n))
 def wanted(img, t, w, h, a=1., x=SIGN[0], y=SIGN[1], r=SIGN[2]): return sign.draw(img, x * w, y * h, r * w * .5, 13, 10, yaw=turning(t), a=a)
 START = .118                                                                             # the head of a row
+UPW = math.pi / 2; HELD = A_((0, -.036, .0660))                                        # her darts point away from her; and where she holds one: by its fin
 SLOT = 1                                                                                 # hers to fill
 BIG = dict(right=True, scale=1.34, thick=1.14)                                           # her hand
 SIDE = {k: v.copy() for k, v in HD.FLAT.items()}; SIDE['spread'] = A_((1.5, 0, -1.2, -2.5)); SIDE['curl'] = A_(((9, 8, 6), (9, 8, 6), (9, 8, 6), (10, 9, 7)), float); SIDE['thumb'] = A_((60, -6, 44, -4, -10), float)      # fingers together, the thumb by itself
 def laid(y, z=.040, x=-.112, up=0., shape=None, n=(0, -.66, -.75)):
     """her whole forearm, laid across the table like a ruler: the hand on its edge, thumb up, leaning a little over what it pushes, so that one sees its back, the four fingers and the thumb; the elbow at the right, and her bare arm going out of the picture. y: where; up: 0 lying, 1 lifted off"""
     e = A_((x + .420 + .05 * up, y - .020 - .07 * up, z + .012 + .06 * up)); at = A_((x + .05 * up, y, z + .16 * up)); return HD.pose(at=at, f=unit((-1, .03, -.05 - .25 * up)), n=n, shape=shape or SIDE, fore=e - at, forelen=np.linalg.norm(e - at) / BIG['scale'], **BIG), (e, e + A_((.26, -.44, .13)), .050)
+def missing(img, x, y, w, h, a=.0345, b=.0320, l=.50, wd=.0100):
+    """four white corners on the glass round an empty place, as round the wanted one"""
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            for p in (((a, b), (a * (1 - l), b), (a * (1 - l), b - wd), (a, b - wd)), ((a, b), (a, b * (1 - l)), (a - wd, b * (1 - l)), (a - wd, b))): cv2.fillPoly(img, [np.round(A_([TB.proj(ABOVE, (x + sx * u, y + sy * v, .001), w, h) for u, v in p]) * 16).astype(np.int32)], tuple(map(float, burin.LIN[10])), cv2.LINE_8, 4)
 def B3(t, W, H):
     t = two(t); pw, sd = cue('pawn'), cue('sends'); u = t - sd; push = .092 * ease_out(u / .24, 1.6) if u > 0 else 0.
     run = lambda k: START + push + max(u - .16, 0.) * .345
     pcs = []; lines = []
     for k, x in enumerate(TB.LANES):
         if k == SLOT and t < pw: continue
-        y = run(k); pcs.append((TB.PAWN, x, y, 0, 0, 1.22))
+        y = run(k); pcs.append((TB.DART, x, y, 0, UPW, 1.))
         if u > 0: lines.append((x, START, y - .012, 10, 5.))
+    gx, gy = TB.box_at(*TB.GAP)[:2]; g0 = sd + .16 + (gy - .222 - START - .092) / .345                                             # just before their light comes to the place where nothing stands
     S = np.full((TB.NX, TB.NY), .86); Y = TB.Y0 + np.arange(TB.NY) * TB.DY
     if u > 0:
-        for k in range(TB.NL): d = run(k) - Y; S[2 * k] = S[2 * k + 1] = np.where(d > .035, .30, np.where(d > -.030, 1.6, .86))
+        for k in range(TB.NL): d = run(k) - Y; S[2 * k] = S[2 * k + 1] = np.where(d > -.034, .26, np.where(d > -.102, 1.6, np.where(d > -.170, 1.2, .86)))      # their lamps light what is before them; where they have been it is dark
+        if t >= g0: near = ((A_([TB.col(i) for i in range(TB.NX)])[:, None] - gx) / .10) ** 2 + ((Y - gy) / .08) ** 2 < 1; S[near & (S < 1.5)] = .26      # round the empty place it goes dark first: the bracket is the last thing that is lit
     hands = []; arm = None; x0 = TB.LANES[SLOT]
     if t < 2.35:                                                                         # she sets the last one down
         a = sm(-.1, 1.15, t); b = sm(1.25, pw, t); out = sm(pw + .16, pw + .72, t); open_ = sm(pw + .06, pw + .26, t)
-        tip = lerp((x0 + .16, -.20, .16), (x0, START, .085), a); tip = lerp(tip, (x0, START, .033), b); tip = lerp(tip, (x0 + .20, -.36, .15), out); f = unit((-.30, .62, -.72)); n = unit((-.62, -.50, -.60)); sh = HD.blend(HD.PINCH, HD.RELAXED, .8 * open_)
+        tip = lerp((x0 + .16, -.20, .17), (x0, START - .028, .112), a); tip = lerp(tip, A_((x0, START, 0)) + HELD, b); tip = lerp(tip, (x0 + .20, -.36, .15), out); f = unit((-.30, .62, -.72)); n = unit((-.62, -.50, -.60)); sh = HD.blend(HD.PINCH, HD.RELAXED, .8 * open_)
         k = dict(f=f, n=n, shape=sh, fore=(.42, -.86, .30), forelen=.60, **BIG); P = HD.pose(at=(0, 0, 0), **k); g = (HD.where(P, 4, 'pad') + HD.where(P, 1, 'pad')) * .5; hands.append(HD.pose(at=tip - g, **k))
-        if t < pw: pcs.append((TB.PAWN, *(tip - (0, 0, .033)), 0, 1.22))
+        if t < pw: q = .80 * (1 - sm(1.18, pw - .04, t)); pcs.append((TB.DART, *(tip - rot(HELD, (0, 0, 1), q)), UPW + q, 1.))      # she brings it turned to the left, so that its nose is seen beside her fingers, and turns it into line as she sets it down
     if t > 2.3: a = sm(2.35, 3.05, t); h, arm = laid(START - .062 + push - .12 * (1 - a) - .012 * sm(sd + .5, sd + 1.3, t), x=-.112 + .25 * (1 - a), up=1 - a); hands.append(h)
-    return TB.shot(ABOVE, W, H, pcs, hands, KEYS, S, None, lines, over=lambda img, Z, M, w, h: wanted(img, t, w, h), arm=arm)
+    def over(img, Z, M, w, h):
+        if 0 <= t - g0 < 8 / 24: k = (2.1, 1.5, 1.25, 1.25)[min(int((t - g0) * 12 + .01), 3)]; missing(img, gx, gy, w, h, .040 * k, .035 * k)      # the four corners close on it
+        return wanted(img, t + .55, w, h)                                                # (it faces us when she sends them, and while the empty place is marked: this one, and it is not there)
+    return TB.shot(ABOVE, W, H, pcs, hands, KEYS, S, None, lines, over=over, arm=arm, pale=.30)
 def B5(t, W, H):
-    t = two(t); q, fi = cue('rows_dark'), cue('fist'); Y = np.arange(TB.NY); n = (t - q) / (1.75 - q) * (TB.NY + 1); S = np.full((TB.NX, TB.NY), .86); S[:, Y < n] = 0.; S[:, (Y >= n) & (Y < n + 1)] = .45
-    e = TB.Y0 + (TB.NY - .15) * TB.DY; pcs = [(TB.PAWN, x, e, 0, 0, 1.22) for x in TB.LANES]; c = sm(fi, fi + .30, t); sh = HD.blend(HD.FLAT, HD.FIST, c)
+    t = two(t); q, fi = cue('rows_dark'), cue('fist'); Y = np.arange(TB.NY); n = (t - q) / (1.50 - q) * (TB.NY + 1); S = np.full((TB.NX, TB.NY), .86); S[:, Y < n] = 0.; S[:, (Y >= n) & (Y < n + 1)] = .45
+    e = TB.Y0 + (TB.NY - .15) * TB.DY; pcs = [(TB.DART, x, e, 0, UPW, 1.) for x in TB.LANES]; c = sm(fi, fi + .30, t); sh = HD.blend(HD.FLAT, HD.FIST, c)
     at = A_((-.165, .215, .032 + .022 * c)); h = HD.pose(at=at, f=unit((-.16, .98, .04 * c)), n=unit(lerp((0, 0, -1), (-.92, 0, -.42), c)), shape=sh, fore=(.30, -.95, .08), forelen=.70, press=None if c > .02 else .0205, **BIG); red = turning(t); face = abs(math.cos(red))
-    L = KEYS + [light(1, (-.47, .56, .16), 1.1 * (.35 + .65 * face) * sm(q, 1.7, t), 13, .34, near=1e9)]
-    gone = sm(1.45, 1.8, t); pcs = pcs if gone < 1 else []
+    L = KEYS + [light(1, (-.47, .56, .16), 1.1 * (.35 + .65 * face) * sm(q, 1.45, t), 13, .34, near=1e9)]
+    gone = sm(1.22, 1.55, t); pcs = pcs if gone < .93 else []
     def tone(M, T, K, X, Y): b = M == TB.PIECE; T[b] *= 1 - gone
     return TB.shot(ABOVE, W, H, pcs, [h], L, S, None, [(x, START, e - .012, 10 if n < 3 else 8 if n < 9 else 1, 5.) for x in TB.LANES] if n < TB.NY else (), tone=tone, over=lambda img, Z, M, w, h_: wanted(img, t, w, h_))
 # ------------------------------------------------------------------ B6: the same table, from low down
 LOW = Cam((-.80, -.50, .56), (.06, .70, .035), 31)
 STN = A_((.21, 1.16, .165))                                                              # where the station turns on the table
 def B6(t, W, H):
-    """heavy pieces, and slowly: the row goes the length of the table as one row, and closes round the small thing with three arms"""
-    t = two(t); g, c = cue('domes_go'), cue('closed_in'); a = sm(.50, 1.35, t); u = keys(t, (g, 0.), (g + .45, .10), (c - .35, .90), (c, 1.)) if t > g else 0.; pcs = []; N = 9
-    for i in range(N):                                                                   # five domes, four crosses between them
-        s = (i - 4) / 4; p0 = A_((-.32 + .62 * (s * .5 + .5), .155, 0)); an = math.radians(-92 + 138 * s); p1 = STN * (1, 1, 0) + .205 * A_((math.cos(an), math.sin(an), 0)); m = STN * (1, 1, 0) + (.36 * s - .05, -.40, 0); p = p0 * (1 - u) ** 2 + 2 * u * (1 - u) * m + p1 * u ** 2
-        pcs.append((TB.CROSS if i % 2 else TB.DOME, *p[:2], 0., math.atan2(p[1] - STN[1], p[0] - STN[0]) * 0 + .35 * s * u, 1.0 if i % 2 == 0 else 1.18))
-    y = .155 - .096 + (.44 * min(u / .5, 1.) if u > 0 else 0) - .30 * (1 - a) - .36 * sm(.50, .85, u); h, arm = laid(y, z=.046, x=-.150 + .2 * (1 - a), up=1 - a)
+    """heavy pieces, and slowly: two complete rows go the length of the table, swords before, coffins behind, and close round the small thing with three arms, every head toward it. We go in after them"""
+    g, c = cue('domes_go'), cue('closed_in'); t = two(t) if t < g or t > c + .54 else t; a = sm(.30, 1.15, t); u = keys(t, (g, 0.), (g + .45, .10), (c - .35, .90), (c, 1.)) if t > g else 0.; pcs = []; N = 9; up = STN * (1, 1, 0)
+    for i in range(N):                                                                   # five coffins with a cross on the lid, four black swords
+        s = (i - 4) / 4; sw = i % 2; p0 = A_((-.34 + .70 * (s * .5 + .5), .350 if sw else .185, 0)); an = math.radians(-92 + 128 * s); p1 = up + (.255 if sw else .250) * A_((math.cos(an), math.sin(an), 0)); m = up + (.56 * s - .03, -.36, 0); p = p0 * (1 - u) ** 2 + 2 * u * (1 - u) * m + p1 * u ** 2
+        v = 2 * (1 - u) * (m - p0) + 2 * u * (p1 - m); wa = UPW * (1 - sm(0, .15, u)) + math.atan2(v[1], v[0]) * sm(0, .15, u); wb = math.atan2(STN[1] - p[1], STN[0] - p[0]); wb += 2 * math.pi * round((wa - wb) / (2 * math.pi)); k = sm(.55, .97, u); pcs.append((TB.SWORD if sw else TB.COFFIN, *p[:2], 0., wa * (1 - k) + wb * k, 1.))
+    y = .185 - .165 + (.44 * min(u / .5, 1.) if u > 0 else 0) - .30 * (1 - a) - .36 * sm(.50, .85, u); h, arm = laid(y, z=.046, x=-.150 + .2 * (1 - a), up=1 - a); q = sm(g + .2, c + .5, t); cam = Cam(lerp((-.80, -.50, .56), (-.44, .30, .50), q), lerp((.06, .70, .035), (.17, 1.07, .075), q), 31)
     L = [light(0, (-.80, .30, .52), 1.0, 10, near=1e9), light(0, (.25, .95, .22), .80, 10, near=1e9), light(1, tuple(STN + (0, -.02, .02)), .9, 10, .20)]
-    return TB.shot(LOW, W, H, pcs, [h], L, None, (*STN, -math.radians(26) * t + .5, .150, .22), (), arm=arm, far=4., side=(-.30, .80, .52))
+    return TB.shot(cam, W, H, pcs, [h], L, None, (*STN, -math.radians(26) * t + .5, .150, .22), (), arm=arm, far=4., side=(-.30, .80, .52), soft=.95, top=.50)
 # ------------------------------------------------------------------ W1, W2: her hiding place, from inside; and the rifle
 import bits as B, niche, arms, crew5 as CR, jacket as JK
 from bits import part, NI
@@ -139,6 +150,30 @@ def W2(t, W, H):
             if 0 <= tt - a < .24: star(im, B.proj(cam, lx(j), w, h), w * .105 * (1 - (tt - a) / .26), 10)
         return im
     return B.shoot(cam, [rf, *cuff(P)], [(0, P)], L, W, H, 2, .03, f=420., over=over, tone=tone)
+# ------------------------------------------------------------------ W3, F4: what the ship saw. One frame, two hands
+import slip as SL, plate5 as P5, seen as SE
+E_ = P5.ONE
+ONE_ = HD.shape((2.5, 0, -2, -4), ((9, 14, 2), (58, 84, 42), (64, 90, 46), (68, 90, 46)), (30, 44, 6, 30, 34))                  # one finger out, the others loosely closed
+LONG = HD.shape((3, 0, -3, -7), ((8, 20, 10), (42, 52, 30), (50, 56, 32), (54, 58, 32)), (34, 24, 6, 14, 16))
+def W3(t, W, H):
+    """she wipes one picture out of the row, as one wipes a crumb off a table"""
+    tt = two(t); on, wi = cue('finger_on'), cue('wiped'); u = min(max((tt - on - .10) / (wi - on - .10), 0.), 1.); w = .4 * u + .6 * sm(0, 1, u); x0 = SL.HOLE - .5 * E_
+    a, b = sm(on - .46, on, tt), sm(wi + .42, wi + .92, tt); x = x0 + P5.edge(w) * E_; at = lerp((x0 + 2.35 * E_, -.030, .060), (x, .005, 0.), a) + b * A_((1.7 * E_, -.045, .050)) + A_((0, .010, .012)) * math.sin(math.pi * a) * (a < 1); P = None
+    if 0 < a and b < 1: P = SL.touch(at, unit((-.42 - .05 * u, .44, .80)), unit((-.40, .74, -.50)), ONE_, fore=unit((.52 + .08 * u, -.30, -.80)), right=True, scale=.93, thick=.84, forelen=.2)
+    up = min(max((tt - cue('whose')) / .42, 0.), 1.)                                             # and in the dark glass that is left stands she herself
+    def glass(bw, bh):
+        im = SE.hers(bw // 2 * 2, bh // 2 * 2, tt, sm(cue('whose') + .92, cue('whose') + 1.05, tt), 2, W * 2); y = np.arange(im.shape[0], dtype=np.float32) / (6.6 * 2 * W / 1920); q = np.clip((max(up * 1.5 - .42, 0.) - np.abs(y - np.floor(y) - .5) * 2) * 3.3 * W / 960 + .5, 0, 1)[:, None] * (up > .3) * np.ones((1, im.shape[1]), np.float32); red = (np.abs(im - burin.LIN[13]).sum(2) < .02) * min(up * 3.2, 1.); return im, np.maximum(q, red)
+    return SL.shot(W, H, P, SL.HERS, wiped=w if tt > on + .10 else 0., s=tt + .6, key=.42, fill=.60, glass=glass if up > 0 else None)
+def F4(t, W, H):
+    """another hand goes along the same row: a woman; a piece that is gone; nobody. And who is standing in the dark of it. (Ten frames of nothing but the row: the teeth of D7 before it have the same gap)"""
+    tt = two(t); ru, ho, se, ou = (cue(n) for n in ('finger_runs', 'at_the_hole', 'sees_her', 'plate_out')); M_ = P5.middle; h_ = (SL.HOLE - .455 * E_, -.0190)
+    K_ = [(0., -.135, -.030), (ru - .10, -.135, -.030), (ru + .06, M_(1) + .28 * E_, -.0185), (ru + .20, M_(1) + .28 * E_, -.0185), (ru + .44, M_(2) - .30 * E_, -.0190), (ho - .44, M_(2) - .30 * E_, -.0190), (ho, *h_), (ho + .20, *h_), (ho + .36, M_(4) - .03 * E_, -.0185), (ho + .56, M_(4) - .03 * E_, -.0185), (ho + .76, *h_), (ou - .34, *h_), (ou - .02, -.165, -.030)]
+    i = max(k for k, q in enumerate(K_) if q[0] <= tt); q0, q1 = K_[i], K_[min(i + 1, len(K_) - 1)]; v = sm(q0[0], q1[0], tt) if q1[0] > q0[0] else 0.; x, z = q0[1] * (1 - v) + q1[1] * v, q0[2] * (1 - v) + q1[2] * v; goes = i >= len(K_) - 2; off = .020 * v if goes else .004 * math.sin(math.pi * v) + .020 * sm(ru + .06, ru - .10, tt); caught = sm(se + .84, se + .92, tt) * sm(ou - .02, ou - .30, tt); off += .006 * caught; x -= .007 * caught
+    d = -.5 * 1.25 * max(tt - ou, 0.) ** 2; lit = [.50 + .46 * g for g in (0., sm(ru - .02, ru + .06, tt) * sm(ru + .32, ru + .20, tt), sm(ru + .32, ru + .44, tt) * sm(ho - .18, ho - .34, tt), 0., sm(ho + .26, ho + .36, tt) * sm(ho + .70, ho + .58, tt))]
+    P = SL.touch((x + d, z, off), unit((.80, .37, .47)), unit((-.30, .42, -.86)), LONG, fore=unit((-.985, -.12, -.06)), right=False, scale=1.02, thick=.94, forelen=.3) if tt > ru - .10 else None; up = min(max((tt - se + .24) / .28, 0.), 1.); tu = sm(se + .48, se + .80, tt)
+    def glass(bw, bh):                                                                   # as when one's eye finds it: first her hair, then the rest, line by line
+        im = SE.seen(bw // 2 * 2, bh // 2 * 2, tu, tt, 2, W * 2); y = np.arange(im.shape[0], dtype=np.float32) / (6.6 * 2 * W / 1920); q = np.clip((max(up * 1.5 - .42, 0.) - np.abs(y - np.floor(y) - .5) * 2) * 3.3 * W / 960 + .5, 0, 1)[:, None] * (up > .3) * np.ones((1, im.shape[1]), np.float32); red = (np.abs(im - burin.LIN[13]).sum(2) < .02) * min(up * 3.2, 1.); return im, np.maximum(q, red)
+    return SL.shot(W, H, P, SL.THEIRS, wiped=1., lit=lit, off=(d, 0.), glass=glass if up > 0 else None)
 # ------------------------------------------------------------------ A10: the empty hook, again
 import lock as LK
 CX_ = -.10                                                                               # the middle of the picture; it is WIDE_ metres wide at the wall, and laid out as K1 is: hook at .66 .43, its shadow at .53 .30, the head at .80
@@ -167,4 +202,4 @@ def A10(t, W, H):
     def over(img, Z, cam):
         LK.rope(img, Z, cam, p['pelvis'] + p['Px'][2] * .06 * sc - p['Px'][1] * .02 + p['Px'][0] * -.10, tt, near(mk + .60, mk + .80), g, off, W, (CX_ + 1.4, .30, 1.12))
     return LK.shot(cam, LK.pack([p], room), L, p, W, H, tt, (-.80, -.55, .35), [((.8, .1, .5), .8, 8, .5)], sky, over)
-B3.on = B5.on = B6.on = W1.on = W2.on = A10.on = 2
+B3.on = B5.on = W1.on = W2.on = W3.on = F4.on = A10.on = 2                                   # (B6 not: its camera moves, on ones)

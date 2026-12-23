@@ -10,7 +10,7 @@ LIN = burin.LIN
 def rrect(x, z, hw, hh, r): a, b = abs(x) - hw + r, abs(z) - hh + r; return math.hypot(max(a, 0.), max(b, 0.)) + min(max(a, b), 0.) - r
 # ------------------------------------------------------------------ the sky of K3: everything on the page is a turn about one point
 @njit(parallel=True, fastmath=True, cache=True)
-def _sky(W, H, ax, ay, px, py, pr, dx, dy, ring, glow, dawn, dawnw, white):
+def _sky(W, H, ax, ay, px, py, pr, dx, dy, ring, glow, dawn, dawnw, white, reach=.16):
     """by place on the page, in heights from the middle, y up. (ax, ay): what does not turn; (px, py, pr): the planet; (dx, dy): the place on its edge where the day will be -> tone, line, material (0 sky, 1 planet, 2 the hair of dawn)"""
     I = np.zeros((H, W), np.float32); F = np.zeros((H, W), np.float32); M = np.zeros((H, W), np.int16)
     for j in prange(H):
@@ -19,7 +19,7 @@ def _sky(W, H, ax, ay, px, py, pr, dx, dy, ring, glow, dawn, dawnw, white):
             if d > 0:
                 q = glow * (2.35 * math.exp(-d / .030) + 1.15 * math.exp(-d / .13)) * (.55 + .45 * near); I[j, i] = q; F[j, i] = d * 170
                 if d < dawn * near: M[j, i] = 2; I[j, i] = 1. + 1.5 * (1 - d / (dawn * near + 1e-9))
-                elif q < .42: M[j, i] = 3; F[j, i] = R * 108; I[j, i] = ring * math.exp(-R / .75) + white * math.exp(-R / .16)
+                elif q < .42: M[j, i] = 3; F[j, i] = R * 108; I[j, i] = ring * math.exp(-R / .75) + white * math.exp(-R / reach)
             else: M[j, i] = 1; I[j, i] = .10 + .55 * math.exp(d / .20) * (.4 + .6 * near); F[j, i] = d * 170
     return I, F, M
 SKYR = np.zeros((8, 8), np.int64); SKYN = np.full(8, 2, np.int64)

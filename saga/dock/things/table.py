@@ -1,4 +1,4 @@
-"""The admiral's table (B3, B5, B6): black glass, one model. What is out there is drawn on it in white light (the rows of boxes, the station); what is hers stands on it (white pawns, heavy domes, black crosses, a black glove).
+"""The admiral's table (B3, B5, B6): black glass, one model. What is out there is drawn on it in white light (the rows of boxes, the station); what is hers stands on it: her ships as pieces, with the very outlines of common/navy.py (bone darts, steel coffins with a cross on the lid, black swords), and a black glove.
 Metres. x right, y away from her, z up, the glass at z = 0. Registers 0 1 8 9 10, and 13 for the sign.
     arm: (elbow, shoulder, radius): what comes after a forearm that ends in the picture. The glove goes a hand's breadth past the elbow, and then it is her own arm, bare
     img = shot(cam, W, H, pieces=[(KIND, x, y, z, yaw, scale)], hands=[HD.pose(...)], lights=[...], boxes=S or None, station=(x, y, z, angle, scale) or None, lines=[(x, y0, y1)], over=f)
@@ -7,6 +7,7 @@ import sys, math, numpy as np, cv2, burin
 from numba import njit, prange
 from burin import Cam, light, ln, clamp, smin, smax, ell, cap, box, cyl
 import hand as HD, sign, fast; fast.on()
+from navy import quad, tri, blade, hp, hyp
 A_ = np.array
 NL, NY, LX, CX, DY, Y0 = 5, 15, .140, .0385, .0565, .190                                # five lanes, a row of fifteen boxes on each side of a lane
 NX = NL * 2; HX, HY, HZ = .0205, .0215, .0120                                          # half a box
@@ -17,18 +18,52 @@ def col(i): return (i // 2 - (NL - 1) / 2) * LX + (CX if i % 2 else -CX)
 def box_at(i, j): return A_((col(i), Y0 + j * DY, HZ))
 def cell(x, y): k = np.clip(np.floor(x / LX + NL / 2), 0, NL - 1); return (2 * k + (x - (k - (NL - 1) / 2) * LX > 0)).astype(int), np.clip(np.floor((y - Y0) / DY + .5), 0, NY - 1).astype(int)
 GLASS, EDGE, BOX, PIECE, DARKP, STAT, LAMP, BARE = 5, 6, 7, 8, 9, 10, 11, 12                     # 0..4: the glove
-PAWN, DOME, CROSS = 0, 1, 2
+PAWN, DOME, CROSS, DART, COFFIN, SWORD = range(6); RED = 13                            # (0 to 2: the pieces of the first design)
 REF = 16                                                                               # the same again, in the glass
 RA = np.zeros((40, 8), np.int64); NR = np.full(40, 2, np.int64); OWN = np.ones(40, np.int64)
 def ramp(m, r): RA[m] = 0; RA[m, :len(r)] = r; NR[m] = len(r)
-for m, r in {0: [0, 0, 1, 8, 9, 10], 1: [0, 0, 1, 8, 9, 10], 2: [0, 0, 1, 8, 9, 10], 3: [0, 0, 1], 4: [0, 0, 1, 8, 9, 10], GLASS: [0, 1, 8, 9], EDGE: [0, 1, 8, 9, 10], BOX: [0, 1, 8, 9, 10], PIECE: [0, 1, 8, 9, 10], DARKP: [0, 0, 1, 8, 10], STAT: [0, 1, 8, 9, 10], LAMP: [0, 1, 10], BARE: [0, 1, 1, 8, 9, 10]}.items(): ramp(m, r)
-for m, r in {0: [0, 0, 1, 8], 1: [0, 0, 1, 8], 2: [0, 0, 1, 8], 3: [0, 0], 4: [0, 0, 1, 8], BOX: [0, 0, 1, 8], PIECE: [0, 1, 1, 8], DARKP: [0, 0, 1], STAT: [0, 1, 8], LAMP: [0, 1, 8], BARE: [0, 0, 1, 8], EDGE: [0, 0], GLASS: [0, 0]}.items(): ramp(REF + m, r)
+for m, r in {0: [0, 0, 1, 8, 9, 10], 1: [0, 0, 1, 8, 9, 10], 2: [0, 0, 1, 8, 9, 10], 3: [0, 0, 1], 4: [0, 0, 1, 8, 9, 10], GLASS: [0, 1, 8, 9], EDGE: [0, 1, 8, 9, 10], BOX: [0, 1, 8, 9, 10], PIECE: [0, 1, 8, 9, 10], DARKP: [0, 0, 1, 8, 10], STAT: [0, 1, 8, 9, 10], LAMP: [0, 1, 10], RED: [13, 13], BARE: [0, 1, 1, 8, 9, 10]}.items(): ramp(m, r)
+for m, r in {0: [0, 0, 1, 8], 1: [0, 0, 1, 8], 2: [0, 0, 1, 8], 3: [0, 0], 4: [0, 0, 1, 8], BOX: [0, 0, 1, 8], PIECE: [0, 1, 1, 8], DARKP: [0, 0, 1], STAT: [0, 1, 8], LAMP: [0, 1, 8], RED: [0, 13], BARE: [0, 0, 1, 8], EDGE: [0, 0], GLASS: [0, 0]}.items(): ramp(REF + m, r)
 @njit(fastmath=True)
 def helm(x, y, z):
     """the soldiers' helmet (saga/shift/host/army.py), looking along -y, the middle of the head at 0; about .13 in radius, cut level at -.165"""
     t = ell(x, y + .022 * 0 - .0 + .022, z - .016, .112, .136, .134); t = smin(t, ell(x, y - .046, z + .030, .087, .086, .138), .085); return max(t, -(z + .165))
 @njit(fastmath=True)
+def dart(x, y, z):
+    """the fighter (metres of the real one, x where it points): body, hanging wings, two claws, fin, belly fin, the drum of its lamp"""
+    ay = abs(y); d = max(max(ay * .80 + abs(z) * .60 - 1.36 + (x + .5) * .085, abs(z) - .98 + min(x + 9., 0.) * .05), max(x + .2, -15.4 - x)) * .96; zw = z + .24 * (ay - 1.) + .1
+    d = min(d, blade(quad(x, ay, -14.8, .6, -4.2, .6, -13.2, 11.2, -16.0, 11.2), zw, .70, .30) * .96); d = min(d, blade(tri(x, zw, -18.6, -.7, 6.4, .0, -16.2, 1.0), ay - 11.0, .62, .9) * .96)
+    d = min(d, blade(quad(x, z, -15.4, .5, -5.6, .5, -15.2, 8.4, -17.2, 8.4), y, .42, .2)); d = min(d, blade(tri(x, z, -13.8, -.5, -15.6, -5.4, -6.2, -.5), y, .42, .2)); d = min(d, max(hyp(y, z) - 1.40, abs(x + .5) - 1.1)); return d
+@njit(fastmath=True)
+def coffin(x, y, z):
+    """the troop ship: a coffin, a cross on its lid"""
+    ay = abs(y); p = max(max(hp(x, ay, 32., 8.5, 15., 16.), hp(x, ay, 15., 16., -33., 9.)), max(x - 32., -33. - x)); d = max(max(p, abs(z) - 7.), (p + abs(z) * .9 - 4.6) * .743); m = PIECE
+    t = blade(tri(x, ay, -31., 7., -14., 7., -36., 25.), z - 2.5, .9, .3)
+    if t < d: d = t
+    t = max(max(ay - 1.7, abs(x + 2.) - 20.), max(-(z - 6.), z - 8.2)); t = min(t, max(max(abs(x - 9.) - 1.7, ay - 9.), max(-(z - 6.), z - 8.2)))
+    if t < d: d = t; m = DARKP
+    t = max(max(abs(ay - 9.) - 3.1, abs(z) - 3.8), max(x + 20., -39. - x))
+    if t < d: d = t; m = DARKP
+    t = max(max(ay - 7.6, abs(z) - 5.1), abs(x - 32.2) - .5)
+    if t < d: d = t; m = DARKP
+    if x > 12.:
+        t = max(max(abs(ay - 9.9) - .8 + (x - 30.) * .05, abs(abs(z) - 5.6) - .8 + (x - 30.) * .05), max(26. - x, x - 41.)) * .98
+        if t < d: d = t; m = DARKP
+    return d, m
+@njit(fastmath=True)
+def sword(x, y, z):
+    """the escort: a black sword that stands upright, a red cross for a face"""
+    ay = abs(y); d = max(max(ay * .8 + abs(z) * .6 - 3.1, abs(z) - 3.4), max(x + ay * .75 + abs(z) * .60 - 7.4, -19. - x)) * .80; m = DARKP
+    d = min(d, min(blade(quad(x, z, -15., 1., 4., 1., -11., 14.5, -18., 14.5), y, .95, .30), blade(quad(x, z, -12., -25., -6., -25., 5., -1., -16., -1.), y, .95, .30))); zw = z - .10 * (ay - 3.)
+    d = min(d, blade(quad(x, ay, -16., 1., 3., 1., -8., 13., -15., 13.), zw, .85, .30)); d = min(d, min(cap(x, ay - 12.6, zw, -14., 0., 0., 7., 0., 0., .75, .50), cap(x, y, z + 24., -11., 0., 0., 8., 0., 0., .75, .50)))
+    if x > 2. and d < .2 and (max(abs(z - .35) - .42, ay - 1.6) < 0 or max(ay - .42, max(z - 1.6, -z - 2.6)) < 0): m = RED
+    return d, m
+@njit(fastmath=True)
 def piece(k, x, y, z):
+    if k == 3:                                                                          # a dart on a pin and a small round foot; its middle over the place
+        s = .0045; d = dart(x / s - 7.6, y / s, (z - .0420) / s) * s; q = min(cyl(x + .012, y, z - .018, .0014, .018, .0002), cyl(x + .012, y, z - .0016, .0110, .0016, .0008)); return min(d, q), PIECE      # (high enough to go over the boxes)
+    if k == 4: s = .0031; d, m = coffin(x / s, y / s, (z - .0235) / s); return d * s, m
+    if k == 5: s = .0030; d, m = sword(x / s - 5., y / s, (z - .0765) / s); return d * s, m
     if k == 0:                                                                          # a pawn: the helmet on a collar and a foot. .056 high, .017 wide
         s = .150; d = helm(x / s, y / s, (z - .0345) / s) * s; q = cyl(x, y, z - .0032, .0165, .0032, .0012); q = min(q, cap(x, y, z, 0, 0, .004, 0, 0, .016, .0105, .0060)); return min(d, q), PIECE
     if k == 1:                                                                          # a dome: nothing but the helmet, as big as a fist
@@ -89,7 +124,7 @@ def scene(x, y, z, P):
         if q < d: d = q; m = mm
         o += HD.N
     for i in range(int(P[0])):
-        k = int(P[o]); s = P[o + 5]; X, Y, Z = (x - P[o + 1]) / s, (y - P[o + 2]) / s, (z - P[o + 3]) / s; r = .034 if k == 0 else .075; q = (ln(X, Y, Z - (.028 if k == 0 else .055)) - r) * s
+        k = int(P[o]); s = P[o + 5]; X, Y, Z = (x - P[o + 1]) / s, (y - P[o + 2]) / s, (z - P[o + 3]) / s; r = .034 if k == 0 else .075 if k < 3 else .078 if k == 3 else .146 if k == 4 else .088; q = (ln(X, Y, Z - (.028 if k == 0 else .055 if k < 3 else .034 if k == 3 else .022 if k == 4 else .062)) - r) * s
         if q < d:
             if q > .012: d = q
             else:
@@ -114,11 +149,13 @@ def phase(x, y, z, nx, ny, nz, m, P):
         return z * P[2]
     if m == 12: return (x * .5 - y) * P[2]
     if m == BOX: return ((y + z * .4) if abs(nz) > .6 or abs(nx) > .6 else (x + z * .3)) * P[2]
-    if m == PIECE or m == DARKP: return (z + .12 * x) * P[2] if m == PIECE else (z + x * .6) * P[2]
+    if m == PIECE: return (z + .12 * x) * P[2] if abs(nz) < .8 or P[P.shape[0] - 9] < 3 else (y + .15 * x) * P[2]
+    if m == DARKP: return (z + x * .6) * P[2]
+    if m == RED: return z * P[2]
     if m == STAT: return (z + x * .5) * P[2]
     return (x + y * .5) * P[2]
 @njit(parallel=True, fastmath=True)
-def edges(M, T, K, Z, C, P, l, soft, lo, hi):
+def edges(M, T, K, Z, C, P, l, soft, lo, hi, top):
     """a black glove on black glass: each finger drawn by the light that runs along its two edges, the stronger where it looks toward l"""
     H, W = M.shape
     for j in prange(H):
@@ -128,7 +165,7 @@ def edges(M, T, K, Z, C, P, l, soft, lo, hi):
             sx, sy = (i + .5 - W / 2) / W, (H / 2 - j - .5) / W; dx = C[3] * C[12] + C[6] * sx + C[9] * sy; dy = C[4] * C[12] + C[7] * sx + C[10] * sy; dz = C[5] * C[12] + C[8] * sx + C[11] * sy; n = ln(dx, dy, dz); dx /= n; dy /= n; dz /= n; t = Z[j, i]; x, y, z = C[0] + dx * t, C[1] + dy * t, C[2] + dz * t; e = .0016
             a = scene(x + e, y - e, z - e, P)[0]; b = scene(x - e, y - e, z + e, P)[0]; c = scene(x - e, y + e, z - e, P)[0]; g = scene(x + e, y + e, z + e, P)[0]; nx, ny, nz = a - b - c + g, -a - b + c + g, -a + b - c + g; n = ln(nx, ny, nz) + 1e-12; nx /= n; ny /= n; nz /= n
             v = 1 - abs(nx * dx + ny * dy + nz * dz); r = clamp((v - lo) / (hi - lo), 0., 1.); r = r * r * (3 - 2 * r); q = nx * l[0] + ny * l[1] + nz * l[2]; q = clamp(q * 1.1 + .25, 0., 1.)
-            T[j, i] = min(soft * min(T[j, i], 1.) + r * (.52 + .44 * q), .97)
+            T[j, i] = min(min(soft * min(T[j, i], 1.), top) + r * (.52 + .44 * q), .97)
 def pack(pieces, hands, on, station, f, fh, arm=None):
     P = np.zeros(16); P[0], P[1], P[2], P[3], P[4], P[5] = len(pieces), len(hands), f, fh, 1, on; P[6], P[7] = GAP
     if station is not None: x, y, z, a, s, lean = station; P[8:16] = 1, x, y, z, a, s, math.cos(lean), math.sin(lean)
@@ -144,8 +181,8 @@ def in_glass(W, H, C, P, L, far, amb, eps, need):
     w, h = W // 2, H // 2; half = cv2.dilate(need.reshape(h, 2, w, 2).any((1, 3)).astype(np.uint8), q) > 0; o = new(h, w); go(w, h, o, half); m, t, f, k, z = o; mf, kf = m.astype(np.float32), k.astype(np.float32); hi, lo = lambda a: cv2.dilate(a, q), lambda a: cv2.erode(a, q)
     ask = (hi(mf) != lo(mf)) | (hi(kf) != lo(kf)) | (hi(t) - lo(t) > .09); S = lambda a, ax: np.abs(np.roll(a, 1, ax) + np.roll(a, -1, ax) - 2 * a); ask |= (S(f, 0) > .06) | (S(f, 1) > .06); zz = np.minimum(z, 1e5); ask |= ((S(zz, 0) > .02 * zz) | (S(zz, 1) > .02 * zz)) & (m >= 0); ask = cv2.dilate(ask.astype(np.uint8), q); ask[[0, -1]] = 1; ask[:, [0, -1]] = 1
     up = lambda a: cv2.resize(a, (W, H), interpolation=cv2.INTER_LINEAR); nn = lambda a: np.repeat(np.repeat(a, 2, 0), 2, 1); O = nn(m).copy(), up(t), up(f), nn(k).copy(), up(z); go(W, H, O, nn(ask).astype(np.bool_) & need); return O
-def shot(cam, W, H, pieces=(), hands=(), lights=(), boxes=None, station=None, lines=(), ss=2, amb=.05, over=None, tone=None, pitch=6.6, f=900., fh=1.0, far=3.2, mirror=1., glow=0., lin=False, arm=None, side=(-.50, .80, .33), edge=(.42, .80)):
-    """lines: (x, y0, y1, register) drawn on the glass. over(img, Z, M, w, h): draw into the linear picture. tone(M, T, K, X, Y): change the light before it is cut. mirror: how strong the glass is as a mirror. side: where the light on the glove's edges comes from"""
+def shot(cam, W, H, pieces=(), hands=(), lights=(), boxes=None, station=None, lines=(), ss=2, amb=.05, over=None, tone=None, pitch=6.6, f=900., fh=1.0, far=3.2, mirror=1., glow=0., lin=False, arm=None, side=(-.50, .80, .33), edge=(.42, .80), soft=.22, top=1., pale=.16):
+    """lines: (x, y0, y1, register) drawn on the glass. over(img, Z, M, w, h): draw into the linear picture. tone(M, T, K, X, Y): change the light before it is cut. mirror: how strong the glass is as a mirror. side: where the light on the glove's edges comes from; soft: how much of the other light its back takes, and never more than top (it is black leather). pale: how light her pieces are in their own shadow"""
     w, h = W * ss, H * ss; P = pack(pieces, hands, boxes is not None, station, f, fh, arm); L = np.array(lights, float); eps = .5 / cam.mm * 36 / w
     P[4] = .0004 + 3.4 * eps * min(far, 2.4); M, T, F, K, Z = burin.trace(scene, phase, w, h, cam.row(), P, L, far, amb, eps); key = (w, h, tuple(cam.row()))
     if key not in _g: _g.clear(); _g[key] = ground(cam, w, h)
@@ -158,10 +195,10 @@ def shot(cam, W, H, pieces=(), hands=(), lights=(), boxes=None, station=None, li
     if boxes is not None:
         light_boxes(M, T, Z, M == BOX)
         if mirror > 0: light_boxes(M2, T2, Z2, M2 == BOX)
-    b = M == PIECE; T[b] = np.minimum(.16 + T[b] * .86, .97)
+    b = M == PIECE; T[b] = np.minimum(pale + T[b] * (1.02 - pale), .97)
     b = M == BARE; T[b] *= .72
     b = M == STAT; T[b] = .55 + .45 * np.clip(T[b], 0, 1)
-    edges(M, T, K, Z, cam.row(), P, A_(side, float), .22, *edge)
+    edges(M, T, K, Z, cam.row(), P, A_(side, float), soft, *edge, top)
     T[g] = glow
     if tone is not None: tone(M, T, K, X, Y)
     if mirror > 0: M[k] = M2[k] + REF; T[k] = T2[k] * mirror; F[k] = F2[k]; K[k] = -1

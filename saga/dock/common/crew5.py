@@ -613,6 +613,14 @@ def walk(t, step=.62, T=.92, lead=0., sway=1., float_arms=1., who='alison'):
 
 # ------------------------------------------------------------------ as A8 leaves them (clock.PLACE), and the captain's lost rings
 KNEEL = dict(hips=(0, -.05, -.46), footr=(.12, -.46, .02, 0, 60), footl=(-.12, -.46, .02, 0, 60), kneer=(.1, 1, -.4), kneel=(-.1, 1, -.4))
+# A2's stance: arms crossed, chin up, one knee bent and that foot behind against the desk. STANCE: hers; STANCE2: the young one's copy of it, a little wrong (the arms too high, the knee too far out). It comes back in F11: a dead girl still stands like that
+_CROSS = dict(handr=(-.13, .235, 1.20), handl=(.12, .20, 1.13), elbr=(1., -.1, -.55), elbl=(-1., -.1, -.55), fr=(-1, .15, .15), nr=(0, -1, -.2), fl=(1, .1, .2), nl=(.1, -1, .1), curlr=.35, curll=.35)
+_LEAN = dict(hips=(.045, -.06, -.02), pelvis=(0, -4, 4), chest=(0, -7, -2), footr=(.09, .06, 0, 8, 0), footl=(-.17, -.27, .24, 26, 70), kneel=(-.95, .85, 0), gripr=.5, gripl=.3)
+STANCE = {**_CROSS, **_LEAN, 'head': (0, 7, 0)}
+STANCE2 = {**_CROSS, **_LEAN, 'handr': (-.12, .245, 1.235), 'handl': (.125, .21, 1.16), 'curlr': .5, 'curll': .5, 'chest': (0, -9, -2), 'footl': (-.19, -.25, .22, 32, 66), 'kneel': (-1.1, .75, 0), 'head': (0, 9, 0)}
+def stance(who, at, A, **k):
+    """somebody in that stance. The young one's is STANCE2, everybody else's STANCE. k overrules (look=, act= ...)"""
+    return pose(who, at, A, **{**(STANCE2 if who == 'apprentice' else STANCE), **k})
 def left(who, t=0., **k):
     """the pose() of one of the four from A8 on; t moves them by a breath only. k overrules (act=, face=, look= ...)"""
     import clock; v = np.array(clock.VENT) + (0, 0, -.1); s = .012 * math.sin(t * .8 + len(who)); at = clock.PLACE[who]
