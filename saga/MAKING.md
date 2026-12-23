@@ -45,7 +45,9 @@ large mistake in the pictures could be seen at 640 pixels in the first hour.** A
 
 **7. A stranger reads the rough cut.** See *Strangers*. Mend in this order: what happens, why, who, where. Never the finish. Then a new stranger. Three or four readings a draft.
 
-**8. Finish, weakest first.** A shot is final when the builder says so by name and you do too. `make.py NAME queue A B`, with `make.py NAME farm` running at the lowest priority, renders it at 1920 while the others work.
+**8. Finish, weakest first, and let nobody wait.** Start `saga/kit/worker.sh NAME` twice, in the background, as soon as the first shot is right. A builder who has measured a shot hands it over (`desk.py NAME hand A`, or `touch out/NAME/ready/A`), and it is drawn at 1920 while they go on.
+After any change: hand it over again, and it is drawn again. You approve or send a note from the *blocks*, not from the finished frames. `desk.py NAME state` says where every shot stands; `desk.py NAME cuts` puts the two pictures of every cut side by side, which is where jumps of light and of place are found.
+**Then somebody looks for mistakes and for nothing else:** a new pair of eyes, every finished shot, one question (*what went wrong in the drawing?*), a table with place, second, how sure, and whether one would see it on a phone. On film 4 that took an hour and gave 24 rows for 84 shots which the director had looked at many times; nine rows were one wrong number in a shared part. Do it with the first ten finished shots, not with the last: a fault in a shared part is in all of them. **Then compare the finished frames with what you approved:** `desk.py NAME pairs`, and ask `desk.py NAME shake` whether a body jumps there and back under a moving camera, which no still shows and no stranger sees. Shared parts go on changing while others draw; a better light on all bodies had made the most important one in the film black on black, and outlines of one pixel are bold at 640 and gone at 1920. At the very end, once: `desk.py NAME stale` (is any finished shot older than its code?), and `desk.py NAME big` for somebody who has seen nothing yet and is told to look for mistakes only, never for taste.
 
 **9. Measure it, then look at it large.** `make.py NAME check CUT` reads every frame: flashing (limit 25% of any patch), buzzing lines, length, loudness. Do it on the finished cut: two shots that pass alone have failed together. Then open every shot at 1920.
 Two faults (a sleeve that looked like a hook, lines that shimmered) had been passed four times on sheets of small pictures.
@@ -88,6 +90,8 @@ What they had to correct, counted by hand: 155 things. The table is the checklis
 
 - **Seal your own verdict first** (the tool will not start without it). Mine was mostly right, and once quite wrong: I was sure that a shot explained itself, and it did not.
 - **They see four frames a second.** What is over in less than half a second may fall between two of them; ask with `--fps 8` before you call it missed.
+- **Read a doubtful beat alone.** `join NAME --only "A D F"` cuts out the beat with everything it refers to, half a minute of film; a new stranger reads that at 6 frames a second, with three questions. It takes three minutes. A greeting in light that three strangers had "missed" was understood at once, every flash of it: at two frames a second the pictures had not contained it. And a scene that three had really missed was shown to be mended before the film was joined again.
+- **When the same beat fails twice, the cure was in the wrong place.** Nobody knew why a captain drew his gun. We mended his face. The fault was one shot earlier: the picture that told him the truth did not say who had done it.
 - **Landed, half, missed.** What comes only in answer to a question is half. A stranger who lists every step in the right order and then says "I couldn't tell why" has *missed* it.
 - **Same passage, same questions, new stranger:** then the difference between two versions is a measurement.
 - **Never ask one about pace or beauty.** All seven who read the whole second film were bored by the same stretch. They saw stills and heard nothing. Ellie, who heard it and saw it move, did not mention it. Trim the ends of shots on their word, and nothing more.
@@ -108,6 +112,7 @@ A private page, one question to a board, six to twelve pictures that hide who ma
 `make.py NAME room` makes the page from `screening.py`, which you write new for every film. It plays the film in one frame with the scenes marked under it, takes notes at the second they belong to, lists what she asked for with *Show me*, and lists what you added with *Keep, Change it, Cut it*.
 
 - **Test it on a bad line before you send the link** (`node saga/kit/room_test.mjs out/NAME/screening bad`). The first draft's page skipped to the next reel when the connection dropped. Ellie wrote that a whole scene "wasn't in the draft I saw". It was in it, at 1:51.
+- **She is often on her phone, and then she wants one file:** `onefile.py NAME "Title"` makes a second page with the whole film on it, and a button that saves it (720p under 32 MB; 1080p in parts). No link before every file is up: she opened one too early, and her phone froze.
 - Private, always: the page belongs to her, and she shares it or not. New file names for every draft. After uploading compare sizes and sums with what is on disk.
 - **The message to her is short:** the link first, what changed in her terms, what you added, what you could not judge (nobody who made it has heard the sound). One question at the end, or none.
 
@@ -132,13 +137,15 @@ What a film taught goes public without its story ("a searchlight seen from the f
 | two rounds of design (31 and 23 pictures) | 6 | 4 | 1.5 million | 2¼ hours, and Ellie marking |
 | draft 1, 4:07 | 13 | 15 | 3.4 million | 3½ hours to a finished cut |
 | draft 2, 4:20 | 9 | 11 | 2.3 million | 2½ hours, from her notes to the link |
+| film 4, draft 1, 6:33 in 84 shots | 14 builders, six of them more than once; 5 strangers; one to look for mistakes | 27 | 5.8 million | 6 hours, one of them lost to a usage limit; there was a film to show after 4¾ |
 
 One machine, 32 threads, no graphics card. About 6,500 finished frames at 1920 (4,000 for the first draft, 2,500 for the second), about two hours of rendering a draft, at low priority, while everybody else worked. More builders than ten would probably not have helped: the machine was full, and so was the director.
+Film 4 had fourteen, and it did help, because nobody waited for anybody (step 8): 15,400 frames were drawn at 1920 in 153 hand-overs, 8,200 of them are in the film, and three workers were busy from the first hour. The half that was thrown away paid for five rounds of notes. **Expect the usage limit in the small hours: finish a film that can be shown first, and make it better afterwards.**
 
 ## If something goes wrong
 
 - **Agents die** (the network dropped in the middle of eight). Have them write as they go, and send them on from where they were. Nothing was lost.
-- **The machine can be brought down.** A mistyped number started 161 render processes, filled 33 GB, and took Ellie's desktop with it. The kit limits itself now. Everything else heavy runs under a ceiling: `systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 COMMAND`. Commit before you try something new.
+- **The machine can be brought down.** A mistyped number started 161 render processes, filled 33 GB, and took Ellie's desktop with it. The kit limits itself now, and with more than two builders **everything heavy goes through one gate, `saga/kit/gate.sh COMMAND`**: a fixed number of places, each with a ceiling, and a ceiling over all of them. A night with fourteen builders and two workers ran through it at a load of 30 to 40 and never took more than 18 of 31 GB. Commit before you try something new.
 - **When two stagings of one beat have failed, the beat is wrong.** Go back to what happens. One shot took three versions because I went on repairing how it looked.
 - **A verb nobody can perform** ("she walks") is found by reading the page's verbs before building, or in the last hour. Five seconds of it have to work first.
 
@@ -153,4 +160,4 @@ One machine, 32 threads, no graphics card. About 6,500 finished frames at 1920 (
 Builders are whatever helpers you have, or yourself in turn. A stranger is any fresh session of any model that can look at pictures: `read --pack` makes the sheets and the prompt. The page is static files with a *Copy my notes* button. Everything else is Python and ffmpeg.
 
 ---
-*Changes.* 2 (22 December 2026): rewritten from what was done; the film kit; the table of corrections. 1 (21 December): the plan, after four critics.
+*Changes.* 2.1 (23 December 2026): shots are handed over and nobody waits (step 8); what stills hide (`shake`, `pairs`, `stale`); a doubtful beat is read alone; one gate for memory; one file for her phone; from the fourth film. 2 (22 December 2026): rewritten from what was done; the film kit; the table of corrections. 1 (21 December): the plan, after four critics.

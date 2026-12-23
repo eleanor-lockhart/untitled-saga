@@ -17,7 +17,7 @@ FILM is a folder, saga/next or just next. saga/kit/example is a whole small film
   sheet A B ... | NAME [PER: 2]      blocks as sheets, a row a shot; or a whole cut, so many pictures a second
   final A|all [W: 1920] [JOBS: 2]    finished frames, only those the cut uses and six to spare at the ends of each piece. Goes on where it stopped, and says so if the code has changed since. --force: again, after a change. --all: the whole shot
   queue A B ... [--w 1920]   and   farm [JOBS: 2] [--once]         approved shots, and something that renders them at the lowest priority while others work. It ends when out/FILM/STOP exists; --once: when the list is done
-  join NAME [--w 960] [--from A] [--to B] [--blocks] [--mute] [--crf 20]      the film: of every piece the best there is (finished frames, else the block, else a grey card), with out/FILM/sound/mix.wav
+  join NAME [--w 960] [--from A] [--to B] [--only "A B C"] [--blocks] [--mute] [--crf 20]      the film: of every piece the best there is (finished frames, else the block, else a grey card), with out/FILM/sound/mix.wav
   check NAME                         the joined film, measured on every frame: length, flashing, buzzing, loudness
   read NAME                          a stranger reads it: see read.py          room      the page it is watched and marked on: see room.py
 
@@ -150,8 +150,11 @@ def pieces(first=None, last=None):
     for q in (first, last):
         if q and not hit(q): raise SystemExit(f'the cut has no {q}')
     return R[hit(first)[0] if first else 0:(hit(last)[-1] if last else len(R) - 1) + 1]
-def join(film, out, name, W=960, first=None, last=None, blocks=False, mute=False, crf='20', preset='fast'):
-    import clock, cv2; H = W * 9 // 16; H -= H % 2; R = pieces(first, last); F = clock.FPS; p = out / f'cuts/{name}.mp4'; p.parent.mkdir(parents=True, exist_ok=True); wav = out / 'sound/mix.wav'; T0 = R[0][3] / F; D = sum(q - p_ for _, p_, q, _, _ in R) / F; snd = wav.exists() and not mute
+def join(film, out, name, W=960, first=None, last=None, blocks=False, mute=False, crf='20', preset='fast', only=None):
+    import clock, cv2; H = W * 9 // 16; H -= H % 2; R = pieces(first, last); F = clock.FPS
+    if only: R = [x for x in R if x[0] in only or x[4] in only]; mute = True; lost = [i for i in only if i not in {x[0] for x in R} | {x[4] for x in R}]
+    if only and lost: raise SystemExit(f'there is no shot {" ".join(lost)} in the cut')
+    p = out / f'cuts/{name}.mp4'; p.parent.mkdir(parents=True, exist_ok=True); wav = out / 'sound/mix.wav'; T0 = R[0][3] / F; D = sum(q - p_ for _, p_, q, _, _ in R) / F; snd = wav.exists() and not mute
     x = encoder(p, W, H, F, ['-ss', str(T0), '-t', str(D), '-i', str(wav), '-c:a', 'aac', '-b:a', '192k'] if snd else [], crf, preset, 'bgr24'); n = 0; made = {}
     for i, f0, f1, _, nm in R:
         made[nm], g = source(out, i, f0, f1, blocks)
@@ -211,7 +214,7 @@ def main():
     if len(raw) < 2 or raw[0] in ('-h', '--help'): print(__doc__); return
     name, what, raw = raw[0], raw[1], raw[2:]
     if what == 'new': new(name); return
-    take = {'--w', '--from', '--to', '--crf', '--preset', '--ask', '--fps', '--n'}; opt, flags, kw, k = [], [], {}, 0
+    take = {'--w', '--from', '--to', '--crf', '--preset', '--ask', '--fps', '--n', '--only'}; opt, flags, kw, k = [], [], {}, 0
     while k < len(raw):
         if raw[k] in take: kw[raw[k][2:]] = raw[k + 1]; k += 2; continue
         if '=' in raw[k]: raise SystemExit(f'{raw[k]}: numbers go in the order that --help gives, without a name')
@@ -234,7 +237,7 @@ def main():
         for i, a, b, x, n in pieces(): print(f'{x / clock.FPS:7.2f}  {n:5s} {(b - a) / clock.FPS:5.2f} s  {source(out, i, a, b)[0]:14s} {clock.KNOWS[i] if n == i or n.endswith(".1") else ""}')
         lost = [n for n, (i, t) in clock.CUES.items() if not any(a - 1e-6 <= t < b for _, a, b, _, _ in clock.uses(i))]; print(f'{clock.TOTAL:7.2f}  the end: {round(clock.TOTAL * clock.FPS)} frames, {len(clock.SEGS)} pieces' + (f'\n         cues that nobody sees, because the cut does not use that second: {" ".join(lost)}' if lost else '') + (''.join(f'\n         {i} is never used' for i in clock.ID if not clock.uses(i))))
     elif what == 'sheet': pages(out, opt[0], float(opt[1]) if len(opt) > 1 else 2) if (out / f'cuts/{opt[0] if opt else ""}.mp4').exists() else blocks(out, each(opt), int(kw.get('n', 8)), int(kw.get('w', 480)))
-    elif what == 'join': join(film, out, opt[0], int(kw.get('w', 960)), kw.get('from'), kw.get('to'), '--blocks' in flags, '--mute' in flags, kw.get('crf', '20'), kw.get('preset', 'fast'))
+    elif what == 'join': join(film, out, opt[0], int(kw.get('w', 960)), kw.get('from'), kw.get('to'), '--blocks' in flags, '--mute' in flags, kw.get('crf', '20'), kw.get('preset', 'fast'), kw['only'].replace(',', ' ').split() if 'only' in kw else None)
     elif what == 'check': check(film, out, opt[0])
     elif what == 'read': import read; read.main(film, out, opt[0], int(kw.get('fps', 4)), kw.get('ask'), '--pack' in flags)
     elif what == 'room': import room; room.main(film, out, int(kw.get('w', 1920)), kw.get('crf', '22'), kw.get('preset', 'slow'), '--page' in flags)

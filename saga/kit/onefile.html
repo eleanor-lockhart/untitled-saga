@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__TITLE__, one file</title>
+<meta name="claude:search" content="The animated film __TITLE__, __LONG__, playing in the page as one video, with two buttons that save it as a single MP4: 720p for phones, or 1080p. A dark page with a large video player over a gold title. Also: film download, full render, phone version.">
+<style>
+:root{color-scheme:dark;--ink:#e6eaf4;--mut:#a3adc6;--gold:#ffd870;--bg:#07070f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;min-height:100dvh;background:var(--bg);color:var(--ink);font:16px/1.5 "Zilla Slab",Georgia,serif;display:grid;align-content:center;overflow-x:clip}
+video{display:block;width:100%;max-width:calc((100dvh - 210px)*16/9);aspect-ratio:16/9;margin:0 auto;background:#000}
+.foot{padding:20px max(20px,calc(50vw - 600px)) 26px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 32px;align-items:center}
+h1{font:700 clamp(32px,5vw,48px)/1.05 "Zilla Slab",Georgia,serif;margin:0;color:var(--gold)}
+p{margin:6px 0 0;color:var(--mut);max-width:62ch}
+.b{display:flex;flex-wrap:wrap;gap:10px}
+button{font:600 17px/1.15 "Zilla Slab",Georgia,serif;min-height:50px;padding:8px 18px;border-radius:4px;border:1px solid var(--gold);background:var(--gold);color:#14100a;cursor:pointer;text-align:start}
+button small{display:block;font:400 14px/1.2 "Zilla Slab",Georgia,serif}
+button.q{background:transparent;color:var(--gold)}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible{outline:3px solid #5fd3f0;outline-offset:3px}
+[hidden]{display:none!important}
+#bar{grid-column:1/-1;height:8px;background:#241f45;border-radius:4px;overflow:hidden}
+#bar i{display:block;height:100%;width:0;background:var(--gold)}
+@media(max-width:700px){body{align-content:start}video{max-width:none}.foot{grid-template-columns:minmax(0,1fr)}.b button{flex:1 1 100%}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@400;600;700&display=swap">
+</head><body>
+<video id="v" src="__SMALL__" poster="poster.jpg" controls playsinline preload="metadata"></video>
+<div class="foot">
+<div><h1>__TITLE__</h1><p id="s" role="status">__SAYS__</p></div>
+<div class="b"><button id="small">Save for the phone<small>720p, __SMB__ MB</small></button><button id="big" class="q" hidden>Save full size<small>1080p, __BMB__ MB</small></button></div>
+<div id="bar" hidden><i></i></div>
+</div>
+<script>
+{
+const $=i=>document.getElementById(i),say=t=>{$('s').textContent=t},mb=n=>Math.round(n/1e6),P=__PART__;
+const FILES=__FILES__;
+for(const f of Object.values(FILES)) f.have=f.parts.map(()=>null);
+const size=(f,i)=>i<f.parts.length-1?P:f.total-P*(f.parts.length-1);
+// a part that has arrived is kept, so a dropped line costs only the part it was on
+async function part(f,i,seen){
+  for(let k=0;;k++){
+    try{
+      const r=await fetch(f.parts[i]); if(!r.ok) throw new Error('part '+(i+1)+' answered '+r.status);
+      const rd=r.body.getReader(),bits=[]; let n=0;
+      for(;;){const {done,value}=await rd.read(); if(done) break; bits.push(value); n+=value.length; seen(i,n)}
+      if(n!==size(f,i)) throw new Error('part '+(i+1)+' was cut short');
+      return new Blob(bits);
+    }catch(e){ seen(i,0); if(k>=5) throw e; await new Promise(t=>setTimeout(t,1200*(k+1))) }
+  }
+}
+async function get(f){
+  const got=f.have.map(b=>b?b.size:0); $('bar').hidden=false;
+  const seen=(i,n)=>{got[i]=n; const t=got.reduce((a,b)=>a+b,0); $('bar').firstElementChild.style.width=(100*t/f.total)+'%'; say('Fetching: '+mb(t)+' of '+mb(f.total)+' MB. Keep this page open.')};
+  let next=0; const work=async()=>{while(next<f.parts.length){const i=next++; if(!f.have[i]) f.have[i]=await part(f,i,seen)}};
+  await Promise.all([work(),work()]); f.film=new Blob(f.have,{type:'video/mp4'});
+}
+for(const id of ['small','big']) $(id).addEventListener('click',async()=>{
+  const f=FILES[id],both=[$('small'),$('big')]; both.forEach(b=>b.disabled=true);
+  try{ if(!f.film) await get(f) }
+  catch(e){ say('The line dropped ('+e.message+'). What arrived is kept: press again to go on.'); both.forEach(b=>b.disabled=false); return }
+  $('bar').hidden=true;
+  let d=null; try{d=await window.claude?.use?.('downloads')}catch(e){}
+  if(!d) say('It is all here, but this view cannot save files. Open the page on claude.ai in a browser and it can.');
+  else try{ say('Asking to save it…'); await d.save({filename:f.name,data:f.film}); say('Saved as “'+f.name+'”.') }
+  catch(e){ say(e.code==='declined'?'Not saved. The film is still here: press the button again when you want it.':'It could not be saved here ('+(e.code||e.message)+'). Press again to retry; nothing needs fetching twice.') }
+  both.forEach(b=>b.disabled=false);
+});
+// the full size is offered only once all of it is here to be had
+fetch('__LAST__',{method:'HEAD'}).then(r=>{if(r.ok) $('big').hidden=false}).catch(()=>{});
+}
+</script></body></html>
