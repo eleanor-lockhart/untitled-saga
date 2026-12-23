@@ -21,8 +21,9 @@ They come from 155 corrections that a director had to send on one film. The firs
    A dark figure on a dark ground needs a hard edge of light on the side that faces the lamp. Somebody who acts is at least a fifth of the frame high. Nothing that is not the subject may be brighter than it. Fingers do not lie across the thing they are showing.
 2. **Can one see why?** (34.) The cause comes before the effect, or stands beside it, and the effect begins *while the cause is still moving*. A light comes from something in the picture. A touch is a shadow closing on a hand. If one thing does something to another, something is seen going across, in one colour.
    A fast event has a slow half before it: whatever is hit has been in plain sight for at least eight frames. Then hold. And in every shot something *happens*.
-3. **What else could it be?** (18.) Name three things it might be to somebody who has read nothing. We have made: a searchlight seen from the front (a porthole), a body of even rings (a vacuum hose), a ring of marks (a slice of kiwi), a filled wedge of sparks (a flag), a lit hem (a hook), two wreaths and a curve (a face), dust (stars).
-   The cure is nearly always unevenness, a side view, or showing what it is attached to.
+3. **What else could it be?** (18.) Name three things it might be to somebody who has read nothing. We have made: a searchlight seen from the front (a porthole), a body of even rings (a vacuum hose), a ring of marks (a slice of kiwi), a filled wedge of sparks (a flag), a lit hem (a hook), two wreaths and a curve (a face), dust (stars),
+   a device with a long barrel and a slot (a pistol), a seat with long bars (a gun; four hanging belts made it a seat), a thin white edge on an upper lip (a moustache, on a phone), a flask held at the hip (a guitar).
+   The cure is nearly always unevenness, a side view, showing what it is attached to, or showing it once at work.
 4. **Does it agree with the shots before and after?** (16.) Its brightness; how many of a thing there are; what is broken and what is still whole; which side of the screen; whose colour that is. Look at the neighbours' blocks: `make.py FILM sheet A B C`.
 5. **Is the light modelled?** (11.) Never a flat flood. At least three steps on anything lit, and black folds in it. A spot of light is light *on a surface*, with the surface's relief in it, not a disc.
 6. **What does the face say?** (9.) One word for each expression, a different word each time. Half-shut lids are sly. The white of the eye is the brightest thing in a lit face. The eyes look *at* something that is in the picture. Eyes first, then lids and brow, then the head, then the hands.
@@ -36,6 +37,7 @@ Read every picture you make. `strip` is for what a shot says, `run` for how an e
 - **A fast shot:** one big clear shape on a plain ground; a held beat before and after; the camera is late, never early; heavy things keep going when what carried them stops.
 - **A flash of less than a second:** one noun. Look at its middle frame at 320 wide and say what it is in five words. If you need a sixth, simplify.
 - **Something seen in many shots:** one model, with its *states* (whole, burnt, one arm gone) as numbers from the start.
+- **Where one part sits on another** (a head on a body, a hand round a lamp): draw the joint once from the side, close, at 1920, and measure where each part has its zero. On film 4 every head stood 58 mm too far forward, in nine shots, and nobody saw it for a whole night, because each head was good and each body was good.
 
 ## Rules
 
