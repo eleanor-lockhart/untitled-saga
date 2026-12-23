@@ -1,0 +1,72 @@
+"""Soldiers whose hands can move: _body of saga/shift/host/army.py, copied; both hands go where the lamp goes.   q = man(at, yaw, reach=(0, 0, 0), turn=0, lamp=1.)   reach: how far the lamp is from its place at the chest, in the soldier's own axes: to its left, forward, up. turn: the lamp turned about the way he faces, degrees"""
+import math
+import army
+from army import *
+from army import _lines
+from numba import njit
+BIG = .102                                                                                                    # the globe of the lamp, metres
+SOCK = 9                                                                                                      # the inside of the hole it leaves in him: black
+def man(at, yaw=-90., reach=(0., 0., 0.), turn=0., lamp=1., scale=1., look=0., nod=0.):
+    q = army.one(at, yaw, 0., 0., lamp, look, nod, scale); q[13], q[14], q[15] = reach[0], -reach[1], reach[2]; q[6] = math.radians(turn); return q                 # q[6] was the walk: these stand
+@njit(fastmath=True)
+def _ik(sx, sy, sz, wx, wy, wz, l1, l2):
+    """shoulder and wrist -> the elbow, hanging down and out"""
+    dx, dy, dz = wx - sx, wy - sy, wz - sz; L = math.sqrt(dx * dx + dy * dy + dz * dz) + 1e-9; k = max(L / (l1 + l2) * 1.002, 1.); l1 *= k; l2 *= k; ux, uy, uz = dx / L, dy / L, dz / L; a = (l1 * l1 - l2 * l2 + L * L) / (2 * L); h = math.sqrt(max(l1 * l1 - a * a, 0.)); px, py, pz = .55, .12, -1.; q = px * ux + py * uy + pz * uz; px -= q * ux; py -= q * uy; pz -= q * uz; n = math.sqrt(px * px + py * py + pz * pz) + 1e-9
+    return sx + ux * a + px / n * h, sy + uy * a + py / n * h, sz + uz * a + pz / n * h
+@njit(fastmath=True)
+def body(x, y, z, Q):
+    """at the origin: faces -y, x its left, z up"""
+    r = math.hypot(x, y * .9); far = max(r - .42, z - 1.86); LX, LY, LZ = Q[13], -.30 + Q[14], 1.245 + Q[15]; near = cap(x, y, z, 0., -.2, 1.3, LX, LY, LZ, .30, .22)
+    if min(far, near) > .25: return min(far, near), COAT
+    d = 1e9; m = COAT; lean = clamp(-Q[14] * .30, 0., .14); k = clamp((z - .8) / .6, 0., 1.); y0 = y; y = y + lean * k                                   # he leans a little into it
+    a = math.atan2(x, -y); k = clamp((1.05 - z) / .8, 0., 1.); f = .013 * math.sin(a * 6 + .6) * k
+    t = cap(x, y, z, 0., .015, 1.38, 0., .03, .30, .150, .235) + f; t = smin(t, ell(x, y - .01, z - 1.430, .222, .124, .112), .09)
+    if z < 1.1:
+        for q in range(2):
+            g = -1. if q == 0 else 1.; hx = g * .085; t = smin(t, cap(x, y, z, hx, .01, .86, hx, 0., .30, .10, .115), .07); b = cap(x, y, z, hx, .03, .095, hx, -.145, .065, .058, .047); b = max(b, -(z - .010))
+            if b < d: d = b; m = BOOT
+    hem = .185 + .020 * math.sin(a * 3); t = smax(t, hem - z, .015)
+    y = y0; ax = abs(x); wx, wy, wz = .082, LY + .048, LZ - .118; ex, ey, ez = _ik(.185, .005 - lean, 1.425, wx, wy, wz, .262, .300)
+    e = cap(ax, y, z, .185, .005 - lean, 1.425, ex, ey, ez, .074, .064); e = smin(e, cap(ax, y, z, ex, ey, ez, wx, wy, wz, .064, .050), .03); t = smin(t, e, .035) * .88
+    if t < d: d = t; m = COAT
+    y = y0 + lean
+    if y < -.04 and d < .12:                                                                                                          # where the lamp sits in him: a round hole in the coat, with a rim
+        q = math.hypot(x, z - 1.245); t = min(BIG + .004 - q, -y - .05)                                                              # nine centimetres deep, with a floor
+        if t > d and m == COAT: d = t; m = SOCK
+        t = max(math.hypot(q - BIG - .010, max(d - .012, 0.)) - .010, y + .06)
+        if t < d: d = t; m = IRON
+    if z > 1.35:
+        t = cap(x, y, z, 0., .01, 1.46, 0., .005, 1.57, .092, .078)
+        if t < d: d = t; m = COAT
+    hx, hy, hz = x, y - .005, z - 1.655; q = ln(hx, hy, hz) - .19
+    if q < d:
+        if q > .05: d = q
+        else:
+            a1, b1 = hx * Q[8] + hy * Q[9], -hx * Q[9] + hy * Q[8]; b2, c2 = b1 * Q[10] + hz * Q[11], -b1 * Q[11] + hz * Q[10]
+            t = ell(a1, b2 - .022, c2 - .016, .112, .136, .134); t = smin(t, ell(a1, b2 + .046, c2 + .030, .087, .086, .138), .085); t = max(t, -(c2 + .165))
+            if t < d: d = t; m = HELM
+    lx, ly, lz = x - LX, y0 - LY, z - LZ; q = ln(lx, ly, lz) - .20
+    if q < d:
+        if q > .05: d = q
+        else:
+            c, s = math.cos(Q[6]), math.sin(Q[6]); u, v = lx * c + lz * s, -lx * s + lz * c                                                            # the lamp turns in his hands
+            t = max(ln(u, ly, v) - BIG, abs(v) - BIG * .80)                                                                                # a globe between two caps, as big as it looks in the first film
+            if t < d: d = t; m = GLASS
+            t = min(cyl(u, ly, v - BIG * .86, BIG * .66, .012, .004), cyl(u, ly, v + BIG * .88, BIG * .70, .016, .004)); t = min(t, cap(u, ly, v, 0., 0., BIG * .9, 0., 0., BIG * 1.3, .030, .012)); t = min(t, math.hypot(math.hypot(ly, v) - BIG * 1.04, u) - .007)
+            if t < d: d = t; m = IRON
+            g = abs(u); t = cap(g, ly, v, .080, .045, -.115, .030, .0, -.110, .034, .028); t = smin(t, cap(g, ly, v, .084, .0, -.095, BIG + .012, -.020, -.020, .018, .014), .018)
+            if t < d: d = t; m = GLOVE
+    return d, m
+@njit(fastmath=True)
+def into(x, y, z, Q): x -= Q[0]; y -= Q[1]; z -= Q[2]; k = 1 / Q[12]; return (x * Q[3] + y * Q[4]) * k, (-x * Q[4] + y * Q[3]) * k, z * k
+@njit(fastmath=True)
+def glow(x, y, z, nx, ny, nz, m, Q):
+    """his own lamp on him, wherever it is"""
+    if m == GLASS: return Q[7]
+    a, b, c = into(x, y, z, Q); u, v, w = nx * Q[3] + ny * Q[4], -nx * Q[4] + ny * Q[3], nz; lx, ly, lz = Q[13] - a, -.30 + Q[14] - b, 1.262 + Q[15] - c; D = ln(lx, ly, lz) + 1e-9; g = max((u * lx + v * ly + w * lz) / D * .92 + .08, 0.) / (1 + (D / .34) ** 2)
+    if m == HELM: return Q[7] * (.40 * clamp(1. + Q[14] * 2.6, .15, 1.) + g * 2.8)                          # bone: it takes all the light there is, while the lamp is under it
+    if c < 1.17 + Q[15]: g *= .10 + .30 * clamp((c - .6) / .5, 0., 1.)
+    if m == COAT: g *= clamp(1. + (Q[14] - .10) * 5., .12, 1.)                                                      # and once it is out of him his chest is dark
+    return Q[7] * g * 1.6
+@njit(fastmath=True)
+def lines(x, y, z, nx, ny, nz, m, Q): a, b, c = into(x, y, z, Q); return _lines(a, b, c, nx, ny, nz, m, Q)
