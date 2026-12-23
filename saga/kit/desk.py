@@ -10,6 +10,8 @@
   stale [A ...] [--gate CMD]             stricter than fresh, and slow: draws one frame of every finished shot from the present code and compares it pixel by pixel. Once, at the very end
   shake [A ...]                          does a body jump there and back in every frame? It does when it is drawn on twos and the camera travels on ones: put WHERE it is on ones, only what it does on twos.
                                          A map for each shot (wip/desk/shake/A.png): a whole figure that glows is the fault; clouds are ruled lines, and a blow shakes on purpose
+  flips [A ...] [--n 12]                 what changes and is as before within four drawings: a lock that loses its light, a wall that goes out. Half a minute for a film. Rows of drawings, the longer ones first;
+                                         most of it is a hand going by, a shot, or a lamp that signals
   big A B ...                            four finished frames of a shot, large, in one picture (wip/desk/big/A.png), for somebody who has seen nothing yet and looks for mistakes only
   ears [WAV]                             the mix as a picture: spectrum and loudness, every cut marked. A silence that was planned must be there, and black
   hand A B ...                           hand shots over to be drawn (saga/kit/worker.sh FILM does it; start two). Again after every change
@@ -32,11 +34,12 @@ def grid(rows):
 def put(p, im): p.parent.mkdir(parents=True, exist_ok=True); cv2.imwrite(str(p), im); print(p, f'{im.shape[1]} x {im.shape[0]}')
 def when(p): return p.stat().st_mtime if p.exists() else 0.
 def finished(o, i): return sorted((o / f'final/1920/{i}').glob('f_*.png'))
+def drawn(o, i, h): return max(min(map(when, h)), when(o / f'done/{i}'))      # since when its frames are right. A frame which came out as before is not written again and keeps its old time
 
 def state(o, C):
     B = {k: [] for k in ('no block', 'not handed over', 'waiting', 'block is newer', 'done')}
     for i in C.ID:
-        b, f, fr = when(o / f'block/{i}.mp4'), when(o / f'ready/{i}'), finished(o, i); t = min(map(when, fr)) if fr else 0.
+        b, f, fr = when(o / f'block/{i}.mp4'), when(o / f'ready/{i}'), finished(o, i); t = drawn(o, i, fr) if fr else 0.
         B['no block' if not b else 'not handed over' if not f else 'waiting' if t < f else 'block is newer' if b > t + 5 else 'done'].append(i)
     print(time.strftime('%T'), len(C.ID), 'shots'); [print(f'{k:16}{len(v):4}  ', *v) for k, v in B.items()]; print('being drawn          ', *[p.name for p in (o / 'busy').glob('*')])
 def look(o, S, n, w):
@@ -88,10 +91,11 @@ def stale(film, o, S, gate):
     import subprocess
     for i in S:
         h = finished(o, i)
-        if not h or when(o / f'ready/{i}') > min(map(when, h)) or (o / f'busy/{i}').exists(): continue                                        # not drawn yet, or it will be drawn again anyway
+        if not h: print(f'{i:4} not compared: no finished frames', flush=True); continue
+        if when(o / f'ready/{i}') > drawn(o, i, h) or (o / f'busy/{i}').exists(): print(f'{i:4} not compared: it is to be drawn again', flush=True); continue
         f = h[len(h) * 2 // 5]; k = int(f.stem[2:]); t0 = time.time(); q = subprocess.run([*gate.split(), 'uv', 'run', 'python', str(KIT / 'make.py'), film, 'still', i, f'{k / 24 + .002:.4f}', '1920'], capture_output=True, text=True, cwd=ROOT); p = o / f'wip/{i}_{k:04d}.png'
         if when(p) < t0: print(f'{i:4} could not be drawn:', (q.stderr or q.stdout)[-200:].replace('\n', ' '), flush=True); continue
-        e = np.abs(cv2.imread(str(f)).astype(int) - cv2.imread(str(p))); print(f'{i:4} {"the same" if not e.any() else f"CHANGED: {100 * (e.max(2) > 24).mean():.2f}% of the picture. Hand it over again"}', flush=True)
+        e = np.abs(cv2.imread(str(f)).astype(int) - cv2.imread(str(p))); print(f'{i:4} {"the same" if not e.any() else f"the same but for rounding: {(e.max(2) > 0).sum()} pixels" if e.max() <= 24 and (e.max(2) > 0).mean() < .001 else f"CHANGED: {100 * (e.max(2) > 24).mean():.2f}% of the picture. Hand it over again"}', flush=True)
 def _shake(a):
     """of one shot: how often each place of the picture turns back by more than 3 px (at 1920), over two thirds of a second. Only where there is something to see: in a black wall with hardly a line the flow is noise"""
     o, i = a; cv2.setNumThreads(1); D = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM); g, L = [], []
@@ -111,6 +115,28 @@ def shake(o, S):
     for i, (k, q, x, y, a) in R:
         if a > .5: print(f'{i:4} {a:5.1f}% of the picture turns back in most frames, from {q / 24:.2f} s, worst at ({x},{y}); look at {o / f"wip/desk/shake/{i}.png"}')
     print(len(R), 'shots with a new picture in every frame looked at')
+def _flips(a):
+    """of one shot: the places that change and are as before again after one to four drawings"""
+    o, i = a; cv2.setNumThreads(1); A, K, R = [], [], []
+    for f in finished(o, i):
+        x = cv2.resize(cv2.imread(str(f)), (160, 90), interpolation=cv2.INTER_AREA).astype(np.float32)
+        if not A or np.abs(x - A[-1]).max() >= 2: A.append(x); K.append(f)
+    for n in (1, 2, 3, 4):
+        for k in range(1, len(A) - n):
+            s = (np.min([np.abs(A[j] - A[k - 1]).max(-1) for j in range(k, k + n)], 0) - 2.2 * np.abs(A[k + n] - A[k - 1]).max(-1) > 26).astype(np.uint8)
+            if s.sum() < 8: continue
+            st = cv2.connectedComponentsWithStats(s, connectivity=8)[2][1:]; x, y, w, h, m = map(int, st[st[:, 4].argmax()])
+            if m >= 8: R.append((m, i, n, (x / 1.6, y / .9, (x + w) / 1.6, (y + h) / .9), K[max(k - 3, 0):][:8], int(K[k].stem[2:])))
+    return sorted(R, key=lambda r: -r[0])[:3]
+def flips(o, S, n):
+    import concurrent.futures as cf
+    with cf.ProcessPoolExecutor(4) as ex: R = sorted([r for q in ex.map(_flips, [(o, i) for i in S]) for r in q], key=lambda r: (r[2] < 2, -r[0]))
+    rows = []
+    for m, i, d, (x0, y0, x1, y1), F, k in R[:n]:
+        print(f'{i:4} frame {k:4}, for {d} drawing{"s" * (d > 1)}, at x {x0:.0f}-{x1:.0f}, y {y0:.0f}-{y1:.0f} %'); q = min(max(x1 - x0, y1 - y0, 10) * .8, 50); cx, cy = (min(max(v, q), 100 - q) for v in ((x0 + x1) / 2, (y0 + y1) / 2)); row = []
+        for f in F: a = cv2.imread(str(f)); h, w = a.shape[:2]; row.append(cell(a[int((cy - q) / 100 * h):int((cy + q) / 100 * h), int((cx - q) / 100 * w):int((cx + q) / 100 * w)], 240, f'{i} {int(f.stem[2:])}'))
+        rows.append(np.hstack(row + [np.zeros_like(row[0])] * (8 - len(row))))
+    print(len(R), 'places in', len(S), 'shots'); h = min((r.shape[0] for r in rows), default=0); return np.vstack([r[:h] for r in rows]) if rows else np.zeros((9, 16, 3), np.uint8)
 def big(o, S):
     for i in S:
         h = finished(o, i)
@@ -133,9 +159,9 @@ def ears(C, wav):
     return grid(R)
 
 if __name__ == '__main__':
-    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); p.add_argument('film'); p.add_argument('what', choices='state look cuts frames fin fresh pairs stale shake big ears hand'.split()); p.add_argument('names', nargs='*'); p.add_argument('--n', type=int); p.add_argument('--w', type=int); p.add_argument('--step', type=int, default=2); p.add_argument('--cut'); p.add_argument('--gate', default=str(KIT / 'gate.sh')); p.add_argument('--out')
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); p.add_argument('film'); p.add_argument('what', choices='state look cuts frames fin fresh pairs stale shake flips big ears hand'.split()); p.add_argument('names', nargs='*'); p.add_argument('--n', type=int); p.add_argument('--w', type=int); p.add_argument('--step', type=int, default=2); p.add_argument('--cut'); p.add_argument('--gate', default=str(KIT / 'gate.sh')); p.add_argument('--out')
     a = p.parse_intermixed_args(); film, o = make.enter(a.film); import clock as C
-    out = pathlib.Path(a.out) if a.out else o / f'wip/desk/{a.what}.png'; bad = [i for i in a.names if a.what in ('look', 'fin', 'fresh', 'pairs', 'stale', 'shake', 'big', 'hand') and i not in C.ID]
+    out = pathlib.Path(a.out) if a.out else o / f'wip/desk/{a.what}.png'; bad = [i for i in a.names if a.what in ('look', 'fin', 'fresh', 'pairs', 'stale', 'shake', 'flips', 'big', 'hand') and i not in C.ID]
     if bad: raise SystemExit(f'there is no shot {" ".join(bad)}. There are: ' + ' '.join(C.ID))
     if a.what == 'state': state(o, C)
     elif a.what == 'look': put(out, look(o, a.names, a.n or 7, a.w or 270))
@@ -146,6 +172,7 @@ if __name__ == '__main__':
     elif a.what == 'pairs': put(out, pairs(o, a.names or C.ID, a.w or 460))
     elif a.what == 'stale': stale(str(film), o, a.names or C.ID, a.gate)
     elif a.what == 'shake': shake(o, a.names or C.ID)
+    elif a.what == 'flips': put(out, flips(o, a.names or C.ID, a.n or 12))
     elif a.what == 'big': big(o, a.names)
     elif a.what == 'ears': put(out, ears(C, a.names[0] if a.names else o / 'sound/mix.wav'))
     elif a.what == 'hand': (o / 'ready').mkdir(parents=True, exist_ok=True); [(o / f'ready/{i}').touch() for i in a.names]; print('handed over:', *a.names)
