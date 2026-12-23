@@ -1,0 +1,3 @@
+OURS=[('alison_1.png','Pleasant','The smile is for somebody else; the eyes are on you. Weakest: the smile may be sly and not empty, and she looks older than she is.','A woman with floating red hair, green eyes and three metal contacts in her cropped temple smiles past a dark figure'),
+('alison_2.png','The Wall Is Fine','Everything else agrees where the floor is. Weakest: her face is small and the jacket has no folds.','A red-haired woman stands on the wall of a mess room by glowing heels while a man waits in the doorway'),
+('alison_3.png','It Comes','She does not look. The lines of the air run from it to her hand. Weakest: she could be throwing it.','A red-haired woman looks away while an inhaler floats toward her open palm along curved lines')]

@@ -1,0 +1,4 @@
+saga/shift/tunnel/bore.py can be used (21:23). Read the top of the file; the example there runs: uv run python saga/shift/tunnel/bore.py -> out/shift/wip/bore_example.png
+A creature that lies on the wall: body(points, r, st=st) with points from wall(st, y, th, off). Its rings stand where the wall's stand. Your own surfaces: fill M T F K G D P Q B and call cut(), or paste(pic, img, Z).
+Units: radii of the way. 1 m = .0062. Colours: state('violet') and state('wrong').
+Since 22:45 also: spot() and scar() (a light that rakes over the wall, and old round marks in it), beam(..., end, taper), view(..., Rows). Nothing that was there has changed its name or its look.

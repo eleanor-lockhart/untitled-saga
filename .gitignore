@@ -9,3 +9,6 @@ out/
 
 # pictures from image generators: looked at, listed, never committed, never read by a renderer
 saga/boards/*/gen/
+
+# her own words and story notes stay on her machine, on every branch
+saga/*/WORDS.md

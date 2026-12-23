@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Screening room</title>
+<meta name="claude:search" content="A private screening page for the draft of a short engraved animated film. The film plays in one large frame with every shot marked under it; the viewer stops it and leaves a note at that second, then says which of the added story ideas to keep, change or cut. Also known as: dailies, rough cut review, timecoded notes, video feedback.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0a0a12;--seat:#1a1c3a;--line:#4b3f8f;--ink:#e8ecf4;--dim:#a9b1c4;--hot:#e0407a;--lamp:#ffd870}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:'Barlow Semi Condensed',Barlow,sans-serif;font-weight:700;line-height:1.08;margin:0;text-wrap:balance}h1{font-size:clamp(32px,4vw,46px)}h2{font-size:28px}
+p{margin:8px 0 0;max-width:68ch;color:var(--dim)}p b{color:var(--ink);font-weight:600}
+button,textarea{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--lamp);outline-offset:2px}
+.b{min-height:44px;padding:8px 16px;background:none;border:1.5px solid var(--line);border-radius:4px;font-weight:600}.b:hover{border-color:var(--ink)}.b[aria-pressed=true],.b.go{background:var(--hot);border-color:var(--hot);color:#0a0a12}
+textarea{width:100%;font-size:16px;background:var(--bg);border:1.5px solid var(--line);border-radius:4px;padding:10px 12px;min-height:64px;resize:vertical}textarea:focus{border-color:var(--ink);outline:none}
+#house{position:relative;background:#000;width:100%;max-width:calc((100dvh - 150px)*16/9);aspect-ratio:16/9;margin:0 auto}#house:fullscreen{max-width:none;width:100vw;height:100vh}
+#house video{position:absolute;inset:0;width:100%;height:100%;opacity:0}#house video.on{opacity:1}
+#big{position:absolute;inset:0;width:100%;border:0;background:#0a0a12cc center/cover;display:grid;place-items:center}#big span{display:block;padding:14px 26px;border-radius:4px;background:var(--hot);color:#0a0a12;font-weight:600;font-size:20px}#big[hidden]{display:none}
+#bar{max-width:1240px;margin:0 auto;padding:10px 16px 0}#track{position:relative;display:flex;gap:2px;height:34px;cursor:pointer;touch-action:none}#track i{display:block;background:var(--seat);border-radius:2px;position:relative;overflow:hidden}#track i b{position:absolute;inset:0;width:0;background:var(--line)}#track i:hover{outline:1.5px solid var(--dim)}
+#track i em{position:absolute;left:8px;top:7px;font:600 14px/20px 'Barlow Semi Condensed',Barlow,sans-serif;font-style:normal;white-space:nowrap;color:var(--ink);pointer-events:none}#track i.s em{display:none}@media(max-width:860px){#track i em{display:none}}
+#wait{position:absolute;inset:0;display:grid;place-content:center;gap:10px;background:#0a0a12e0;text-align:center;font-weight:600}#wait[hidden]{display:none}#wait u{display:block;width:min(320px,60vw);height:6px;background:var(--seat);border-radius:3px;overflow:hidden}#wait u b{display:block;height:100%;width:0;background:var(--lamp)}
+.dot{position:absolute;top:-5px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--lamp);border:0;padding:0;pointer-events:none}
+#tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}#now{color:var(--dim);font-variant-numeric:tabular-nums;margin-inline-end:auto;padding:0 4px}
+main{max-width:1240px;margin:0 auto;padding:34px 16px 80px;display:grid;gap:52px}
+.two{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:36px;align-items:start}@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+#write{display:grid;gap:10px;background:var(--seat);padding:16px;border-radius:4px;margin-top:16px}#write[hidden]{display:none}.r{display:flex;gap:8px;flex-wrap:wrap}
+ul{list-style:none;margin:14px 0 0;padding:0}.n{display:grid;grid-template-columns:72px minmax(0,1fr) 44px;gap:12px;padding:10px 0;border-top:1px solid var(--seat);align-items:start}.n button{padding:6px 8px}.n span{white-space:pre-wrap;padding-top:9px;overflow-wrap:anywhere}
+.a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;padding:14px 0;border-top:1px solid var(--seat);align-items:start}.a p{margin-top:2px}@media(max-width:640px){.a{grid-template-columns:minmax(0,1fr)}.a .b{justify-self:start}}
+.i{display:grid;grid-template-columns:240px minmax(0,1fr);gap:20px;padding:18px 0;border-top:1px solid var(--seat)}.i img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}.i .r{margin:10px 0}@media(max-width:640px){.i{grid-template-columns:minmax(0,1fr)}.n{grid-template-columns:66px minmax(0,1fr) 44px}}
+#say{position:fixed;left:16px;bottom:12px;margin:0;padding:6px 12px;background:var(--ink);color:#111;border-radius:3px;font-size:15px;z-index:9}#say:empty{display:none}
+</style></head><body>
+<div id="house"><video id="v0" playsinline preload="auto"></video><video id="v1" playsinline preload="auto"></video><div id="wait" hidden><span></span><u><b></b></u></div><button id="big" hidden><span>Play the film</span></button></div>
+<div id="bar"><div id="track" role="slider" tabindex="0" aria-label="Where in the film" aria-valuemin="0"></div>
+<div id="tools"><button class="b" id="pp">Play</button><span id="now">0:00</span><button class="b" id="note">Note here</button><button class="b" id="full">Full screen</button></div>
+<div id="write" hidden><b id="wt"></b><textarea id="wx" aria-label="Your note"></textarea><div class="r"><button class="b go" id="ws">Save note</button><button class="b" id="wc">Cancel</button></div></div></div>
+<main>
+<section class="two"><div><h1>__TITLE__</h1>__INTRO__</div><div><h2>Your notes</h2><p id="none">None yet. Press <b>Note here</b>, or the N key, at the moment you mean.</p><ul id="notes"></ul></div></section>
+<section><h2>What you asked for</h2><div id="asked"></div></section>
+<section><h2>Things I added this time</h2><p>None of these were in your notes. Each can come out, and I have written what the film does without it.</p><div id="ideas"></div></section>
+<section class="two"><div><h2>What should the next version do?</h2><p>Anything at all. The order of the shots, the pace, a face, a colour, the ending.</p><textarea id="next" aria-label="What should the next version do" style="margin-top:14px;min-height:130px"></textarea><p><button class="b" id="copy" hidden>Copy my notes</button></p></div><div>__CREDITS__</div></section>
+</main><p id="say" role="status"></p>
+<script>{
+const D=__DATA__,KEY='shift-screening-2',$=i=>document.getElementById(i),R=D.reels,S_=D.shots,TOTAL=D.total;
+let S={notes:{},ideas:{},film:{}},db=null,busy={},timers={},sayT,a=0,playing=false,blob=[],drag=false;
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o)S={...S,...o}}catch(e){}
+const V=[$('v0'),$('v1')],act=()=>V[a],oth=()=>V[1-a],reel=T=>{let i=R.length-1;while(i&&T<R[i].at)i--;return i},within=(L,T)=>L.find(s=>T<s.at+s.len)||L[L.length-1],shot=T=>within(S_,T),scene=T=>within(D.scenes,T).name,mm=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+const say=t=>{$('say').textContent=t;clearTimeout(sayT);sayT=setTimeout(()=>$('say').textContent='',t.length>20?6000:1400)};
+async function push(c,id){if(!db)return;const k=c+'/'+id;if(busy[k]){busy[k]=2;return}busy[k]=1;
+  try{S[c][id]?await db.doc(k).set(S[c][id]):await db.doc(k).delete();say('Saved')}catch(e){say('Not saved online. It is kept in this browser; use Copy my notes at the bottom.');$('copy').hidden=false}
+  const again=busy[k]==2;busy[k]=0;if(again)push(c,id)}
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+function put(c,id,patch,wait=0){S[c][id]={...S[c][id],...patch,at:new Date().toISOString()};keep();clearTimeout(timers[c+id]);timers[c+id]=setTimeout(()=>push(c,id),wait)}
+// A reel is played only when all of it is here (every byte counted), never from the network: a line that drops must not look like the end of a reel. If the next one is late the film waits, says so, and goes on by itself.
+let want=null,got=R.map(()=>0),shown=0;
+const T=()=>want?want.t:R[+act().dataset.k||0].at+(act().currentTime||0);
+function prep(i,e,t=0){if(i<0||i>=R.length||!blob[i])return;if(e.dataset.k!=i){e.dataset.k=i;e.src=blob[i];e.load()}if(e.readyState)e.currentTime=t;else e.onloadedmetadata=()=>{e.onloadedmetadata=null;e.currentTime=t}}
+function swap(){a=1-a;V.forEach((v,i)=>v.classList.toggle('on',i==a))}
+function wait(){const w=$('wait');w.hidden=!want;if(!want)return;const i=reel(want.t),n=got[i],m=R[i].bytes;w.querySelector('span').textContent=R[i].bad?'This part of the film did not arrive. Reload the page to try again.':`Loading the next part: ${Math.round(n/1048576)} of ${Math.round(m/1048576)} MB`;w.querySelector('b').style.width=n/m*100+'%'}
+function run(){act().play().catch(()=>{playing=false;$('pp').textContent='Play'})}
+function seek(t){t=Math.max(0,Math.min(t,TOTAL-.05));const i=reel(t);if(!blob[i]){act().pause();want={t};wait();tick(t);return}want=null;wait();
+  if(+act().dataset.k==i&&act().src){act().currentTime=t-R[i].at;if(playing&&act().paused)run()}else{prep(i,oth(),t-R[i].at);act().pause();swap();if(playing)run();prep(i+1,oth())}tick(t)}
+function play(p){playing=p;$('big').hidden=true;if(p&&!want){const o=oth();if(!o.dataset.un){o.dataset.un=1;const m=o.muted;o.muted=true;o.play().then(()=>{if(o!==act()){o.pause();o.currentTime=0}o.muted=m}).catch(()=>{o.muted=m})}run()}else if(!p)act().pause();$('pp').textContent=p?'Pause':'Play'}
+V.forEach(v=>{v.addEventListener('ended',()=>{if(v!==act())return;const i=+v.dataset.k;if(v.currentTime<R[i].len-.5){seek(R[i].at+v.currentTime+.05);return}if(i+1>=R.length){playing=false;$('pp').textContent='Play again';return}if(!blob[i+1]){want={t:R[i+1].at};wait();return}prep(i+1,oth());swap();run();prep(i+2,oth())});
+  v.addEventListener('error',()=>{if(v!==act()||!v.src||shown++>3)return;const t=T();delete v.dataset.k;seek(t)});v.addEventListener('timeupdate',()=>v===act()&&!drag&&!want&&tick(T()))});
+$('track').innerHTML=D.scenes.map(s=>`<i style="flex:${s.len} 1 0" class="${s.len/TOTAL<.055?'s':''}" title="${s.name}, ${mm(s.at)}"><b></b><em>${s.name}</em></i>`).join('');$('track').setAttribute('aria-valuemax',Math.round(TOTAL));
+const bars=[...$('track').querySelectorAll('b')];
+function tick(t){D.scenes.forEach((s,i)=>bars[i].style.width=Math.max(0,Math.min(1,(t-s.at)/s.len))*100+'%');$('now').textContent=`${mm(t)} of ${mm(TOTAL)}  ${scene(t)}`;$('track').setAttribute('aria-valuetext',`${mm(t)}, ${scene(t)}`);$('track').setAttribute('aria-valuenow',Math.round(t))}
+const at=e=>{const r=$('track').getBoundingClientRect();return Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*TOTAL};
+$('track').onpointerdown=e=>{drag=true;$('track').setPointerCapture(e.pointerId);seek(at(e))};$('track').onpointermove=e=>{if(drag)tick(at(e))};$('track').onpointerup=e=>{if(drag){drag=false;seek(at(e))}};
+$('track').onkeydown=e=>{const d={ArrowLeft:-2,ArrowRight:2}[e.key];if(d){e.preventDefault();seek(T()+d)}};
+$('pp').onclick=()=>{if($('pp').textContent=='Play again')seek(0);play(!playing)};$('big').onclick=()=>play(true);$('house').onclick=e=>{if(e.target.tagName=='VIDEO')play(!playing)};
+$('full').onclick=()=>{const h=$('house');(h.requestFullscreen?h.requestFullscreen():act().webkitEnterFullscreen?.call(act()))?.catch?.(()=>say('The browser refused full screen.'))};
+let nt=0;function write(){play(false);nt=T();$('write').hidden=false;$('wt').textContent=`At ${mm(nt)}, ${scene(nt)}`;$('wx').focus()}
+$('note').onclick=write;$('wc').onclick=()=>{$('write').hidden=true};$('ws').onclick=()=>{const t=$('wx').value.trim();if(!t){say('Write something first.');return}put('notes','n'+Date.now(),{t:+nt.toFixed(2),shot:shot(nt).id,scene:scene(nt),text:t});$('wx').value='';$('write').hidden=true;notes()};
+$('wx').onkeydown=e=>{if(e.key=='Enter'&&(e.metaKey||e.ctrlKey))$('ws').click()};
+function notes(){const L=Object.entries(S.notes).filter(x=>x[1]).sort((p,q)=>p[1].t-q[1].t);$('none').hidden=L.length>0;$('notes').replaceChildren(...L.map(([id,n])=>{const li=document.createElement('li');li.className='n';const b=document.createElement('button');b.className='b';b.textContent=mm(n.t);b.title=n.scene||n.shot;b.onclick=()=>{seek(n.t);scrollTo({top:0,behavior:'smooth'})};const s=document.createElement('span');s.textContent=n.text;const x=document.createElement('button');x.className='b';x.textContent='×';x.setAttribute('aria-label','Delete this note');x.onclick=()=>{delete S.notes[id];keep();push('notes',id);notes()};li.append(b,s,x);return li}));
+  $('track').querySelectorAll('.dot').forEach(d=>d.remove());L.forEach(([,n])=>{const d=document.createElement('span');d.className='dot';d.style.left=n.t/TOTAL*100+'%';$('track').append(d)})}
+const show=t=>{seek(t);scrollTo({top:0,behavior:'smooth'});play(true)};
+$('asked').innerHTML=D.asked.map(q=>`<div class="a"><div><b>${q.name}</b><p>${q.what}</p></div><button class="b" data-s="${q.t}">Show me, ${mm(q.t)}</button></div>`).join('');$('asked').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>show(+b.dataset.s));
+const W={keep:'Keep',change:'Change it',cut:'Cut it'};
+$('ideas').innerHTML=D.ideas.map(q=>`<div class="i" data-q="${q.id}"><img src="${q.img}" alt=""><div><b>${q.name}</b><p>${q.what}</p><p>${q.without}</p><div class="r">${Object.entries(W).map(([k,t])=>`<button class="b" data-v="${k}">${t}</button>`).join('')}<button class="b" data-s="${q.t}">Show me</button></div><textarea aria-label="About: ${q.name}" placeholder="Why, or what instead"></textarea></div></div>`).join('');
+function ideas(){document.querySelectorAll('.i').forEach(e=>{const id=e.dataset.q,m=S.ideas[id]||{};e.querySelectorAll('[data-v]').forEach(b=>{b.setAttribute('aria-pressed',m.v==b.dataset.v);b.onclick=()=>{put('ideas',id,{v:(S.ideas[id]||{}).v==b.dataset.v?null:b.dataset.v});ideas()}});const x=e.querySelector('textarea');if(document.activeElement!==x)x.value=m.note||'';x.oninput=()=>put('ideas',id,{note:x.value},900);e.querySelector('[data-s]').onclick=()=>show(+e.querySelector('[data-s]').dataset.s)})}
+const film=()=>{if(document.activeElement!==$('next'))$('next').value=S.film.whole?.next||''};$('next').oninput=()=>put('film','whole',{next:$('next').value},900);
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(S));say('Copied')}catch(e){say('The browser refused to copy.')}};
+addEventListener('keydown',e=>{if(/TEXTAREA|INPUT/.test(e.target.tagName)||e.metaKey||e.ctrlKey||e.altKey)return;if(e.key==' '&&e.target.tagName!='BUTTON'){e.preventDefault();play(!playing)}if(e.key.toLowerCase()=='n'){e.preventDefault();write()}});
+notes();ideas();film();tick(0);
+let from=0;const hot=self.claude?.hot,back=d=>{if(d?.open||d?.x){nt=d.nt||0;$('write').hidden=!d.open;$('wt').textContent=`At ${mm(nt)}, ${scene(nt)}`;$('wx').value=d.x||''}if(d?.t>1)from=d.t};  // a new version of the page must not eat a half-written note, or lose the place
+hot?.snapshot?.(()=>({t:T(),nt,open:!$('write').hidden,x:$('wx').value}));hot?.ready?hot.ready(back):back(hot?.data??{});
+const nap=ms=>new Promise(r=>setTimeout(r,ms)),all=R.reduce((s,r)=>s+r.bytes,0);
+// a line can drop (an error), or go silent (nothing at all, for ever): after 12 quiet seconds it is let go, and the reel goes on from the byte it had. It gives up after eight tries in a row that brought nothing
+async function get(i){const m=R[i].bytes;let P=[],n=0,last=-1,miss=0;while(n!==m&&miss<8){if(last>=0)await nap(Math.min(700*(miss+1),4000));const c=new AbortController();let z;const live=()=>{clearTimeout(z);z=setTimeout(()=>c.abort(),12000)};live();
+  try{const r=await fetch(R[i].f,{signal:c.signal,headers:n?{Range:`bytes=${n}-`}:{}});if(!r.ok)throw 0;if(n&&r.status!=206){P=[];n=0}const rd=r.body.getReader();for(;;){const{done,value}=await rd.read();if(done)break;live();P.push(value);n+=value.length;got[i]=n;if(want)wait();else if(!playing&&T()<.1)$('now').textContent=`Loading: ${Math.round(got.reduce((x,y)=>x+y)/1048576)} of ${Math.round(all/1048576)} MB`}}catch(e){}
+  clearTimeout(z);if(n===last&&n>m*.98)break;miss=n>last?0:miss+1;last=n}
+  if(n!==m&&n!==last)return false;if(n<m*.98)return false;blob[i]=URL.createObjectURL(new Blob(P,{type:'video/mp4'}));return true}
+(async()=>{V[0].classList.add('on');const left=R.map((_,i)=>i);
+  while(left.length){const w=want?reel(want.t):-1,i=left.includes(w)?w:left[0];left.splice(left.indexOf(i),1);if(!await get(i)){R[i].bad=1;wait();continue}
+    if(i==0&&!want){prep(0,act());if(!from){$('big').hidden=false;$('big').style.backgroundImage=`url(${D.poster})`}}else if(i==+act().dataset.k+1)prep(i,oth());
+    if(from&&i==reel(from)){$('big').hidden=true;const t=from;from=0;seek(t)}else if(want&&reel(want.t)==i)seek(want.t)}
+  if(!playing&&T()<.1)tick(0)})();
+(async()=>{const slow=setTimeout(()=>say('Still connecting. Notes are kept in this browser until then.'),10000);db=await (self.claude?.use?.('db')??null);clearTimeout(slow);
+  if(!db){$('copy').hidden=false;return}
+  for(const c of ['notes','ideas','film'])try{const s=await db.collection(c).get(),seen={};s.docs.forEach(d=>{const v=d.data();seen[d.id]=1;if(!(S[c][d.id]?.at>v.at))S[c][d.id]={...v};else if(S[c][d.id].at!=v.at)push(c,d.id)});
+      Object.keys(S[c]).forEach(id=>{if(!seen[id])push(c,id)})}catch(e){$('copy').hidden=false;say('Could not read saved notes. New ones are kept in this browser.')}
+  notes();ideas();film()})();
+}</script></body></html>

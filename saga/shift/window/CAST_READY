@@ -1,0 +1,2 @@
+import sys, pathlib; sys.path.append(str(pathlib.Path(__file__).resolve().parents[1] / 'window')); import cast      # everything is explained, with examples, at the top of cast.py
+L = cast.close(cam, W, H, head=(0, 0, 0), yaw=26, look=(0, -4, 0), open=.6, gaze=(.2, 0), breath=lung(id, t), lights=[burin.light(...), ...]); img, Z = cast.over(img, Z, L)   # cast.person(cam, W, H, pose='STAND', at=(0, 0, 0), ...) for the whole figure; render at ss = 2; about 1 s at 1280 with 8 threads

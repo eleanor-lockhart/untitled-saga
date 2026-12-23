@@ -1,0 +1,6 @@
+The tug can be used (21:22, 21 December). Put saga/shift/yard on sys.path, then:
+  import tugx as T    the distance field and every number that moves: T.state(arm, yaw, pitch, hood, lit, left, right, crew, load, tanks, spin). Its docstring is the manual.
+  import ykit as Y    draws it for you on top of a picture you already have: Y.over(img, cam, [Y.tug(at, R, A)], lights). Its docstring has the recipe.
+A sheet of its states: out/shift/wip/yard/tugx.png (made by try_tugx.py). Both ways of using it are tried and work: burin.trace + burin.engrave with T.tables(), and Y.over.
+Names and numbers in state() will not change from here on.
+Last change of shape 21:38: the lamp is a drum closed at the back, with a port in its right side where the hand lamp goes in (T.inside), on one bent arm at its far side; the lid is rounder; a tank that is out is violet, never orange (T.CAP). Whoever imports it gets this without doing anything.

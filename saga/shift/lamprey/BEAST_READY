@@ -1,0 +1,7 @@
+The creature can be used (21 December). Put saga/shift/lamprey on sys.path, then  from beast import *  . The top of beast.py is the manual.
+  b = Beast(P, r=R0, side=..., gape=1., turn=.3, tilt=(.2, 0), pores=1.)      P: points along its middle, HEAD FIRST, in bore's radii
+  pic = bore.view(cam, st, W, H, ...); draw(pic.img, pic.Z, cam, b, st=st, halo=6); im = bore.done(pic)      it is lit as the wall is, and hidden by what is nearer
+Coming up behind: put the head at the near end of P (between us and where we came from), the rest running back along the way; side= towards the camera, so that the seven pores show.
+CHANGED since the first version, no names lost: R0 is now .104 (it was .0698: half as thick again); segments of uneven length, lit from one side; pores with lids. New: thick, pore0 (Beast); mouth, teeth, deeper, catch, key, flank (draw).
+catch= seven numbers: the lamp finds only the points of the teeth. flank=.2 if the lamp makes its whole side yellow.
+A sheet of it: out/shift/wip/beast.png (uv run python saga/shift/lamprey/beast.py). About .15 s a picture at 1280.

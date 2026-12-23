@@ -1,0 +1,2 @@
+from print_ import ink, ink_px, back, SHADE, HALF, table;  in numba:  r = ink(u, v)  -> register 0..15, -1 = no paper. u -1..1 across the OPEN print (0 the crease, the man is u > 0), v -1..1 up. Half size in metres: HALF = (.07, .05)
+small or far away: ink_px(u, v, px) with px = one sample in centimetres. To let a light play on it: material = OFFSET + r with ramp SHADE[r]. table(w) gives the whole picture as an int8 array of registers. Picture: out/shift/wip/print.png
