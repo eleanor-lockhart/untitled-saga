@@ -1,6 +1,6 @@
 # Untitled Saga: start here (for any agent)
 
-**You are on the branch `unfinished`: films that are still being made. SPOILERS in `saga/alison/` and `saga/shift/`.** The finished work is on `main`.
+**You are on the branch `unfinished`: films that are still being made. SPOILERS in `saga/shift/`, `saga/alison/` and `saga/dock/` (the second, third and fourth film, in that order).** The finished work is on `main`.
 
 A fork of `fablepaint` (remote `upstream`) for a series of low-dialogue, stylistic animated films by Ellie Lockhart.
 **Saga work happens in `saga/`. Read `saga/MAKING.md` (how a film is made) and `saga/STYLE.md` (how it looks), then only what the table
@@ -47,7 +47,7 @@ Rules of the house:
 - You cannot see what your own picture says. Before calling a piece finished, write your verdict down, then
   have a cold reader narrate it (`saga/kit/make.py FILM read` for a saga film, `backlot/reader.py` for the rest) and compare.
 - An unfinished film lives on the branch `unfinished` of the public repository, and not on `main` (Ellie, 22 December 2026: people find spoilers only
-  if they look for them). `saga/alison/` and `saga/shift/` are such films. On `main` and in the gallery nothing tells their story, and it goes in no prompt to an outside service.
+  if they look for them). `saga/shift/`, `saga/alison/` and `saga/dock/` are such films. On `main` and in the gallery nothing tells their story, and it goes in no prompt to an outside service.
   Her own words and story notes (`saga/story/*.local.md`, `saga/*/WORDS.md`), what is still to be revealed, and generated pictures go on no branch: on Ellie's machine they are files which git does not list.
 - A guide changes when a piece teaches something. Write the critique in that folder's journal first, then
   change its `STYLE.md` and add a changelog line. A library defect is fixed in the library, with a test, the
