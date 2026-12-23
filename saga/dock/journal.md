@@ -79,3 +79,11 @@ Thirty shots had been drawn again since the first hunt, and nobody but me had se
 - **Smaller:** the small hand in R2 has a cuff to come out of; the strap behind Alison's buckle (F9) has lines like everything else, and goes round her neck into the dark, where it had been a flat card with two cut ends.
 
 **What it taught.** Five things that mattered in thirty repaired shots is not much less than the first hunt found in the others: *a repair is a new drawing and has not been looked at.* And four of the seven are one kind of fault: **a thing that ends, or begins, in nothing.** The flower without a muzzle, the inhaler without a pocket, the hand without a sleeve, the face without an edge. One can look for that, shot by shot, in a minute each.
+
+### After the sixth pass (04:25 to 04:45)
+
+- The whole film: 9,431 frames, nothing missing. Flashing 3.6% of the whole picture, 18% in the worst window, no frame over the limit. Sound −16.0 LUFS, −1.2 dBTP.
+- `stale` over all 84 shots, because shared files had been touched: all the same. (R5 differs in a handful of pixels: a shared part was compiled again.)
+- One look over a large picture of every shot with the new question, *does anything begin or end in nothing?* Nothing more was found.
+- `check` needs more than 3 GB on a film of this length: give it the big place.
+- Still true: nobody has *listened* to it.
