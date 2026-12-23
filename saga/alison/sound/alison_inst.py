@@ -153,3 +153,31 @@ def tunnel_air(dur, k, m=50):
     n = N(dur); t = np.arange(n) / SR; o = []
     for s in (0, 1): f = hz(m); y = np.sin(TAU * f * t + s) + .8 * np.sin(TAU * f * 1.0028 * t) + .5 * np.sin(TAU * f * 1.4983 * t + s) * (1 + .5 * wander(n, .3, k)) + .22 * np.sin(TAU * f * 2.8284 * t) * (.5 + .5 * wander(n, .4, k + 1)); o.append(rms1(y) + .5 * rms1(filt(white(n, k + 3 + s), 200, 1100, 1)) * (1 + .5 * wander(n, .35, k + 5 + s)))
     return rms1(np.c_[o[0], o[1]])
+# ---------------------------------------------------------------------------------------------------------------- draft 2: the hiding place, the guns, the fight
+def snick(k, f=1400., ring=.03, body=.35):
+    """a machined part meeting another: very short, exact, a little wood in it. Close to the ear and pleasant there"""
+    n = N(.05 + 3 * ring); t = np.arange(n) / SR; x = modes(np.array([1, 1.62, 2.74, 4.1]) * f, np.array([1.6, 1.0, .6, .35]) * ring * 2, (1, .55, .35, .16), n / SR, k, .0005)[:n]; m = N(.012); x[:m] += .30 * filt(white(m, k), 700, 4200, 1) * np.exp(-tt(.012) / .003)
+    return peak1(fade(soft(x + body * np.sin(TAU * f * .36 * t) * np.exp(-t / .014), 5500), .0006, .01))
+def slide_(dur, k, lo=500, hi=2600):
+    """a plate moving on its rail: felt and oil"""
+    n = N(dur); u = np.arange(n) / n; return peak1(fade(filt(white(n, k), lo, hi, 1) * np.sin(np.pi * u) ** .8 * (.75 + .25 * wander(n, 45, k + 1)), .01, .02))
+def thread_(dur, k, f=1500.):
+    """a thread turning, seen close: fine, even, oiled. A tone rather than a scratch"""
+    n = N(dur); u = np.arange(n) / n; v = np.sin(np.pi * u) ** .6; ph = np.cumsum(9 + 40 * v) / SR; return peak1(fade(res(white(n, k), f, 16) * (.35 + .65 * np.exp(-(ph % 1) * 5)) * v, .01, .03))
+def awake(dur, k, m=86):
+    """the ion family, awake: thin glass, held a long way off"""
+    x = K.bowed(m, dur, k, .3) + .5 * K.bowed(m - 12, dur, k + 20, .2) + .3 * K.bowed(m + 7, dur, k + 40, .2); return peak1(fade(soft(x, 5000), .06, .10))
+def ember(dur, k, m=38):
+    """the plasma family: a coal somebody blows on. Low, round, with a fifth in it"""
+    n = N(dur); t = np.arange(n) / SR; y = np.tanh(1.3 * osc(np.full(n, hz(m)), [(1, .8), (2, 1), (3, .7), (4, .45), (6, .25)]) * (1 + .22 * np.sin(TAU * 5.5 * t) + .12 * wander(n, 9, k))); return peak1(fade(filt(y, 50, 1500, 1) + .10 * rms1(filt(white(n, k + 1), 200, 900, 1)), .09, .12))
+def powerdown(dur, k, a=294., b=36.):
+    """a magnet that has lost its floor"""
+    n = N(dur); t = np.arange(n) / SR; return peak1(fade(osc(sweep(n, (0, a), (.10, a * .8), (dur, b)), [(1, 1), (2, .6), (3, .35), (5, .15)]) * (1 - t / dur) ** .8 * (1 + .25 * np.sin(TAU * np.cumsum(30 - 22 * t / dur) / SR)), .001, .05))
+def breaking(k, many=16, dur=1.3):
+    """small lamps, broken: a burst, and the pieces go on ringing against each other, because nothing falls"""
+    r = rng(k); n = N(dur + .6); x = np.zeros((n, 2)); b = N(.07); x[:b] += st(.8 * filt(white(b, k), 900, 5000, 1) * np.exp(-tt(.07) / .018))
+    for j in range(many): i = N(dur * r.beta(1, 3.2)); f = r.uniform(1300, 3600); y = modes((f, 1.51 * f), (.16, .09), (1, .4), .3, k + j, .0006); m = min(len(y), n - i); x[i:i + m] += pan2(y[:m] * r.uniform(.12, .55), r.uniform(-.8, .5))
+    return peak1(fade(soft(x, 5500), .0006, .15))
+def pant(k, dur=.62, f=700):
+    """in, and out: somebody who has just thrown somebody"""
+    a, b = sharp_breath(k, .40 * dur, f * 1.25) * .55, sigh(k + 1, .60 * dur); return np.r_[a, b]

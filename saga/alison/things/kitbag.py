@@ -1,23 +1,25 @@
 """Inserts out of parts: one scene for all of them, so it is compiled once. A shot is a list of things: part(KIND, at, fwd, up, scale, a, b, c, e), hands, and lights.   shoot(...) -> a finished frame, or the registers' float picture to draw into."""
 import sys, math, pathlib; ROOT = pathlib.Path(__file__).resolve().parents[3]; sys.path[:0] = [str(ROOT / 'saga'), str(ROOT / 'saga/alison/common'), str(ROOT / 'saga/kit')]
-import crimson, numpy as np, cv2, burin, hand as HD, arms, fast; fast.on()
+import crimson, numpy as np, cv2, burin, hand as HD, arms, niche, fast; fast.on()
 from numba import njit
 from burin import Cam, light, ln, clamp, smin, smax, ell, cap, box, cyl
 from arms import tor, cyx
-ION, PLASMA, RIFLE, BATON, INHALER, TAG, SCREW, PLATE, BOOT, TABLET, KNOB, KEY, BULB, TUBE, LIMB, HOLSTER, BALL, TORUS, WALL, GRATE, SLIT, CORD, CRATE, SPANNER = range(24)
+ION, PLASMA, RIFLE, BATON, INHALER, TAG, SCREW, PLATE, BOOT, TABLET, KNOB, KEY, BULB, TUBE, LIMB, HOLSTER, BALL, TORUS, WALL, GRATE, SLIT, CORD, CRATE, SPANNER, NICHE = range(25)
 # materials: 0..4 her hand, 5..9 the navigator's, 10..21 arms, then these
 WALLM, FLOORM, LEATHER, TRIM, SCREEN, LAMPE, LAMPC, LAMPOFF, REDCORD, BOOTM = range(22, 32)
-RA = np.zeros((40, 8), np.int64); NR = np.full(40, 2, np.int64); OWN = np.ones(40, np.int64)
+NI = 40                                                                                 # the hiding place's materials begin here (common/niche.py)
+RA = np.zeros((64, 8), np.int64); NR = np.full(64, 2, np.int64); OWN = np.ones(64, np.int64)
 def ramp(m, r, own=1): RA[m] = 0; RA[m, :len(r)] = r; NR[m] = len(r); OWN[m] = own
 for m, r in {0: [0, 2, 3, 9, 10], 1: [0, 0, 1, 2], 2: [0, 1, 2, 8], 3: [0, 1, 2], 4: [2, 3, 9, 10], 5: [0, 2, 14, 14, 15], 6: [2, 14, 9, 10], 7: [0, 1, 2, 8], 8: [0, 1, 2], 9: [0, 2, 14, 14, 15], WALLM: [0, 1, 2, 3], FLOORM: [0, 1, 2, 8, 9], LEATHER: [0, 0, 1, 2, 3], TRIM: [0, 1, 8, 9, 10], SCREEN: [0, 1], LAMPE: [13, 14, 15], LAMPC: [11, 12, 10], LAMPOFF: [0, 1, 2], REDCORD: [0, 13, 13], BOOTM: [0, 1, 2, 3, 9], 32: [0, 1, 2, 3, 9], 37: [1, 9]}.items(): ramp(m, r)
 for m, r in arms.RAMPS.items(): ramp(10 + m, r)
-OWN[[5, 10, 11, 17, TRIM, BOOTM]] = 0
+OWN[[5, 10, 11, 17, TRIM, BOOTM]] = 0; RA[NI:], NR[NI:], OWN[NI:] = niche.tables()
 S = 20                                                                                 # numbers a part: 13 of its place, kind, four of its own, a radius, material
 def part(kind, at, fwd=(1, 0, 0), up=(0, 0, 1), scale=1., a=0., b=0., c=0., e=0., r=1., m=-1): return np.concatenate([arms.put(at, fwd, up, scale), [kind, a, b, c, e, r * scale, m]])
 @njit(fastmath=True)
-def one(k, x, y, z, a, b, c, e, mm):
-    if k == 0: d, m = arms.ion(x, y, z, a); return d, m + 10
-    if k == 1: d, m = arms.plasma(x, y, z); return d, m + 10
+def one(k, x, y, z, a, b, c, e, mm, P):
+    if k == 24: d, m = niche.sdf(x, y, z, P, P.shape[0] - 40); return d, m + 40       # (all of the hiding place: its state is the end of P)
+    if k == 0: d, m = arms.ion(x, y, z, a, b, c); return d, m + 10
+    if k == 1: d, m = arms.plasma(x, y, z, a); return d, m + 10
     if k == 2: d, m = arms.rifle(x, y, z, a); return d, m + 10
     if k == 3: d, m = arms.baton(x, y, z, a); return d, (m + 10 if m != 4 or b > 0 else 10)
     if k == 4:
@@ -62,8 +64,8 @@ def one(k, x, y, z, a, b, c, e, mm):
     if k == 12: d = cyx(x, y, z, .0115, .006, .002); q = ell(x - .005, y, z, .010, .0090, .0090); return (q, int(mm)) if q < d else (d, 11)
     if k == 13: return cyx(x, y, z, a, b, c), int(mm)
     if k == 14: return cap(x, y, z, -c, 0, 0, c, 0, 0, a, b), int(mm)
-    if k == 15:                                                                         # an open holster on a hip: the mouth up (+z)
-        d = max(box(x, y, z, .034, .026, .080, .012), -box(x, y, z - .02, .026, .018, .080, .008)); m = LEATHER; q = max(abs(box(x, y, z - .070, .037, .029, .006, .008)), -1.)
+    if k == 15:                                                                         # an open holster on a hip: the mouth up (+z), its front (-y) open down to a cup at the foot
+        d = max(box(x, y, z, .034, .026, .080, .012), -box(x, y, z - .02, .026, .018, .080, .008)); d = max(d, -box(x, y + .030, z - .02, .021, .026, .070, .006)); m = LEATHER; q = max(box(x, y, z - .070, .037, .029, .006, .008), -box(x, y + .012, z - .070, .0255, .030, .05, .004))
         if q < d: d = q; m = TRIM
         return d, m
     if k == 16: return ln(x, y, z) - a, int(mm)
@@ -96,7 +98,7 @@ def scene(x, y, z, P):
         if q < d:
             if q > .03 * P[o + 12]: d = q
             else:
-                X, Y, Z = arms.loc(x, y, z, P, o); q, mm = one(k, X, Y, Z, P[o + 14], P[o + 15], P[o + 16], P[o + 17], P[o + 19]); q *= P[o + 12]
+                X, Y, Z = arms.loc(x, y, z, P, o); q, mm = one(k, X, Y, Z, P[o + 14], P[o + 15], P[o + 16], P[o + 17], P[o + 19], P); q *= P[o + 12]
                 if q < d: d = q; m = mm
         o += S
     return d * .94, m
@@ -111,10 +113,11 @@ def phase(x, y, z, nx, ny, nz, m, P):
     for i in range(n):
         q = ln(x - P[o], y - P[o + 1], z - P[o + 2]) - P[o + 18]
         if q < .03:
-            X, Y, Z = arms.loc(x, y, z, P, o); k = int(P[o + 13]); q = abs(one(k, X, Y, Z, P[o + 14], P[o + 15], P[o + 16], P[o + 17], P[o + 19])[0]) * P[o + 12]
+            X, Y, Z = arms.loc(x, y, z, P, o); k = int(P[o + 13]); q = abs(one(k, X, Y, Z, P[o + 14], P[o + 15], P[o + 16], P[o + 17], P[o + 19], P)[0]) * P[o + 12]
             if q < best:
                 best = q; g = P[o + 12]; X *= g; Y *= g; Z *= g
-                if k == 18: r = Z + .25 * X
+                if k == 24: r = niche.ruling(X, Y, Z, nx, ny, nz, m - 40)
+                elif k == 18: r = Z + .25 * X
                 elif k == 19: r = Y * .8 + X * .1
                 elif k in (2, 3, 0, 14, 23): r = Z + .30 * Y + .15 * X
                 elif k == 8: r = Z - .5 * X if Z > .14 else Z + .9 * X
@@ -122,15 +125,15 @@ def phase(x, y, z, nx, ny, nz, m, P):
                 else: r = Z + .35 * X
         o += S
     return r * f
-def pack(parts, hands, f=700., fh=1.): return np.concatenate([[len(parts), len(hands), f, fh]] + [np.concatenate([[off], h]) for off, h in hands] + list(parts))
+def pack(parts, hands, f=700., fh=1., place=None): return np.concatenate([[len(parts), len(hands), f, fh]] + [np.concatenate([[off], h]) for off, h in hands] + list(parts) + [np.zeros(40) if place is None else place])
 def bound(parts):                                                                        # the radius of each part, where nobody gave one
-    R = {ION: .29, PLASMA: .21, RIFLE: .70, BATON: .44, INHALER: .10, TAG: .035, SCREW: .055, BOOT: .56, TABLET: .20, KNOB: .06, KEY: .10, BULB: .02, HOLSTER: .11, WALL: 1e3, GRATE: 1e3, SPANNER: .15}
+    R = {ION: .29, PLASMA: .21, RIFLE: .80, BATON: .44, INHALER: .10, TAG: .035, SCREW: .055, BOOT: .56, TABLET: .20, KNOB: .06, KEY: .10, BULB: .02, HOLSTER: .12, WALL: 1e3, GRATE: 1e3, NICHE: 1e3, SPANNER: .15}
     for p in parts:
-        k = int(p[13]); a, b, c, e = p[14:18]; r = R.get(k) or {PLATE: math.sqrt(a * a + b * b + c * c), SLIT: math.sqrt(a * a + b * b + c * c), TUBE: math.hypot(a, b), LIMB: c + max(a, b), BALL: a, TORUS: a + b, CRATE: a * 1.8}[k]; p[18] = r * p[12] * 1.02
+        k = int(p[13]); a, b, c, e = p[14:18]; R[ION] = .29 + .10 * b; r = R.get(k) or {PLATE: math.sqrt(a * a + b * b + c * c), SLIT: math.sqrt(a * a + b * b + c * c), TUBE: math.hypot(a, b), LIMB: c + max(a, b), BALL: a, TORUS: a + b, CRATE: a * 1.8}[k]; p[18] = r * p[12] * 1.02
     return parts
-def shoot(cam, parts, hands, lights, W, H, ss=2, amb=.06, f=700., fh=1., far=6., bg=None, over=None, tone=None, bend=None, lin=False, pitch=6.6):
-    """bg: (M, T, F) for where nothing is, or None for black. over(img, Z, M, w, h): draw into the linear picture. tone(M, T, K, Z): change the light before it is cut"""
-    w, h = W * ss, H * ss; P = pack(bound([p.copy() for p in parts]), hands, f, fh); M, T, F, K, Z = burin.trace(scene, phase, w, h, cam.row(), P, np.array(lights, float), far, amb, .5 / cam.mm * 36 / w)
+def shoot(cam, parts, hands, lights, W, H, ss=2, amb=.06, f=700., fh=1., far=6., bg=None, over=None, tone=None, bend=None, lin=False, pitch=6.6, place=None):
+    """place: niche.state(...), with a part(NICHE, (0, 0, 0)) among the parts. bg: (M, T, F) for where nothing is, or None for black. over(img, Z, M, w, h): draw into the linear picture. tone(M, T, K, Z): change the light before it is cut"""
+    w, h = W * ss, H * ss; P = pack(bound([p.copy() for p in parts]), hands, f, fh, place); M, T, F, K, Z = burin.trace(scene, phase, w, h, cam.row(), P, np.array(lights, float), far, amb, .5 / cam.mm * 36 / w)
     for m, v in ((12, .85), (13, .80), (14, .97), (LAMPE, .75), (LAMPC, .8)): k = M == m; T[k] = np.maximum(T[k] * .5 + v * .6, v)
     k = (M >= 0) & (M < 5); T[k] = np.minimum(.86 * (1 - np.exp(-T[k] * 1.25)) / .8, .86); k = M == LEATHER; T[k] = np.minimum(T[k] * 1.7 + .05, .9)
     if tone is not None: tone(M, T, K, Z)

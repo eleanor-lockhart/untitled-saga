@@ -1,6 +1,6 @@
 """On deck: M1 the mess (weightless), M2, M3, M4 the bridge (there is a down). People from common/people.py, bubbles from common/bubble.py."""
 import sys, math, pathlib; ROOT = pathlib.Path(__file__).resolve().parents[3]; sys.path[:0] = [str(ROOT / 'saga'), str(ROOT / 'saga/alison/common'), str(ROOT / 'saga/kit')]
-import crimson, numpy as np, cv2, burin, bubble, fast; fast.on()
+import crimson, numpy as np, cv2, burin, bubble, arms, fast; fast.on()
 from numba import njit
 from burin import Cam, light, ln, clamp, smin, ell, cap, box, cyl
 from ease import sm, mix, two, keys
@@ -76,6 +76,13 @@ def scene(x, y, z, P):
             if q < d: d = q; m = CUP
             q = cap(x, y, z, -.30, .10, .012, -.12, .02, .012, .012, .012); q = min(q, box(x * .9 + y * .43 + .05, -x * .43 + y * .9 - 1.0, z - .012, .15, .10, .012, .008)); q = min(q, cyl(x + 1.0, y - .55, z - .008, .05, .012, .003))
             if q < d: d = q; m = TRIMM
+        if P[22] > .5:                                                                  # her ion pistol (common/arms.py): place in P[8:21], how awake in P[21]
+            q = ln(x - P[8], y - P[9], z - P[10]) - .32 * P[20]
+            if q < d:
+                if q > .05: d = q
+                else:
+                    X, Y, Z = arms.loc(x, y, z, P, 8); q, mm = arms.ion(X, Y, Z, P[21]); q *= P[20]
+                    if q < d: d = q; m = CUP if mm == arms.STEEL else 28 if mm == arms.RING else CHAIR if mm == arms.DARK else DESK
     q, mm = people(x, y, z, P)
     if q < d: d = q; m = mm
     return d * .92, m
@@ -156,8 +163,9 @@ def M4(t, W, H):
     tt = two(t); g = sm(1.8, 2.9, tt) * (.92 + .08 * math.sin(tt * 23))
     eng = lambda t: pose('engineer', at=(-1.55, 2.35, 0), A=frame((.12, 1, 0)), handr=(.30, .34, 1.0), handl=(-.3, .34, 1.0), chest=(0, 8, 2 * math.sin(t * .8)))
     cap_ = lambda t: pose('captain', at=(-.35, 2.40, 0), A=frame((-.12, 1, 0)), handr=(.30, .35, 1.12), handl=(-.3, .36, 1.12), chest=(0, 6, 1.5 * math.sin(t * .7 + 2)), head=(0, 6, 0))
-    ali = lambda t: pose('alison', at=(.62, -.55, 0), A=frame((-.38, 1, 0)), handr=(.10, -.27, .98), elbr=(1, -.5, 0), fr=(-.35, -.35, -.35), nr=(0, -1, .1), curlr=.95, handl=(-.33, .05, .98), chest=(0, 2, 0), head=(6, 0, 0), armed='baton', lit=sm(1.8, 2.9, t))
-    fs = [eng, cap_, ali]; ps = [f(tt) for f in fs]; P = pack(ps, bridge(0)); cam = Cam((.15, -2.75, 1.42), (-.12, 1.0, 1.24), 36); ht = ps[2]['P']; hx = A_((.62, -.95, .95)); L = [light(1, (0, 5.2, 2.1), 1.9, 10, 3.2), light(0, (-.6, -.5, .6), .5, -1), light(1, (2.9, 2.0, 2.2), 2.2, -1, 2.4), light(1, (-3.2, 1.6, 2.4), 1.6, -1, 2.4)] + [light(1, tuple(hx + (0, -.12, 0)), 1.8 * g, 12, .32)] * (g > .02)
+    ali = lambda t: pose('alison', at=(.62, -.55, 0), A=frame((-.38, 1, 0)), handr=(.10, -.27, .98), elbr=(1, -.5, 0), fr=(-.35, -.35, -.35), nr=(0, -1, .1), curlr=.95, handl=(-.33, .05, .98), chest=(0, 2, 0), head=(6, 0, 0))
+    fs = [eng, cap_, ali]; ps = [f(tt) for f in fs]; P = pack(ps, bridge(0)); cam = Cam((.15, -2.75, 1.42), (-.12, 1.0, 1.24), 36); o, X = ps[2]['handR']; gf = unit(A_((-.90, .10, .42))); gu = unit(A_((.42, -.12, .90))); gat = o + (X[1] * .080 + X[2] * .026) * ps[2]['s'] + (0, -.02, 0); P[8:21] = arms.put(gat, gf, gu, 1.2); P[21] = 3 * sm(1.8, 2.9, tt); P[22] = 1; L = [light(1, (0, 5.2, 2.1), 1.9, 10, 3.2), light(0, (-.6, -.5, .6), .5, -1), light(1, (2.9, 2.0, 2.2), 2.2, -1, 2.4), light(1, (-3.2, 1.6, 2.4), 1.6, -1, 2.4)] + [light(1, tuple(gat + gf * .13 + gu * .10 + A_((0, -.13, 0))), .30 * g, 12, .22)] * (g > .02)
+    def sky(M, T, F, K, Z, cam): k = M == CUP; T[k] = np.minimum(T[k] * 1.6 + .26 + .12 * g, .88); tunnel(tt + 7)(M, T, F, K, Z, cam)      # (the only steel here is the gun: a little more light on it, it lies black on black)
     def over(img, Z, cam):
         h, w = img.shape[:2]
         f = w * cam.mm / 36
@@ -167,5 +175,5 @@ def M4(t, W, H):
             q = A_([(-.5, -1), (.5, -1), (.5, .62), (.2, 1), (-.2, 1), (-.5, .62)]) * (.125, .19 * u); c, s_ = math.cos(.12 - .3 * k), math.sin(.12 - .3 * k); p = [A_((x + a * c - b * s_, 3.84, z + a * s_ + b * c)) - cam.eye for a, b in q]; p = np.int32([(w / 2 + f * (d @ cam.r) / (d @ cam.f), h / 2 - f * (d @ cam.u) / (d @ cam.f)) for d in p]); o = A_((x - .155 * s_, 3.84, z + .13 * u)) - cam.eye; o = (int(w / 2 + f * (o @ cam.r) / (o @ cam.f)), int(h / 2 - f * (o @ cam.u) / (o @ cam.f)))
             m = np.zeros((h, w), np.uint8); cv2.polylines(m, [p], True, 2, int(w * .007)); cv2.fillPoly(m, [p], 1); cv2.circle(m, o, int(w * .0045), 3, -1); d = Z > 3.6; img[(m == 2) & d] = burin.LIN[12]; img[(m == 1) & d] = burin.LIN[10]; img[(m == 3) & d] = burin.LIN[1]
         return img
-    return picture(scene, phase, cam, P, L, [(p, None) for p in ps], MINE, W, H, 2, t=tt, far=30, amb=.05, own=OWNS, sky=tunnel(tt + 7), float_=0., over=over)
+    return picture(scene, phase, cam, P, L, [(p, None) for p in ps], MINE, W, H, 2, t=tt, far=30, amb=.05, own=OWNS, sky=sky, float_=0., over=over)
 for f_ in (M1, M2, M3, M4): f_.on = 2                                                   # everything in them changes on twos

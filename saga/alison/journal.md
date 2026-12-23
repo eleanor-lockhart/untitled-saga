@@ -15,3 +15,12 @@ Landed: nearly all. Half: the inhaler, who the last figure is. Missed: that the 
 Artifact slug 278a7af9-41ca-4a76-a663-3c09468d4cf5, version 1797994291-f9ad; its database holds her notes. 6197 frames, 258.21 s, 1920 wide; flashing 23% at most; -16.0 LUFS. All 17 pictures and reels have the same sums there as here; index.html is 24 bytes longer there (the server adds to it).
 Older-than-the-code warnings on 12 shots: one frame each of 8 of them drawn again, identical. A shared film.py makes every shot in it look stale when one is edited.
 Soft cues not mended: smile_off, swing, black.
+
+## Draft 2: a stranger reads M1 to G7 (reads/p2a)
+Landed, unprompted by anything: the passage, that she must not be seen, the mark that tells her which plate, telekinesis, the pistol taken apart; the inhaler (needs it, afraid of it running out); the tag ("she can't carry it into what she is about to do. She leaves it, but doesn't throw it away"); the boot kicked loose as the turn of the fight, and why; the open hand as an offer. My verdict was too low on the mark and the offer.
+Misread: in G8 the navigator's head going down (she looks at the magnets) was taken for losing. Half: where each weapon ends up. Lost, as before: D5 to D7, the sketch in F10, O5.
+"Too long": the weapon trials. Ellie asked for exactly that breath; a stranger with stills cannot judge pace. Kept.
+What it taught: a place, a reason to hide and one held gesture did more than any detail. A fight reads when the advantage is a thing you can point at. Approving from stills misses flashing (G6 35%): measure before approving.
+
+## Draft 2 screened, 22 December 2026
+Artifact slug 72c3699a-8c0d-4e97-8132-042f8d2e45f0 (draft 1's page is left as it is, with her marks). 7212 frames, 300.5 s, flashing 23% at most (D1, as before), -16.1 LUFS.

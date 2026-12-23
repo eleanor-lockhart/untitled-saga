@@ -33,9 +33,15 @@ def roomed(x, pan, room, send, dry=1.):
 D = Desk(C.TOTAL); put, lay = D.put, D.lay
 # What the pictures do between the cues: read in the builders' films (seconds of the shot); T() moves them with the cut
 HEELS = dict(first=.396, every=.92, hold=.312); HIS = dict(first=.68, every=1.0)         # G1: people.walk(T=.92, lead=.35), (T=1, lead=.1)
-THROWS = (2.12, 3.02); CLICKS = (4.86, 5.46, 6.06); LAMPS3 = (.62, .84, 1.06)             # D1 spade; W2: the rifle's joints, the ion pistol's three lamps
+THROWS = (2.12, 3.02); CLICKS = (9.18, 9.78, 10.38); LAMPS3 = (.70, .87, 1.04)            # D1 spade; W2: the rifle's joints, the ion pistol's three lamps
 COUNT = (); PUFF2 = 4.20; BOUNCES = (.255, .381, .432); DIALLED = .9          # O4, S2, O8 (after tag_lands), O5 (seconds the dial takes)
 FEET = (4.35, 4.80, 5.25, 5.70, 6.15, 6.60, 7.05, 7.50, 7.95, 8.40); ROCK = 3.12           # A1_walk; F3: she laughs again from here
+HERS1 = dict(times=(.624, 1.424, 2.224), on=.224, every=.80, hold=.272); OTHER = (-.90, -.28, .34, .96, 1.58)   # H1: walk(T=.80, lead=0), after `goes_on`; the shadow's steps after `shadow_by`: walk(v + 1.2, T=.62, lead=.3)
+TIPS = dict(a=-.3, b=2.25, x0=-1.02, x1=.20, gaps=(-.625, -.185), screws=(-.667, -.583, -.227, -.143)); TOUCH = .5   # H2: where her fingertips are, metres along the wall; and what they pass
+TURNS = ((0., .55), (.85, 1.40)); COUNTS = (.34, .80, 1.16, 1.62)                          # W1: two turns, after `screws`; F16: her eyes go over the four
+ION = dict(apart=.85, spin=(3.05, 4.30), blow=3.12, shut=.42, sleep=4.95, go=5.12); PLA = dict(wakes=6.40, sleeps=7.25, go=7.55); RIFLE_FOLDS = (11.55, 11.72, 11.90)       # W2
+SHUT = .75; HOME3 = .62; OFF3 = (2.737, 3.297, 3.857)                                      # W3: the plate is shut this long after `plate_home`; H3: the screws are home; her steps away
+LOWER = .55; STEPS5 = (2.20, 2.95); ARC = 1.62; CORD = .28                                 # F17: it goes down, after `refuses`; G5: her two steps; G9: we are at the wide picture; G6: the cord breaks, after `hit`
 def notes(ns, T, each, inst, top, room='far', send=-8, pan=0., cue=None, what=None, stem='notes'):
     for j, m in enumerate(ns): put(stem, inst(m), T + j * each, 0, pan, room, send, what if j == 0 else None, cue if j == 0 else None, top=top)
 def tune(T, beat, top, a=0, b=99, thin=0., room='lamps', send=-10, pan=.15, slow=0., cue=None, what=None, hp=None):
@@ -56,23 +62,23 @@ def smile(T, long, top, k=0, cue=None, what=None, pan=0.): put('notes', held(WRO
 def damp(T, k, top=-24, cue=None, what=None): put('hits', K.clink(k, 900, .09, .7), T, 0, 0, 'lamps', -16, what, cue, top=top)
 
 # ------------------------------------------------------------------------------------------------------------------------ what goes on all the time
-WHERE = dict(dig=('D1', 'D2', 'D3', 'D4', 'D5', 'D6', 'D7'), out=('T1', 'S1', 'T2', 'S2', 'S3', 'S4', 'S5', 'A1'), room=('G3', 'O5', 'F8', 'F9', 'F10', 'G4', 'O6', 'F11', 'G5', 'F12', 'O7', 'G6', 'G7'))
+WHERE = dict(dig=('D1', 'D2', 'D3', 'D4', 'D5', 'D6', 'D7'), out=('T1', 'S1', 'T2', 'S2', 'S3', 'S4', 'S5', 'A1'), room=('G3', 'O5', 'F8', 'F9', 'F10', 'G4', 'O6', 'F11', 'G5', 'G8', 'G9', 'G10', 'F12', 'O7', 'G6', 'G7'))
 def place(i): return next((k for k, v in WHERE.items() if i in v), 'in')
 AFTER = ORDER[ORDER.index('F13'):] if 'F13' in ORDER else []
 def bed(sound, level, stem='creature', what=None, e=.03, dip=None):
     """a sound that is there from one end of the film to the other; level(shot) says how loud, LUFS (None: not). Neighbouring shots at different levels: the step is made on the cut"""
     ks = []
-    for i, a, b, x, _ in C.SEGS: v = level(i); v = -90. if v is None else v; ks += [(x + (e if ks else 0), v), (x + b - a - e, v)]
+    for i, a, b, x, _ in C.SEGS: v = level(i); v = -90. if v is None else v; v, w = v if isinstance(v, tuple) else (v, v); ks += [(x + (e if ks else 0), v), (x + b - a - e, w)]                      # a pair: it goes from the one to the other
     if dip: a, b = dip; v = [q for q in ks if q[0] < a][-1][1]; w = [q for q in ks if q[0] > b][0][1]; ks = sorted([q for q in ks if not a <= q[0] <= b] + [(a, v), (a + 1.1, -80), (b - .02, -80), (b, w)])
     lay(stem, sound, 0., ks, what=what)
 def beds():
     T = C.TOTAL; dip = (Q('slow'), on('G7')) if {'F12', 'G6', 'G7'} <= CUTS else None                                     # from `slow` the machine is not heard any more, till she goes through the light
     bed(prairie(T, 11), lambda i: {'D1': -25, 'D2': -24, 'D6': -26, 'D7': -40}.get(i, -25) if place(i) == 'dig' else None, 'places', 'the wind of the prairie')
-    q = dict(F1=-31, O1=-32, F2=-33, G1=-29, G2=-27, O2=-29, F6=-34, W1=-33, W2=-32, O4=-35, F7=-34, M1=-30)
-    bed(ship_hum(T, 21), lambda i: None if place(i) in ('dig', 'out') or i in AFTER else -27.5 if place(i) == 'room' else q.get(i, -31), 'creature', 'the machine, as long as they fall', dip=dip)
+    q = dict(F1=-31, O1=-32, F2=-33, G1=-29, G2=-27, O2=-29, F6=-34, M1=-30, H1=(-31, -39), H2=(-40, -43), W1=-43, F16=-42, W2=-41, F7=-39, O4=-39, F17=-41, W3=-43, H3=(-41, -37), G10=(-28, -33))
+    bed(ship_hum(T, 21), lambda i: None if place(i) in ('dig', 'out') or i in AFTER else q.get(i, -27.5) if place(i) == 'room' else q.get(i, -31), 'creature', 'the machine, as long as they fall', dip=dip)
     bed(tunnel_air(T, 31), lambda i: {'T1': -25, 'S1': -27, 'T2': -24, 'S2': -26, 'S3': -30, 'S4': -28, 'S5': -29, 'A1': -40}.get(i) if place(i) == 'out' else -36 if place(i) == 'room' else None, 'creature', 'outside', dip=dip)
     bed(burning(T, 41, .6), lambda i: {'F13': -24, 'O8': -26, 'M2': -27, 'F14': -28, 'M3': -29, 'F15': -28, 'M4': -27}.get(i) if i in AFTER else None, 'creature', 'the engine, through the floor: there is a down')
-    if {'G1', 'O3', 'G2'} <= CUTS: lay('places', K.ventilator(off('G2') - on('G1'), 5), on('G1'), [(on('G1'), -36), (on('O3'), -38), (off('G2') - .05, -34), (off('G2'), -80)])
+    if {'G1', 'O3', 'G2'} <= CUTS: lay('places', K.ventilator(off('G2') - on('G1'), 5), on('G1'), [(on('G1'), -36), (on('O3'), -38), (on('H1'), -38), (off('H1'), -50), (on('G2') - .05, -48), (on('G2') + .05, -35), (off('G2') - .05, -34), (off('G2'), -80)], what='air in the ducts; there is none in the dead passage')
 # ------------------------------------------------------------------------------------------------------------------------ the dream
 def D1():
     b1, b2, d, z = Q('bite'), Q('bite2'), Q('dirt_covers'), off('D1'); a = on('D1'); n = N(z - a)
@@ -139,29 +145,85 @@ def O3():
 def F6():
     n, p, z = Q('no_face'), Q('puts_one_on'), off('F6'); notes(HERS[:2], n, .75, lambda m: glass(m, 2.6), -23, 'nave', -7, cue='no_face', what='two notes, and she does not know how it goes on'); smile(p, z - p - .1, -20, 7, 'puts_one_on', 'the polite one, too late')
 # ------------------------------------------------------------------------------------------------------------------------ behind the panel, and down
+def H1():
+    """a passage where nobody goes. The hum stays behind; her heels; somebody else's steps, on the other side of everything; then nobody"""
+    a, b, g, z = Q('she_stops'), Q('shadow_by'), Q('goes_on'), off('H1'); T = [C.T('H1', u) for u in HERS1['times']]
+    for j, t in enumerate(T): step(t, 700 + j, -24 + 1.5 * j, -.25 + .08 * j, 'nave', what='she turns off, away from the lamps: click, release' if j == 0 else None, go=HERS1['hold'])
+    step(a + .08, 704, -21.5, 0, 'nave', 'she_stops', 'and stops', go=0)
+    for j, u in enumerate(OTHER): put('hits', filt(K.boot(710 + j, 'iron', 1.), None, 420, 2), b + u, 0, -.45 + .2 * j, 'far', -4, 'somebody goes by in the lit corridor: steps, through walls' if j == 1 else None, 'shadow_by' if j > 0 else None, False, top=(-29, -26, -19, -21, -28)[j])
+    put('hits', release(706), g, 0, 0, 'nave', -11, 'nobody. She lets go of the floor, and comes on', 'goes_on', top=-20)
+    t = g + HERS1['on']
+    while t < z - .05: step(t, 707, -21, .1, 'nave', cue='goes_on' if t < g + .5 else None, go=HERS1['hold']); t += HERS1['every']
+def H2():
+    """nearly nothing: skin a millimetre from metal"""
+    m, d = Q('finds_mark'), TIPS; when = lambda x: d['a'] + (d['b'] - d['a']) * float(np.interp((x - d['x0']) / (d['x1'] - d['x0']), (lambda u: u * u * (3 - 2 * u))(np.linspace(0, 1, 400)), np.linspace(0, 1, 400)))
+    n = N(C.T('H2', d['b']) - on('H2')); put('hits', slide_(n / SR, 720, 900, 3600), on('H2'), 0, -.1, None, 0, 'fingertips, not quite touching', None, False, top=-37)
+    for j, x in enumerate(d['gaps']): put('hits', snick(721 + j, 760, .03, .8), C.T('H2', when(x)), 0, -.3 + .3 * j, None, 0, 'the gap between one plate and the next' if j == 0 else None, None, top=-30)
+    for j, x in enumerate(d['screws']): put('hits', snick(725 + j, 1900 + 60 * j, .012, .1), C.T('H2', when(x)), 0, -.4 + .15 * j, None, 0, 'the heads of screws' if j == 0 else None, None, top=-35)
+    put('notes', glass(HERS[0], 3.2), m, 0, 0, 'nave', -7, 'her mark: one note of the three', 'finds_mark', top=-22); put('hits', snick(730, 980, .02, .9), m + TOUCH, 0, 0, None, 0, 'she touches it', None, top=-29)
 def W1():
-    s, p = Q('screws'), Q('panel_off'); put('notes', drawn(p - s, 300, 150, 440), s, 0, 0, 'far', -9, 'nobody touches it: a soft tone slides up', 'screws', False, top=-20)
-    for j in range(4): put('hits', screw(p - s - .16 * j - .15, 301 + j, 260 + 40 * j), s + .16 * j, 0, (-.4, .4, -.35, .35)[j], 'lamps', -13, 'four screws turn' if j == 0 else None, 'screws' if j == 0 else None, top=-25); put('hits', K.clink(310 + j, 1500 + 170 * j, .4, .5), p - .32 + .07 * j, 0, (-.4, .4, -.35, .35)[j], 'lamps', -12, top=-27)
-    put('hits', K.scrape(.5, 315, 500, 2400, 50, .4), p, 0, .1, 'lamps', -12, 'the plate slides off', 'panel_off', top=-20); put('creature', boom(316, 1.4, 48, .3), p, 0, 0, None, top=-22)
+    """close and dry: two turns of a screwdriver that is not there, four screws as one; and the plate comes off its seat like the lid of a good box"""
+    s, p = Q('screws'), Q('panel_off')
+    for i, (a, b) in enumerate(TURNS):
+        put('notes', drawn(b - a + .15, 300 + i, (150, 196)[i], (196, 294)[i]), s + a - .03, 0, 0, 'lamps', -14, 'nobody touches it: a soft tone turns' if i == 0 else 'and turns again, higher', 'screws' if i == 0 else None, False, top=-25)
+        for j in range(4): put('hits', thread_(b - a, 301 + j + 5 * i, 1150 + 170 * j + 200 * i), s + a, 0, (-.5, .5, .4, -.4)[j], None, 0, 'four screws, by the same angle at the same moment' if i + j == 0 else None, 'screws' if i == 0 else None, top=-29)
+        for j in range(4): put('hits', snick(312 + j + 5 * i, (1020, 1210, 1360, 1620)[j] * (1 + .12 * i), .03, .4), s + b - .02 + .004 * j, 0, (-.5, .5, .4, -.4)[j], None, 0, 'and all four stop' if i + j == 0 else None, None, top=-26)
+    put('hits', snick(320, 420, .05, 1.), p - .22, 0, 0, 'lamps', -18, 'the plate lets go of its seat', None, top=-23); put('hits', slide_(.95, 321, 260, 1700), p - .02, 0, .2, 'lamps', -16, 'it slides away', 'panel_off', False, top=-21); put('hits', K.dull(322, 105), p + .02, 0, 0, 'nave', -8, 'and there is a room behind it, a small one', 'panel_off', top=-20)
+def F16():
+    """what is in there; and the one time the three notes are left alone"""
+    r, z = Q('rests'), off('F16')
+    for j, (u, m) in enumerate(zip(COUNTS, (93, 50, 74, 57))): put('notes', V.harp(m, .5) if j in (1, 3) else glass(m, .8, j, .4), C.T('F16', u), 0, -.4 + .27 * j, 'lamps', -14, 'her eyes go over them: one, two, three, four' if j == 0 else None, None, top=-29)
+    notes(HERS, r, .50, lambda m: glass(m - 12, 3.4, 0, .6), -19.5, 'nave', -7, cue='rests', what='her three notes, low, and nothing after them: no fourth, no smile'); put('notes', choir((38, 45, 53), z - r + .5, .7, .5), r, 0, 0, 'far', -8, 'a chord she can sit down in', None, False, top=-26)
 def kick(k=0): n = N(.34); t = np.arange(n) / SR; return peak1(fade(np.tanh(1.6 * (np.sin(TAU * np.cumsum(43 + 110 * np.exp(-t / .022)) / SR) * np.exp(-t / .10) + .3 * filt(white(n, k), 200, 2200, 1) * np.exp(-t / .008))), .001, .05))
 def snare(k=0): n = N(.30); t = np.arange(n) / SR; return peak1(fade(soft(.7 * modes((182, 331), (.12, .08), (1, .6), .3, k) + rms1(filt(white(n, k), 500, 4200, 1)) * .35 * np.exp(-t / .055), 5200), .001, .06))
+def beat2(a, b, base, k, top=-22., steps=8, snares=True):
+    """the slow machine beat of draft 1, one bar from a to b"""
+    q = (b - a) / steps
+    for i in range(steps):
+        if i in (0, 5): put('creature', kick(320 + i), a + i * q, 0, 0, None, 0, 'a slow machine beat: one bar for each of the others' if i == 0 and k == 0 else None, None, top=top)
+        if i in (3, 7) and snares: put('hits', snare(330 + i), a + i * q, 0, .1, 'nave', -11, top=top - 5)
+    n = N(b - a); t = np.arange(n) / SR; x = osc(np.full(n, hz(base)), [(1, 1), (2, .8), (3, .5), (4, .3), (5, .2)]) * sum(np.exp(-np.maximum(t - i * q, 0) / .16) * np.clip((t - i * q) / .006, 0, 1) * np.clip(((i + 1) * q - t) / .006, 0, 1) * (t < (i + 1) * q) for i in (0, 1, 3, 4, 6)); put('notes', fade(np.tanh(x), .004, .02), a, 0, 0, None, 0, 'and a bass' if k == 0 else None, None, False, top=top - 1)
 def W2():
-    g = [Q(n) for n in ('ion', 'plasma', 'rifle', 'rifle_locks', 'baton_on')]; o = Q('baton_off'); z = off('W2'); base = (38, 38, 41, 36, 39)
-    for j, (a, b) in enumerate(zip(g, g[1:] + [o])):                                                                     # one check, one bar: the beat is stretched between the cues, so that it is always on them
-        q = (b - a) / 8 if j != 4 else (b - a) / 6
-        for i in range(8 if j != 4 else 6):
-            if i in (0, 5): put('creature', kick(320 + i), a + i * q, 0, 0, None, 0, 'a slow machine beat: one bar for each weapon' if i + j == 0 else None, None, top=-20.5)
-            if i in (3, 7) and j < 4: put('hits', snare(330 + i), a + i * q, 0, .1, 'nave', -11, top=-25)
-        x = osc(np.full(N(b - a), hz(base[j])), [(1, 1), (2, .8), (3, .5), (4, .3), (5, .2)]) * sum(np.exp(-np.maximum(np.arange(N(b - a)) / SR - i * q, 0) / .16) * (np.arange(N(b - a)) / SR >= i * q) * (np.arange(N(b - a)) / SR < (i + 1) * q) for i in (0, 1, 3, 4, 6)); put('notes', fade(np.tanh(x), .004, .02), a, 0, 0, None, 0, 'and a bass' if j == 0 else None, None, False, top=-21.5)
-    put('notes', choir((50, 53, 57), g[3] - g[0], 1.2, .1), g[0], 0, 0, 'far', -7, top=-27); put('notes', choir((51, 54, 58), o - g[3], .1, .05), g[3], 0, 0, 'far', -7, 'the choir goes up a semitone', None, False, top=-24)
-    put('hits', charge(.55, 340, 300, 1250), g[0] + .10, 0, -.2, 'lamps', -11, None, 'ion', top=-20); put('hits', crack(341, 1700, .3), g[0], 0, -.2, 'lamps', -11, 'the ion pistol: thin and high', 'ion', top=-18)
-    put('hits', charge(.8, 342, 70, 330, .5), g[1] + .08, 0, .2, 'lamps', -11, None, 'plasma', top=-19); put('hits', K.slab(343, 210, .2, .3), g[1], 0, .2, 'lamps', -11, 'the plasma pistol: low, with a growl', 'plasma', top=-17)
-    r0, r1 = g[2], g[3]
-    put('hits', K.slab(344, 260, .2, .5), r0, 0, -.4, 'lamps', -10, 'the rifle, folded, comes up', 'rifle', top=-16)
-    for j, u in enumerate(CLICKS): put('hits', K.slab(345 + j, 420 + 110 * j, .14, .6), C.T('W2', u), 0, -.3 + .25 * j, 'lamps', -11, 'it opens: three clicks, each a little higher' if j == 0 else None, None, top=-16.5)
-    for j, u in enumerate(LAMPS3): put('hits', ui(81 + 4 * j, .10), C.T('W2', u), 0, -.2, 'lamps', -14, 'three small lamps on it' if j == 0 else None, None, top=-24)
-    put('hits', K.slab(350, 150, .25, .8), r1, 0, .3, 'lamps', -9, 'and locks', 'rifle_locks', top=-14.5); L = o - g[4]; put('hits', crack(351, 900, .6), g[4], 0, 0, 'nave', -11, 'the baton', 'baton_on', top=-15.5); put('hits', current(L, 352, sweep(N(L), (0, 60), (.12, 110), (L, 108)), .6), g[4], 0, 0, 'nave', -13, None, 'baton_on', False, top=-18.5)
-    put('hits', K.relay(353), o, 0, 0, 'nave', -8, 'off', 'baton_off', top=-20)
+    """the ion pistol has a room to itself: no beat, only what it is made of. The other three have the beat of draft 1, and it grows"""
+    i0, io, is_, pl, r0, r1, b0, b1 = (Q(n) for n in ('ion', 'ion_opens', 'ion_shuts', 'plasma', 'rifle', 'rifle_locks', 'baton_on', 'baton_off')); T = lambda u: C.T('W2', u); z = off('W2'); dry = dict(room='lamps', send=-22)
+    # ion: glass, and high
+    put('hits', slide_(.45, 340, 500, 2200), i0 - .50, 0, -.1, **dry, what='out of its straps', sharp=False, top=-31); put('hits', snick(341, 880, .05, .9), i0, 0, -.1, **dry, what='the ion pistol, into her palm', cue='ion', top=-19); put('notes', glass(86, 1.4, 1, .5), i0 + .01, 0, -.1, 'lamps', -14, None, 'ion', top=-24)
+    for j, u in enumerate(LAMPS3): put('notes', glass((81, 86, 93)[j], .7, j, .2), T(u), 0, -.2 + .1 * j, 'lamps', -15, 'three small lights in it: A, D, A' if j == 0 else None, None, top=-25)
+    P = (74, 77, 81, 84, 86, 89); d = ION['apart'] / 7
+    for j, m in enumerate(P):
+        t = io + j * d * (1 - .03 * j); put('hits', snick(350 + j, hz(m), .035, .5), t, 0, -.45 + .18 * j, **dry, what='it comes apart, plate from plate from plate' if j == 0 else None, cue='ion_opens', top=-19 if j == 0 else -21.5); put('hits', slide_(.16, 357 + j, 900, 3400), t, 0, -.45 + .18 * j, **dry, sharp=False, top=-33); put('notes', glass(m, 1.8, j, .3), t, 0, -.45 + .18 * j, 'nave', -9, cue='ion_opens', top=-28)
+    put('notes', awake(is_ - io - .3, 364), io + .4, 0, 0, 'nave', -12, 'and hangs there, open: a thin chord on glass', None, False, top=-29)
+    a, b = ION['spin']; m_ = 15
+    for j in range(m_): u = 1 - (1 - (j + .3) / m_) ** (1 / 2.4); put('hits', snick(370 + j % 3, 1750 + 45 * (j % 3), .014, .25), T(a + u * (b - a)), 0, .12, **dry, what='one piece, turned with a finger: it runs, and slows, and stops' if j == 0 else None, top=-24.5 - .15 * j)
+    put('breath', soft(K.puff(374, .42), 3000), T(ION['blow']), 0, -.1, **dry, what='she blows the dust off it', sharp=False, top=-28)
+    for j, m in enumerate(P[::-1]): u = (j / 6) ** .75; put('hits', snick(380 + j, hz(m), .03, .5), is_ - ION['shut'] * (1 - u), 0, .4 - .16 * j, **dry, what='and it closes, the other way round, faster' if j == 0 else None, top=-23)
+    put('hits', K.slab(387, 340, .13, .25), is_, 0, 0, 'lamps', -18, 'shut, round her hand', 'ion_shuts', top=-18); put('hits', snick(388, 1175, .06, 1.), is_ + .004, 0, 0, **dry, cue='ion_shuts', top=-19); put('notes', glass(86, 2., 5, .4), is_ + .01, 0, 0, 'nave', -9, None, 'ion_shuts', top=-25)
+    put('notes', fade(soft(osc(sweep(N(.35), (0, 880), (.35, 587)), [(1, 1), (2, .2)]), 3000), .03, .2), T(ION['sleep']), 0, 0, 'lamps', -14, 'it sleeps', None, False, top=-31); put('hits', release(389), T(ION['go']), 0, -.1, **dry, what='and waits in the air', top=-30)
+    # plasma: the same exactness, an octave and a half down, and warm
+    put('hits', slide_(.4, 390, 180, 900), pl - .42, 0, .05, **dry, sharp=False, top=-29); put('hits', snick(391, 235, .07, 1.), pl, 0, .05, 'lamps', -16, 'the plasma pistol: heavy, into her palm', 'plasma', top=-20); put('hits', K.dull(392, 120), pl, 0, .05, 'lamps', -17, None, 'plasma', top=-20)
+    w, s_ = T(PLA['wakes']), T(PLA['sleeps']); put('hits', snick(393, 330, .05, .8), w, 0, .1, **dry, what='its plates part, and there is a coal in there', top=-21); put('hits', snick(394, 392, .05, .8), w + .09, 0, 0, **dry, top=-22); put('creature', ember(s_ - w + .2, 395), w, 0, .05, 'lamps', -16, None, None, False, top=-19.5); put('hits', snick(396, 262, .06, 1.), s_ + .12, 0, .05, **dry, what='shut', top=-20)
+    # rifle, baton
+    put('hits', K.slab(344, 260, .2, .4), r0, 0, -.3, 'lamps', -14, 'the rifle, a brick as long as an arm', 'rifle', top=-16.5)
+    for j, u in enumerate(CLICKS): put('hits', K.slab(345 + j, 420 + 110 * j, .14, .5), T(u), 0, -.3 + .25 * j, 'lamps', -15, 'it opens: three clicks, each a little higher' if j == 0 else None, None, top=-17); put('hits', snick(345 + j, 1100 + 200 * j, .04, .6), T(u) + .035, 0, -.3 + .25 * j, **dry, top=-21)
+    put('hits', K.slab(350, 150, .25, .8), r1, 0, .3, 'lamps', -11, 'and locks', 'rifle_locks', top=-14.5)
+    for j, u in enumerate(RIFLE_FOLDS): put('hits', snick(397 + j, 620 - 110 * j, .04, .8), T(u), 0, .2 - .2 * j, **dry, what='and folds itself away' if j == 0 else None, top=-22)
+    beat2(pl, r0, 38, 0, -25., snares=False); beat2(r0, r1, 41, 1, -22.5); beat2(r1, b0, 36, 2, -21.5, 6); beat2(b0, b1, 39, 3, -20.5, 6, False)
+    put('notes', choir((50, 53, 57), b0 - pl, 2.2, .1), pl, 0, 0, 'far', -7, 'the choir, under the beat', None, False, top=-27); put('notes', choir((51, 54, 58), b1 - b0, .1, .05), b0, 0, 0, 'far', -7, 'and up a semitone', None, False, top=-24)
+    L = b1 - b0; put('hits', crack(351, 900, .6), b0, 0, 0, 'nave', -11, 'the baton', 'baton_on', top=-15.5); put('hits', current(L, 352, sweep(N(L), (0, 60), (.12, 110), (L, 108)), .6), b0, 0, 0, 'nave', -13, None, 'baton_on', False, top=-18.5); put('hits', K.relay(353), b1, 0, 0, 'nave', -8, 'off', 'baton_off', top=-16.5)
+def F17():
+    """a breath that is not taken. It begins, and stops; then nothing at all (silence() sees to that); then a little of it is given back"""
+    a, r = Q('at_lips'), Q('refuses'); put('hits', K.clink(400, 1500, .06, .8), a - .10, 0, 0, None, 0, 'metal against a tooth', None, top=-30); x = sharp_breath(401, .62, 760); put('breath', x[:N(.40)], a - .30, 0, 0, None, 0, 'she begins to breathe in, and stops before there is any breath in it', 'at_lips', False, top=-23)
+    put('breath', sigh(402, .75), r + LOWER, 0, 0, 'lamps', -17, 'it goes down: a very small breath out', 'refuses', False, top=-27); put('creature', K.heart(403), r + LOWER + .62, 0, 0, None, 0, 'and her heart, once', None, top=-27)
+def W3():
+    """from inside the hole. The tag plays three notes of somebody else's tune, and the plate shuts on the third"""
+    l, h = Q('tag_left'), Q('plate_home'); shut = h + SHUT; put('hits', tag(410, TAG, 1.8), l, 0, .05, 'lamps', -13, 'she lets go of the tag: its D, tiny', 'tag_left', top=-22); t0 = l + .42; q = (shut - t0) / 3.25
+    for m, b in ((65, 0), (69, 1.5), (72, 2.)): put('notes', filt(V.harp(m + 12, 1.2), None, 5000), t0 + b * q, 0, .05, 'lamps', -14, top=-28); put('notes', tag(411, m + 12, 2.6), t0 + b * q, 0, .05, 'lamps', -12, 'F, A, C, on the tag: the navigator\'s tune, as far as the hole in it' if b == 0 else None, None, top=-25)
+    put('hits', slide_(SHUT, 414, 200, 1300), h, 0, .1, None, 0, 'the plate comes over', 'plate_home', False, top=-23); put('hits', K.slab(415, 170, .16, .1), shut, 0, 0, None, 0, 'and shuts. The note is cut in the middle', None, top=-20)
+def H3():
+    """the wall is a wall again"""
+    h, a = Q('holster'), on('H3'); put('hits', thread_(C.T('H3', HOME3) - a, 420, 1300), a, 0, .1, 'lamps', -17, 'four screws, going home', None, False, top=-29); [put('hits', snick(421 + j, 1500 - 130 * j, .03, .5), C.T('H3', HOME3) - .02 + .005 * j, 0, .1 * j, 'lamps', -17, top=-26) for j in range(4)]
+    put('hits', K.leather(.30, 426), h - .26, 0, .05, 'lamps', -16, None, None, False, top=-27); put('hits', snick(427, 700, .06, 1.), h, 0, .05, 'lamps', -14, 'the pistol, into its holster: one good click', 'holster', top=-17); put('notes', glass(86, 1.2, 2, .3), h + .01, 0, .05, 'nave', -10, None, 'holster', top=-27)
+    for j, u in enumerate(OFF3): step(C.T('H3', u), 430 + j, -20 - 2.5 * j, -.15 * j, 'nave', what='and she goes' if j == 0 else None, go=.19)
 def ringing(a, b, top, k, cue=None, what=None):
     """being without it: everything too sharp. A high thin pair of notes (2.5 kHz, not higher), beating"""
     n = N(b - a); t = np.arange(n) / SR; x = (np.sin(TAU * 2489 * t) + np.sin(TAU * (2489 + 7 + 3 * t / t[-1]) * t)) * np.sin(np.pi * np.clip(t / t[-1], 0, 1)) ** .7; put('creature', fade(x, .05, .05), a, 0, .1, None, 0, what, cue, False, top=top)
@@ -204,25 +266,52 @@ def S2():
 def F9():
     a, s, z = on('F9'), Q('sees_panel'), off('F9'); tune(a + .1, (s - a - .12) / 3, -20, 0, 3, what='she has come in: her tune, F, A, C'); put('hits', K.relay(470), s, 0, -.3, 'nave', -9, None, 'sees_panel', top=-22); put('notes', choir((45, 51), z - s, .15, .2), s, 0, -.2, 'far', -7, 'and where the hole is she sees the panel: two notes that do not go together', 'sees_panel', False, top=-19.5); tags(s, 471, 3, -31)
 def F10():
-    b, k, s, z = Q('bluff'), Q('bluff_breaks'), Q('smile_off'), off('F10'); paper(b, 480); talk('alison', b, s - .05, 481, -20.5, -.15, 'nave', cue='bluff', what='Alison explains, level as ever', flat=True); smile(b, k - b, -23, 11, 'bluff', 'with the smile under it')
+    b, k, s, z = Q('bluff'), Q('bluff_breaks'), Q('smile_off'), off('F10'); paper(b, 480); talk('alison', b, s - .30, 481, -20.5, -.15, 'nave', cue='bluff', what='Alison explains, level as ever', flat=True); smile(b, k - b, -23, 11, 'bluff', 'with the smile under it')
     notes(HERS, b + .15, .30, lambda m: glass(m, 2.), -24, 'nave', -8); r = rng(12)
-    for j in range(14): T = k + .82 * (s - k) * (j / 14) ** 1.2; put('notes', glass(r.choice((93, 88, 87, 81, 76, 75, 74, 70)), .5 + .3 * r.random(), j, 1.3), T, 0, r.uniform(-.6, .6), 'nave', -8, 'the glass cracks and comes down in pieces' if j == 0 else None, 'bluff_breaks' if j == 0 else None, top=(-18 if j == 0 else -23 - .3 * j)); 
-    put('hits', K.snap(482), k, 0, 0, 'nave', -10, None, 'bluff_breaks', top=-18); damp(s, 483, -20, 'smile_off', 'off: the glass stops, the shadow does not'); put('notes', choir((38, 39), z - s + .2, .5, .3), s, 0, -.3, 'far', -7, 'the shadow stays', None, False, top=-24)
+    for j in range(14): T = k + .66 * (s - k) * (j / 14) ** 1.2; put('notes', glass(r.choice((93, 88, 87, 81, 76, 75, 74, 70)), .5 + .3 * r.random(), j, 1.3), T, 0, r.uniform(-.6, .6), 'nave', -8, 'the glass cracks and comes down in pieces' if j == 0 else None, 'bluff_breaks' if j == 0 else None, top=(-18 if j == 0 else -23 - .3 * j)); 
+    put('hits', K.snap(482), k, 0, 0, 'nave', -10, None, 'bluff_breaks', top=-18); put('hits', snick(484, 640, .05, .8), s, 0, 0, 'lamps', -14, None, 'smile_off', top=-20.5); damp(s, 483, -22, 'smile_off', 'off: the glass stops, the shadow does not'); put('notes', choir((38, 39), z - s + .2, .5, .3), s, 0, -.3, 'far', -7, 'the shadow stays', None, False, top=-24)
 def G4():
     o = Q('inhaler_out'); [put('hits', K.clink(490 + j, 1350 + 90 * j, .22, .5), o + .37 * j, 0, .0, 'nave', -9, 'a small light thing turning over in the air' if j == 0 else None, 'inhaler_out' if j == 0 else None, top=-19 - 1.6 * j) for j in range(6)]; put('notes', glass(82, 2.4), o, 0, 0, 'nave', -7, 'the B flat of the one breath left', 'inhaler_out', top=-20)
 def O6(): b = Q('band'); put('notes', choir((50, 56, 62), off('O6') - b + .1, .08, .2), b, 0, 0, 'far', -7, 'the red band: the choir, a tritone', 'band', False, top=-18); put('notes', bell(44, 3), b, 0, 0, 'far', -7, None, 'band', top=-20)
 def F11():
     k, s, z = Q('knows_drug'), Q('steps_back'), off('F11'); put('breath', sharp_breath(500, .4, 800), k - .12, 0, .2, 'nave', -11, 'the navigator breathes in', 'knows_drug', top=-17); tags(k, 501, 6, -29, .3); talk('navigator', k + .5, s - .1, 502, -21, .2, 'nave', what='one word, not laughing', ask=True); step(s, 503, -18.5, .3, 'nave', cue='steps_back', what='a step back, and another', go=.3); step(s + .55, 504, -20, .4, 'nave', go=0)
     ringing(k, z, -33, 505)
+def baton(T, x, pan, cue=None, what=None, top=-18.5): put('hits', x if x.ndim == 2 else st(x), T, 0, pan, 'nave', -14, what, cue, False, top=top)
 def G5():
-    b, s, c, l, g, t = (Q(n) for n in ('baton2', 'swing', 'caught', 'baton_loose', 'baton_gone', 'thrown')); z = off('G5')
-    put('hits', crack(510, 900, .5), b, 0, -.2, 'nave', -10, 'the baton is lit', 'baton2', top=-14.5); n = N(g - b); f = sweep(n, (0, 70), (.1, 110), (s - b - .1, 112), (s - b + .1, 175), (c - b, 105), (l - b, 98), (g - b, 150)); e = line(n, (0, .8), (s - b - .1, .6), (s - b, .3), (c - b, .3), (c - b + .1, .7), (l - b, .9), (g - b, .30)); x = current(g - b, 511, f, .7) * e[:, None]; p = line(n, (0, -.2), (l - b, 0), (g - b, .7)); put('hits', x * np.c_[1 - p, 1 + p], b, 0, 0, 'nave', -13, 'it buzzes for as long as somebody holds it, and goes away to the right', None, False, top=-18.5)
-    w = N(.34); u = np.arange(w) / w; put('hits', filt(white(w, 512), 300, 2200, 1) * np.sin(np.pi * u ** 1.6) ** 2, s - .12, 0, -.1, 'nave', -11, 'a swing', 'swing', False, top=-11.5); put('creature', boom(513, .7, 66, 1.2), c, 0, .1, 'nave', -12, 'a wrist, caught', 'caught', top=-15); put('hits', K.dull(514, 170), c, 0, .1, 'nave', -11, None, 'caught', top=-14); tags(c, 515, 9, -26, .3, .9)
-    q = (l - c) / 5
-    for j in range(5): put('creature', kick(520 + j), c + j * q, 0, 0, None, 0, 'the two of them go round each other, with a drum under it' if j == 0 else None, None, top=-19.5); put('hits', K.cloth(.4, 530 + j, 300, 2600), c + (j + .4) * q, 0, .3 * (-1) ** j, 'nave', -12, top=-23)
-    put('notes', choir((38, 45, 51), l - c, .3, .1), c, 0, 0, 'far', -7, top=-21); put('breath', sharp_breath(540, .3, 1000), c + 1.0, 0, -.2, 'nave', -13, top=-22)
-    put('hits', K.slab(541, 260, .2, .7), l, 0, .1, 'nave', -9, 'it is out of her hand', 'baton_loose', top=-13); put('hits', skin(542, 1.), g, 0, .55, 'tunnel', -9, 'gone, through the light', 'baton_gone', top=-14.5)
-    put('creature', boom(543, 1.3, 52, 1.6), t, 0, -.3, 'nave', -11, 'and she is thrown against the panel', 'thrown', top=-14); put('hits', K.grip(544), t, 0, -.3, 'nave', -11, None, 'thrown', top=-14); put('breath', sigh(545, .5), t + .06, 0, -.3, 'nave', -12, top=-20)
+    """it is lit behind her back; two steps; and it comes at us"""
+    b, s, z = Q('baton2'), Q('swing'), off('G5'); put('hits', crack(510, 900, .5), b, 0, -.3, 'nave', -10, 'the baton is lit, behind her back', 'baton2', top=-14.5)
+    n = N(s - b); put('hits', current(s - b, 511, sweep(n, (0, 70), (.1, 110), (s - b - .3, 112), (s - b, 96)), .6) * line(n, (0, .7), (1.0, .5), (s - b - .1, 1.), (s - b, .6))[:, None], b, 0, -.2, 'nave', -13, 'it buzzes for as long as somebody holds it', None, False, top=-20)
+    for j, u in enumerate(STEPS5): step(C.T('G5', u), 512 + j, -18 + j, -.2 + .1 * j, 'nave', what='two hard steps' if j == 0 else None, go=0); put('creature', kick(515 + j), C.T('G5', u), 0, 0, None, 0, top=-19)
+    put('breath', sharp_breath(517, .30, 1000), s - .36, 0, -.1, 'nave', -13, top=-22)
+    n = N(z - s); u = np.arange(n) / n; e = np.clip(u / .30, 0, 1) ** 1.2 * (1 - .35 * np.clip((u - .5) / .5, 0, 1)); w = (filt(white(n, 518), 260, 1500, 1) * (1 - u) + filt(white(n, 519), 500, 2800, 1) * u) * e; put('hits', w, s, 0, 0, 'nave', -12, 'the swing: air', 'swing', False, top=-14); put('hits', current(z - s, 520, sweep(n, (0, 100), (.55 * n / SR, 205), (n / SR, 150)), .6) * e[:, None], s, 0, 0, 'nave', -14, 'and current, coming at us', 'swing', False, top=-16.5)
+def G8():
+    """caught. Two people who do not move, and what it costs"""
+    c, e, z = Q('caught'), Q('eyes_heels'), off('G8'); put('creature', boom(513, .7, 66, 1.2), c, 0, .1, 'nave', -12, 'a wrist, caught', 'caught', top=-16); put('hits', K.dull(514, 170), c, 0, .1, 'nave', -11, None, 'caught', top=-16); tags(c, 515, 8, -27, .3, .8)
+    n = N(e - c + .12); x = current(n / SR, 521, sweep(n, (0, 104), (.3, 112), (n / SR, 116)) * (1 + .012 * wander(n, 7, 523)), .75) * line(n, (0, .5), (.3, .9), (e - c, 1.1), (n / SR, .0))[:, None]; put('hits', x, c, 0, 0, 'lamps', -18, 'the baton, a hand from her face: close', None, False, top=-18.5)
+    for j in range(3): put('hits', K.leather(.55, 524 + j, .4 + .1 * j, .8), c + .30 + .60 * j, 0, (-.3, .3, -.1)[j], 'lamps', -14, 'leather, and joints: they strain' if j == 0 else None, None, False, top=-22 + j)
+    for j, (w, u) in enumerate((('alison', .45), ('navigator', 1.05), ('alison', 1.60))): p = 1.5 if w == 'alison' else 1.25; q = .42; m = N(q); y = osc(np.full(m, WHO[w]['f0'] * p) * (1 + .05 * wander(m, 22, 530 + j)), [(h, h ** -1.1) for h in range(1, 9)]); put('breath', filt((.5 * rms1(y) + .8 * rms1(filt(white(m, 533 + j), 500, 2400, 1))) * np.sin(np.pi * np.arange(m) / m) ** .7, 220, 1700), c + u, 0, (-.3, .3, -.3)[j], 'lamps', -14, 'breath held behind teeth' if j == 0 else None, None, False, top=-24)
+    put('notes', choir((38, 45, 51), e - c + .2, .5, .2), c, 0, 0, 'far', -7, top=-23)
+    n = N(z - e); put('hits', filt(current(z - e, 536, 116, .5), 900, 3200) * line(n, (0, .7), (z - e, .45))[:, None], e, 0, 0, None, 0, 'the hum goes thin', None, False, top=-27); magnet(e, z - e, -17.5, 'eyes_heels', 'and there is another one under it: the magnet she stands by')
+def magnet(T, d, top, cue=None, what=None): n = N(d); t = np.arange(n) / SR; put('creature', fade(osc(np.full(n, 293.7), [(1, 1), (2, .4), (3, .3), (.5, .5)]) * (1 + .25 * np.sin(TAU * 14.7 * t)) * np.clip(t / .06, 0, 1), .01, .012), T, 0, -.15, None, 0, what, cue, False, top=top)
+def G9():
+    """her heel; and after that there is no floor in the sound either: silence() takes everything low away till she is thrown"""
+    a, m, l, g, z = on('G9'), Q('magnet_off'), Q('baton_loose'), Q('baton_gone'), off('G9'); w = C.T('G9', ARC); magnet(a, m - a, -17, None, 'the magnet, close'); put('hits', K.leather(.3, 540, .5, .8), C.T('G9', .2), 0, .2, 'lamps', -16, None, None, False, top=-27)
+    put('hits', K.slab(541, 190, .22, .6), m, 0, .1, 'lamps', -12, 'a boot against a heel', 'magnet_off', top=-12.5); put('creature', boom(542, .5, 70, 1.), m, 0, .05, None, 0, None, 'magnet_off', top=-15); put('creature', powerdown(.75, 543), m + .02, 0, -.05, 'lamps', -14, 'and the magnet runs down. There is no floor', 'magnet_off', False, top=-16)
+    n = N(l - w); u = np.arange(n) / n; e = np.sin(np.pi * np.clip(u * .62, 0, 1)); p = line(n, (0, -.7), (n / SR, .55)); y = (filt(white(n, 544), 320, 1300, 1) + .8 * res(white(n, 545), 700, 3)) * e; put('hits', np.c_[y * (1 - p), y * (1 + p)], w, 0, 0, 'nave', -11, 'round, by the wrist, in one arc: air, from the left to the right', None, False, top=-17)
+    x = current(n / SR, 546, sweep(n, (0, 104), (n / SR, 168)), .6) * e[:, None]; put('hits', x * np.c_[1 - p, 1 + p], w, 0, 0, 'nave', -14, None, None, False, top=-20); put('notes', choir((62, 69, 74, 75), z - w + .1, .5, .1), w, 0, 0, 'far', -5, 'a choir with nothing under it', None, False, top=-22); put('breath', sharp_breath(547, .4, 1050), w + .05, 0, -.2, 'nave', -11, top=-22)
+    put('hits', K.slab(548, 420, .16, .6), l, 0, .15, 'nave', -9, 'it is out of her hand', 'baton_loose', top=-13); n = N(g - l); t = np.arange(n) / SR; x = current(g - l, 549, sweep(n, (0, 150), (g - l, 128)), .6) * ((.45 + .55 * np.cos(TAU * 2.2 * t) ** 2) * line(n, (0, 1), (g - l, .45)))[:, None]; p = line(n, (0, .1), (g - l, .7)); put('hits', x * np.c_[1 - p, 1 + p], l, 0, 0, 'tunnel', -14, 'it turns over and over, going away', None, False, top=-20)
+    put('hits', skin(550, 1.), g, 0, .55, 'tunnel', -9, 'gone, through the light', 'baton_gone', top=-14.5)
+def G10():
+    """there is a wall. Then two people breathing, and an open hand"""
+    t, o, z = Q('thrown'), Q('offers'), off('G10'); put('creature', boom(560, 1.3, 50, 1.6), t, 0, -.2, 'nave', -11, 'she is thrown against the panel: everything low comes back at once', 'thrown', top=-13); put('hits', K.grip(561), t, 0, -.2, 'nave', -11, None, 'thrown', top=-13); put('hits', breaking(562), t + .015, 0, -.1, 'nave', -11, 'lamps break; the pieces do not fall', 'thrown', top=-17)
+    for j, u in enumerate((.34, .62, 1.02)): put('hits', soft(K.spit(565 + j, .2), 4000), t + u, 0, -.4 + .3 * j, 'nave', -13, 'and go out, one after another' if j == 0 else None, None, top=-27 - 2 * j)
+    put('breath', sigh(568, .5), t + .05, 0, -.2, 'nave', -12, top=-19); T, k = t + .75, 0
+    while T < z - .5: put('breath', pant(570 + 2 * k, .72 + .05 * k), T, 0, .4, 'far', -8, 'the navigator, a long way off, getting her breath' if k == 0 else None, None, False, top=-26 - 1.2 * k); T += 1.22; k += 1
+    T, k = t + 1.25, 0
+    while T < o: put('breath', pant(580 + 2 * k, .6, 850), T, 0, -.3, 'lamps', -15, 'Alison, near' if k == 0 else None, None, False, top=-28); T += .95; k += 1
+    q = (z - o) / 3.35
+    for m, a, d in ((65, 0, 1.45), (69, 1.5, .48), (72, 2., 2.)): x = to_cut(reed(m, d * q, 0, 200), o + a * q, z); put('notes', x, o + a * q, 0, .25, 'lamps', -10, 'the warm tune: F, A, C. She means it' if a == 0 else None, 'offers' if a == 0 else None, top=-18.5); put('notes', to_cut(reed(m - 12, d * q, 0, 230), o + a * q, z), o + a * q, 0, .15, 'lamps', -10, top=-26)
+def to_cut(x, T, T1): return fade(x[:max(1, N(T1 - T))], .0004, .008)
 SLOWEST = 1.45                                           # seconds from one beat of her heart to the next, when it is slowest
 def quiet():
     """F12 to the shot. The world goes away; her heart; the pistol comes; then not even that"""
@@ -237,7 +326,7 @@ def G6():
     n = N(d); p = line(n, (0, -.6), (d, .4)); x = osc(sweep(n, (0, 620), (d, 210)), [(1, 1), (2, .5), (3, .35), (5, .15)]) * (1 + .4 * np.sin(TAU * np.cumsum(sweep(n, (0, 34), (d, 15))) / SR)); x = np.c_[x * (1 - p), x * (1 + p)] * line(n, (0, 1), (.4, .55), (d, .9))[:, None]; put('hits', soft(x, 3200), s, 0, 0, 'far', -10, 'the bolt goes across, slowly, and sinks as it goes', None, False, top=-18)
     for j in range(7): put('hits', tag(575 + j, TAG - 12 + (0, 3, -5, 7, 0, -2, 3)[j], 2.6), s + d * (.52 + .06 * j), 0, .3, 'far', -8, 'it pushes her tags aside, one after another' if j == 0 else None, None, False, top=-24)
     put('creature', boom(580, 1.9, 47, 1.), h, 0, .35, 'far', -9, 'it arrives: low, and soft', 'hit', top=-14); put('hits', K.dull(581, 110), h, 0, .35, 'far', -10, None, 'hit', top=-15); put('breath', sigh(582, 1.5), h + .12, 0, .35, 'far', -8, 'the air goes out of her', None, False, top=-21)
-    c = h + .3 * (z - h); put('hits', K.snap(583), c, 0, .2, 'far', -8, 'a cord breaks', None, top=-19); put('hits', tag(584, TAG - 12, 2., .6), c + .05, 0, .1, 'far', -7, top=-22); [put('notes', reed(m, 1.2, .4, 585), h + .5 + .55 * j, 0, .4, 'far', -5, 'F, A', None, False, top=-26) for j, m in enumerate((65, 69))]
+    c = h + CORD; put('hits', K.snap(583), c, 0, .2, 'far', -8, 'a cord breaks', None, top=-19); put('hits', tag(584, TAG - 12, 2., .6), c + .05, 0, .1, 'far', -7, top=-22); [put('notes', reed(m, 1.2, .4, 585), h + .5 + .55 * j, 0, .4, 'far', -5, 'F, A', None, False, top=-26) for j, m in enumerate((65, 69))]
 def G7():
     t, g, z = Q('through'), Q('gone'), off('G7'); put('hits', skin(590, 1.3, 4.), t, 0, .3, 'tunnel', -8, 'through the light: the rings, large', 'through', top=-14); put('creature', boom(591, 2.4, 38, .1), t, 0, .3, 'tunnel', -10, None, 'through', top=-20); put('notes', choir((38, 45, 53), z - t + .1, .9, .4), t, 0, 0, 'far', -6, top=-22); put('hits', tag(592, TAG, 3.), g, 0, .4, 'tunnel', -4, 'a tag, far out: D', 'gone', top=-17)
 def S3():
@@ -255,6 +344,11 @@ def silence():
     h = Q('hair_falls') if 'F13' in CUTS else None; s = Q('shot') if 'G6' in CUTS else None
     if h: D.gate(h - .012, h + WEIGHT - .035, .012, .004)
     if s: D.gate(s - .85, s - .0012, .09, .0008)
+    if 'F17' in CUTS: D.gate(Q('at_lips') + .09, Q('refuses') + LOWER - .06, .03, .12)                                    # the breath that is not taken
+    if 'W3' in CUTS: D.gate(Q('plate_home') + SHUT + .10, off('W3'), .05, .01)                                          # shut: we are inside
+    if {'G9', 'G10'} <= CUTS:                                                                                            # no floor: nothing under 250 Hz from the magnet's last word to the wall
+        a, b = Q('magnet_off') + .16, Q('thrown') - .001; i, j = int(a * SR), int(b * SR); n = j - i; w = np.clip(np.arange(n) / N(.25), 0, 1); w = (w * w * (3 - 2 * w))[:, None]
+        for k in K.STEMS: y = D.stem[k][i:j].astype(float); D.stem[k][i:j] = y * (1 - w) + filt(filt(D.stem[k][max(0, i - SR):j].astype(float), 250, None, 4), 200, None, 4)[-n:] * w
 # ------------------------------------------------------------------------------------------------------------------------ there is a down
 def O8():
     l, t = Q('tag_lands'), Q('tag_taken'); [put('hits', tag(620 + j, TAG - 12, 1.4 * .7 ** j, .35) * (1 if j else 1), l + dt, 0, .05, 'hull', -8, 'the burnt tag falls on iron: D again, cracked. It bounces, and lies' if j == 0 else None, 'tag_lands' if j == 0 else None, top=-15 - 3.5 * j) for j, dt in enumerate((0, *BOUNCES))]; put('hits', K.clink(626, 620, .4, .4), l, 0, .05, 'hull', -9, None, 'tag_lands', top=-19)
@@ -277,7 +371,12 @@ def F15():
     l, d, z = Q('looks_at_backs'), Q('decides'), off('F15'); talk('captain', on('F15') + .1, d - .6, 670, -26, .5); talk('engineer', l + .3, d - .2, 671, -26, .35); notes(HERS, l, (d - l) / 3.2, lambda m: glass(m - 12, 2.6), -20, 'nave', -7, cue='looks_at_backs', what='A, F, E')
     put('creature', boom(672, 2.2, 36.7, .3), d, 0, 0, 'far', -11, 'and no fourth: a drum', 'decides', top=-14); put('notes', choir((38, 39), z - d + .1, .2, .1), d, 0, 0, 'far', -7, None, 'decides', False, top=-22)
 def M4():
-    a, b, z = on('M4'), Q('baton_glow'), off('M4'); n = N(z - b); put('hits', current(z - b, 680, sweep(n, (0, 55), (z - b, 110)), .5) * line(n, (0, .3), (z - b, 1))[:, None], b, 0, .1, 'lamps', -13, 'behind her back the baton begins', 'baton_glow', False, top=-13.5); put('hits', K.relay(681), b, 0, .1, 'lamps', -11, None, 'baton_glow', top=-15); put('notes', choir((38, 45, 51), z - a, 1.5, .05), a, 0, 0, 'far', -8, top=-21); talk('engineer', a + .2, b + .2, 682, -25, .35); talk('captain', b + .3, z - .2, 683, -26, -.35)
+    """behind her back the ion pistol wakes: the sounds of the hiding place, in the same room as these two"""
+    a, b, z = on('M4'), Q('baton_glow'), off('M4')
+    for j, m in enumerate((74, 81, 86)): put('hits', snick(680 + j, hz(m), .045, .7), b + .11 * j, 0, .1, 'lamps', -14, 'behind her back plates part: the ion pistol' if j == 0 else None, 'baton_glow', top=-20 - j)
+    n = N(z - b); put('notes', charge(z - b, 684, 293.7, 1174.7, .08), b, 0, .1, 'lamps', -12, 'and wakes', 'baton_glow', False, top=-19); put('notes', awake(z - b - .1, 685) * line(N(z - b - .1), (0, .2), (z - b - .1, 1))[:, None], b + .1, 0, .1, 'nave', -11, None, 'baton_glow', False, top=-22)
+    for j, u in enumerate((2.15, 2.5)): put('hits', tag(686 + j, TAG, 1.2), C.T('M4', u), 0, -.4 + .25 * j, 'nave', -8, 'two tags of light in the glass: D, and D' if j == 0 else None, None, top=-24)
+    put('notes', choir((38, 45, 51), z - a, 1.5, .05), a, 0, 0, 'far', -8, top=-19.5); talk('engineer', a + .2, b + .2, 682, -25, .35); talk('captain', b + .3, z - .2, 683, -26, -.35)
 # ------------------------------------------------------------------------------------------------------------------------ and below
 def S5():
     a, p, l, z = on('S5'), Q('pan_begins'), Q('lamp_seen'), off('S5'); talk('engineer', a + .1, p - .2, 690, -28, .2, 'far', -8, what='through the lit window: they are still talking'); q = (l - p) / 4
@@ -293,7 +392,8 @@ def A1():
     for j, (m, u) in enumerate(zip(HELLO, (0, 1, 2))): put('notes', h(m), l + u * q, 0, .1, 'far', -6, 'the lamp goes up to the wall: the hello, short, short, long' if j == 0 else None, 'lamp_lifts' if j == 0 else None, top=-17.5)
     put('notes', h(62, 4.), l + 2 * q, 0, .1, 'far', -6, top=-20); put('notes', choir((38, 50, 57), z - l, 2., 1.2), l, 0, 0, 'far', -7, top=-26); [put('hits', K.boot(705 + j, 'hull', .5), C.T('A1', u), 0, .03 * j, 'far', -9 + .8 * j, 'they walk in' if j == 0 else None, None, top=-25 - .8 * j) for j, u in enumerate(FEET)]
     v = (k - g) / 6.6
-    for j, m in enumerate(DOWN): put('notes', h(m, 3.), g + j * v, 0, .1 + .04 * j, 'far', -5 + .5 * j, 'they go in: the old tune, down, C B A G F E, and D' if j == 0 else None, 'goes_in' if j == 0 else 'black' if j == 6 else None, top=-19 - .8 * j if j < 6 else -15)
+    for j, m in enumerate(DOWN): put('notes', h(m, 3.), g + j * v, 0, .1 + .04 * j, 'far', -5 + .5 * j, 'they go in: the old tune, down, C B A G F E, and D' if j == 0 else None, 'goes_in' if j == 0 else 'black' if j == 6 else None, top=-19 - .8 * j if j < 6 else -16.5)
+    put('notes', h(50, 2.) + .5 * h(57, 2.), k, 0, .1, 'far', -8, 'the light is gone: D, very low', 'black', top=-20)
 def master():
     x = sum(D.stem[k].astype(float) for k in K.STEMS); from scipy.ndimage import maximum_filter1d, uniform_filter1d
     x = x - .35 * filt(x, 6000, None, 1)                                                                                 # a little less of everything above 6 kHz
@@ -315,10 +415,13 @@ def main():
     for i in ORDER:
         if i in CUTS and i in globals(): globals()[i]()
     if {'F12', 'G6'} <= CUTS: quiet()
-    T = [Q(n) for n, s in (('hair_falls', 'F13'), ('shot', 'G6')) if s in CUTS]; D.cuts = sorted([t - .002 for t in T] + [C.uses(i)[0][3] for i in ('T1', 'D3', 'F1', 'D5', 'S2', 'S3') if i in CUTS])
+    T = [Q(n) for n, s in (('hair_falls', 'F13'), ('shot', 'G6'), ('at_lips', 'F17')) if s in CUTS]; D.cuts = sorted([t - .002 for t in T] + [C.uses(i)[0][3] for i in ('T1', 'D3', 'F1', 'D5', 'S2', 'S3', 'F12', 'H3') if i in CUTS] + ([Q('plate_home') + SHUT + .1] if 'W3' in CUTS else []))
     D.rooms(); D.flat(27.); silence(); y, G = master(); n = int(round(C.TOTAL * SR)); f = N(.4); y[-f:] *= np.cos(np.linspace(0, np.pi / 2, f))[:, None]; y[:N(.004)] *= np.linspace(0, 1, N(.004))[:, None]
     assert len(y) == n; OUT.mkdir(parents=True, exist_ok=True); (OUT / 'stems').mkdir(exist_ok=True); K.sd.write_wav(OUT / 'mix.tmp.wav', y); (OUT / 'mix.tmp.wav').replace(OUT / 'mix.wav')
     for k in K.STEMS: K.sd.write_wav(OUT / f'stems/{k}.wav', D.stem[k] * G[:, None])
+    if {'G9', 'G10'} <= CUTS:                                                                                            # what the check compares has no floor there either
+        for c, v in D.mark.items():
+            if Q('magnet_off') + .1 < Q(c) < Q('thrown'): D.mark[c] = [(a, filt(filt(x, 250, None, 4), 200, None, 4)) for a, x in v]
     import json, pickle; pickle.dump(dict(marks={c: [(a, x[:len(G) - a] * G[a:a + len(x), None].astype(np.float32)) for a, x in v] for c, v in D.mark.items()}, log=[tuple(l) for l in D.log], all=D.all), open(OUT / 'marks.pkl', 'wb'))
     print(OUT / 'mix.wav', '%.3f s (film %.3f), %.1f LUFS, true peak %.1f dBTP, made in %.0f s' % (n / SR, C.TOTAL, K.sd.loudness(y), K.sd.true_peak(y), time.time() - t0))
 if __name__ == '__main__': main()

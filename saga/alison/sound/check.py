@@ -30,9 +30,11 @@ def main():
         rows.append((T, c, what.get(c, ''), e[j] - r[j], up, lk(T, T + .4), '%d' % (EDGE[j] * EDGE[j + 1]) ** .5)); 
         if e[j] - r[j] < 3 or up < 3: bad.append('%s (%.1f over, %.1f up)' % (c, e[j] - r[j], up))
     if 'F13' in S.CUTS: rows = [(t, c, 'NOTHING: everything stops for %.2f s; then `boom`, weight' % S.WEIGHT if c == 'hair_falls' else w, *r) for t, c, w, *r in rows]
+    stops = dict(at_lips='a breath in is stopped here: from now on nothing, till it is lowered'); rows = [(t, c, stops.get(c, w), *q) for t, c, w, *q in rows]; bad = [b for b in bad if b.split()[0] not in stops]
     print('\nnot heard well enough:', '; '.join(bad) or 'none'); print('no sound:', [r[1] for r in rows if r[2] == 'NOTHING'])
     print('\nsilences, loudest 20 ms, dB RMS:')
-    for nm, a, b in (('before the shot', Q('shot') - .74, Q('shot') - .004), ('hair_falls', Q('hair_falls') + .015, Q('hair_falls') + S.WEIGHT - .05)): s = y[int(a * SR):int(b * SR)]; w = N(.02); print('  %-16s %.2f s: %.0f' % (nm, b - a, max(dbv(s[k:k + w]) for k in range(0, len(s) - w, w))))
+    for nm, a, b in (('before the shot', Q('shot') - .74, Q('shot') - .004), ('hair_falls', Q('hair_falls') + .015, Q('hair_falls') + S.WEIGHT - .05), ('F17, the breath not taken', Q('at_lips') + .13, Q('refuses') + S.LOWER - .20), ('W3, shut in', Q('plate_home') + S.SHUT + .16, S.off('W3') - .02)): s = y[int(a * SR):int(b * SR)]; w = N(.02); print('  %-16s %.2f s: %.0f' % (nm, b - a, max(dbv(s[k:k + w]) for k in range(0, len(s) - w, w))))
+    a, b = Q('magnet_off') + .45, Q('thrown'); f = lambda a, b: dbv(lo[int(a * SR):int(b * SR)]); print('the floor, 28-120 Hz, dB RMS: G8 %.0f | from the magnet to the wall %.0f | the second after she is thrown %.0f' % (f(S.on('G8'), S.off('G8')), f(a, b - .01), f(b, b + 1)))
     b = Q('burn'); s = slice(int(b * SR), int((b + 1.5) * SR)); print('the burn: %.1f LUFS, 28-120 Hz %.1f dB RMS; the loudest of anything before it: %.1f LUFS' % (lk(b, b + 1.5), dbv(lo[s]), max(lk(t, t + .4) for t in np.arange(0, b - .4, .1))))
     d = np.abs(filt(y, 9000, None, 4)).max(1); w = N(.001); e = d[:len(d) // w * w].reshape(-1, w).max(1); from scipy.ndimage import median_filter, maximum_filter1d
     m = median_filter(e, 61); z = np.where((e > .004) & (e > 14 * (m + 2e-4)), e, 0); ks = [k for k in np.flatnonzero(z) if z[k] == z[max(0, k - 40):k + 41].max()]; ev = np.array(M['all']); ks = sorted(ks, key=lambda k: -z[k]); print('\nedges over 9 kHz that come out of nothing: %d; those that no logged sound begins within 60 ms of:' % len(ks))

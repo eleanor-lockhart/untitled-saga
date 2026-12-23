@@ -33,3 +33,10 @@ Fight rules: every blow has a before, a held extreme and an after; silhouettes r
 
 ## Time
 Clock is set (`clock.py`, mine). If a shot needs more or less, say so, do not change it.
+
+## 4. Added by Claude as co-author (she asked for it), after the plan above
+- **F17** 3.0 faces, after O4. What the inhaler IS. The one stranger never understood it, because it is never seen near a mouth. She brings it to her lips; eyes close; her thumb is on it (`at_lips`). We wait for the breath. Eyes open. She does not (`refuses`), and it goes down out of the picture, slowly, against her will. Without words: she needs it, it would cost her something, not now.
+- **W3** 3.0 things, after F17. From inside the hole, close. Plasma pistol and folded rifle are back under their straps. Her hand comes in with **the blank tag** the navigator gave her, lets it go in the middle, and it hangs there turning, small and bright (`tag_left`); two fingers come back as if to take it, and do not. The plate slides over (`plate_home`): the light narrows on the tag, and it is black. She puts the gift where she keeps the only things that are hers. Hidden, or treasured: not to be decided.
+- **H3** therefore begins with the plate shut: four screws turn home by themselves; the ion pistol goes into the open holster on her thigh, clearly (`holster`); she walks away up the passage. The wall is a wall again.
+- **M4: the baton went out of the ship in the fight, so she cannot have it.** Behind her back is the ion pistol; its plates slide open and its strip lights, C, where the baton lit (`baton_glow` keeps its name). The two tags of light in the glass stay exactly as they are: Ellie kept them. The rifle stays in the wall, for later.
+- S5, A1: nothing. It ends right.

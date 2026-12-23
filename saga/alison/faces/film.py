@@ -195,3 +195,114 @@ def F15(t, W, H):
     a, d = cue('looks_at_backs'), cue('decides'); L, R = (-.85, -.9, .02), (.85, -.9, .05)
     v = act_(t, (.35, dict(gaze=L, yaw=-11, lid=.86)), (a, dict(gaze=R)), (a + .1, dict(yaw=11), 1.2), (a + 1.0, dict(gaze=(.0, -1.25, -.02), browin=0, knit=0, corner=0, part=0), 1.), (a + 1.1, dict(yaw=0, roll=0), 1.2), (d, dict(LEVEL, pitch=5, lid=.74, lidlow=.9, press=.25), .7), base=dict(HUNG, gaze=(.2, -1.2, 0.), browin=6., knit=1.6, corner=-.1, part=.6, pitch=2)); lidded(v, t, a + .02, d - .13)
     return frame(t, W, H, bridge, [alison(t, v, light=-1, rim=((.6, .75, .2), .75, 10))], mm=78, look=(0, 0, -.02))
+# ------------------------------------------------------------------ draft 2: F16, F17. They have their own tables, and share nothing they change
+import functools
+from numba import njit
+def turned(v): return (-v[0], -v[1], v[2])                              # the niche is looked out of: its y is my -y
+EYE16, LOOK16, MM16 = (0, .462, .100), (0, -.24, .060), 41
+def in16(u, v, y):
+    """where in the hole, at the depth y, a point of the picture is (u, v: 0..1 from its upper left)"""
+    e, l = np.array(EYE16, float), np.array(LOOK16, float); f = (l - e) / np.linalg.norm(l - e); r = np.cross(f, (0, 0, 1)); r /= np.linalg.norm(r); d = f + r * (u - .5) * 36 / MM16 - np.cross(r, f) * (v - .5) * 20.25 / MM16; return e + d * (y - e[1]) / d[1]
+# the four, seated again for this lens, in profile, muzzles to the left: name, the middle of its grip in the picture, depth, forward, up, scale, two straps (along x), the point she looks at
+SEAT16 = (('ion', (.268, .925), .100, (1, 0, 0), (0, 0, 1), .28, (.185, .185), (.10, 0, .08)), ('plasma', (.557, .940), .100, (1, 0, 0), (0, 0, 1), .28, (.020, .020), (.07, 0, .08)),
+          ('rifle', (.803, .925), .060, (1, 0, 0), (0, 0, 1), .28, (-.085, .130), (.03, 0, .08)), ('baton', (.957, .905), .100, (0, 0, 1), (1, 0, 0), .28, (-.035, .030), (0, 0, 0)))
+Q16 = lambda i: __import__('arms').put(in16(*SEAT16[i][1], SEAT16[i][2]), *SEAT16[i][3:6])
+@functools.lru_cache(1)
+def gun16():
+    import niche, arms
+    ion, pla, rif, bat, loc, A0, ST = arms.ion, arms.plasma, arms.rifle, arms.baton, arms.loc, niche.ARMS, niche.STRAP
+    @njit(fastmath=True)
+    def sc(x, y, z, P):
+        X, Y, Z = loc(x, y, z, P, 0); i = int(P[13]); k = P[12]
+        if i == 0: d, m = ion(X, Y, Z, 0.)
+        elif i == 1: d, m = pla(X, Y, Z)
+        elif i == 2: d, m = rif(X, Y, Z, 0.)
+        else: d, m = bat(X, Y, Z, 0.)
+        m += A0; hy, z0, hz = (.026, 0., .026) if i == 3 else (.036, .081, .044)
+        for j in (14, 15):
+            q = max(abs(burin.box(0., Y, Z - z0, 1., hy, hz, .010)) - .0014, abs(X - P[j]) - .008)
+            if q < d: d = q; m = ST
+        return d * k * .85, m
+    @njit(fastmath=True)
+    def ph(x, y, z, nx, ny, nz, m, P): return (z + .3 * y) * 900.
+    return sc, ph
+@functools.lru_cache(2)
+def hole16(W, H, ss):
+    import niche
+    cam = burin.Cam(EYE16, LOOK16, MM16); w, h = W * ss, H * ss; L = niche.lights(mouth=2., brought=0.) + [burin.light(1, (-.95, -.70, .30), 2.6, 15, .7)]
+    M, T, F, K, Z = niche.passes(cam, w, h, niche.state(plate=0, screws=0, other=1, ion=0, plasma=0, rifle=0, baton=0), L, lines=420., amb=.05); R = np.zeros((32, 8), np.int64); N = np.full(32, 2, np.int64); O = np.ones(32, np.int64); R[:24], N[:24], O[:24] = niche.tables(); R[niche.WALL, :4] = 0, 1, 2, 14; R[niche.PIPE, :5] = 0, 1, 2, 14, 15; R[niche.RIB, :5] = 0, 1, 2, 14, 15
+    import arms; R[niche.ARMS + arms.GRIP, :5] = 0, 1, 8, 9, 9; R[niche.ARMS + arms.DARK, :5] = 0, 1, 8, 8, 9      # a grip says gun: here it may not be black
+    G = []; n = max(round(.0011 * w), 1); lamp = np.array([burin.light(0, (.35, .75, .55), .42, -1)], float)
+    for i, S in enumerate(SEAT16):
+        m, t_, f, k, z = burin.trace(*gun16(), w, h, cam.row(), np.concatenate([Q16(i), [i, *S[6]]]), lamp, 3., .07, .5 / cam.mm * 36 / w); g = m >= 0; up = np.zeros_like(g); up[n:] = g[:-n]; bk = np.zeros_like(g); bk[:, :-n] = g[:, n:]; e = g & (~up | ~bk & (m == niche.ARMS + arms.GRIP))      # its upper edges, and the back of its grip: the one thin line of the warm light
+        m = np.where(e, niche.LAMP, m); G.append((g, m, np.where(e, .8, np.where(m == niche.ARMS + arms.GRIP, np.clip(t_ * 1.1, .30, .44), np.clip(t_ * 1.25, .03, .62))), f, z))
+    return cam, M, T, F, K, Z, G, act.tables(R, N, O)
+def F16(t, W, H):
+    """from inside the hiding place. She counts what is in it; then the face that has been acting all day lets go"""
+    r = cue('rests'); q = two(t); at = A3((-.006, -.235, .118 - .006 * sm(r + .1, r + 1.2, q))); G = lambda v: tuple(at + A3(turned(v))); g = [tuple(P[:3] + P[12] * (S[7][0] * P[3:6] + S[7][2] * P[9:12])) for S, P in ((S, Q16(i)) for i, S in enumerate(SEAT16))]
+    v = act_(q, (.34, dict(gaze=g[0], yaw=-4.5), .8), (.80, dict(gaze=g[1], yaw=-1), .7), (1.16, dict(gaze=g[2], yaw=3), .7), (1.62, dict(gaze=g[3], yaw=5.5), .8),
+             (r, dict(corner=.02, stretch=0., press=0., browin=1.3, browout=.5, cheek=0.), 3.2), (r + .12, dict(lid=.80, lidlow=0.), 3.6), (r + .30, dict(part=.7, jaw=.8, roll=5., pitch=-2.5), 2.4), (r + .62, dict(gaze=g[1], yaw=-1.), 1.4),
+             base=dict(gaze=G((0, -.70, .03)), lid=.97, corner=(.24, .17), stretch=1.1, press=.35, browin=1.1, browout=1.7, pitch=-3, roll=-1.5))
+    lidded(v, q, r - .12); v['lid'] *= 1 - .9 * sm(r + .88, r + 1.04, q) * (1 - sm(r + 1.12, r + 1.42, q))      # the second blink is a slow one
+    ss = 3 if W < 700 else 2; cam, M, T, F, K, Z, guns, tab = hole16(W, H, ss); M, T, F, K, Z = (x.copy() for x in (M, T, F, K, Z))
+    put(M, T, F, K, Z, cam, 'alison', at, pose(**{**v, 'time': q}), facing=(0, 1, 0), key=turned((-.62, -.72, .30)), kp=.70, fill=turned((.7, -.7, 0)), fp=.24, amb=.12, rim=(turned((.80, .55, .20)), .95, 15))
+    for m_, a_, b_, c_, z_ in guns: e = m_ & (z_ < Z); M[e], T[e], F[e], K[e], Z[e] = a_[e], b_[e], c_[e], -1, z_[e]
+    return burin.down(burin.engrave(M, T, F, K, *tab, max(6.2 * W / 1920, 2.7) * ss, .10, burin.LIN), ss)
+A3 = lambda v: np.array(v, float)
+# ---------- the inhaler and her own hand, together, beside a face
+INH, HA = 9, 21                                                          # where their materials begin in the table of F17
+def table17():
+    import arms
+    R, N, O = RAMP.copy(), NR.copy(), OWN.copy()
+    for m, r in arms.RAMPS.items(): R[INH + m, :len(r)] = r; N[INH + m] = len(r)
+    for m, r in {hand.SKIN: [1, 2, 3, 9, 10], hand.NAIL: [0, 0, 1, 2], hand.CLOTH: [0, 1, 2, 3], hand.CREASE: [0, 1, 2], hand.TOUCH: [1, 2, 3, 9, 10]}.items(): R[HA + m] = 0; R[HA + m, :len(r)] = r; N[HA + m] = len(r)
+    R[26, :2] = 14, 15; R[27, :2] = 1, 2                               # one dose left, four gone (O4)
+    return act.tables(R, N, O)
+@functools.lru_cache(1)
+def held17():
+    import arms
+    inh, loc, own, dot, win = arms.inhaler, arms.loc, arms.STEEL, arms.dot, arms.WINDOW; n = hand.N
+    @njit(fastmath=True)
+    def sc(x, y, z, P):
+        d, m = hand.hand(x, y, z, P); d *= .92; m += HA
+        e = n + 13; ax, ay, az = x - P[0] - .075 * P[e], y - P[1] - .075 * P[e + 1], z - P[2] - .075 * P[e + 2]; u = ax * P[e] + ay * P[e + 1] + az * P[e + 2]; r = math.sqrt(max(ax * ax + ay * ay + az * az - u * u, 0.)); q = max(r - .041 - .03 * max(u, 0.) - .0012 * math.sin(u * 160.), -u) * .85      # her sleeve
+        if q < d: d = q; m = HA + (4 if u < .010 else 2)
+        X, Y, Z = loc(x, y, z, P, n); k = P[n + 12]; q = math.sqrt(X * X + Y * Y + (Z - .01) ** 2) - .085
+        if q * k > .02: q = q * k; mm = own
+        else: q, mm = inh(X, Y, Z); q *= k * .9
+        if q < d:
+            d = q; m = mm + INH
+            if mm == win:
+                i = dot(X, Z)
+                if i >= 0: m = 26 if i == 0 else 27
+        return d, m
+    @njit(fastmath=True)
+    def ph(x, y, z, nx, ny, nz, m, P):
+        if m == HA + 2 or m == HA + 4: return ((x - P[0]) * P[n + 13] + (y - P[1]) * P[n + 14] + (z - P[2]) * P[n + 15]) * 300.
+        if m < HA or m > HA + 4: X, Y, Z = loc(x, y, z, P, n); return (Z + .25 * X) * 420.
+        if m >= HA: return hand.hand_phase(x, y, z, nx, ny, nz, m - HA, P)
+        X, Y, Z = loc(x, y, z, P, n); return (Z + .25 * X) * 420.
+    return sc, ph
+def in_world(q, p, at, facing):
+    """a point of her head, in millimetres, where it is in the picture's space"""
+    f = A3(facing); f /= np.linalg.norm(f); B = np.stack([np.cross(f, (0, 0, 1)), f, (0, 0, 1)]); R = act.rot(p['yaw'], p['pitch'], p['roll']); return A3(at) + (R @ (A3(q) - act.PIV) + act.PIV) @ B / 1000, (R @ A3((0, 1, 0))) @ B, (R @ A3((0, 0, 1))) @ B
+FORE17 = (.42, -.10, -.90)
+def mouth17(p, at, facing):
+    s = act.face('alison'); s.build(p); return in_world((s.P[act.IX['uw0']] + s.P[act.IX['lw0']]) / 2, p, at, facing)
+def F17(t, W, H):
+    """the medicine at her lips; she waits, and does not take it"""
+    a, r = cue('at_lips'), cue('refuses'); q = two(t); FA = (.42, -.90, 0); at = (-.050, 0, .002 * sm(a, a + .7, q) - .003 * sm(r, r + .8, q)); up = sm(-.30, a, q); dn = .10 * sm(r + .10, r + .50, q) + .17 * sm(r + .42, r + .86, q) + .73 * sm(r + 1.04, clock.LEN['F17'] + .06, q)      # it starts, it stops near her chin, it goes
+    off = 1 - up + dn
+    see = lambda z: (.30, -.35, z)
+    v = act_(q, (a - .28, dict(part=5.2, jaw=7., browin=3.4, knit=1.2), .9), (a + .02, dict(lid=0., part=4.4, jaw=6.2, pout=.7), 1.3), (a + .45, dict(browin=5., knit=2.2, pitch=5), 2.),
+             (r - .16, dict(lid=.93, gaze=see(-.10), browin=5.6), 1.1), (r + .10, dict(part=2.4, jaw=2.6, pout=0.), 1.3), (r + .28, dict(gaze=(.62, -1.0, .05)), 1.), (r + .36, dict(part=0., jaw=0., press=.75, browin=2.2, knit=1.4, lid=.80, pitch=3), 1.8), base=dict(gaze=see(-.20), yaw=17., pitch=1., lid=.80, part=.8, browin=1.6, knit=.6, pupil=1.45))
+    p = pose(**{**v, 'time': q}); m, fw, uw = mouth17(p, at, FA)
+    import arms
+    sc = 1.10; ax = -fw + A3((0, 0, .34)); ax /= np.linalg.norm(ax); u_ = A3((0, 0, 1)); u_ = u_ - ax * (u_ @ ax); u_ /= np.linalg.norm(u_); tip = m - fw * .004 + A3((.055, -.050, -.215)) * off ** 1.15 - ax * .020 * sm(0, .12, off)
+    c = tip - sc * (ax * .0455 - u_ * .0227); I = arms.put(c, ax, u_, sc)
+    kw = dict(at=c - ax * .136 - u_ * .008 + A3((.0, .014, 0)), f=ax * .90 + u_ * .36, n=ax * .36 - u_ * .90, right=True); rel = hand.blend(hand.RELAXED, hand.FIST, .85); rel = {k: v.copy() for k, v in rel.items()}; rel['curl'][0] = 18, 62, 38; shp = hand.reach(rel, 0, c + sc * u_ * .0665 - ax * .003, **kw); shp = hand.reach(shp, 4, c - sc * u_ * .0415 - ax * .006, **kw)
+    P = np.concatenate([hand.pose(**kw, shape=shp, fore=FORE17, forelen=.30), I, A3(FORE17) / np.linalg.norm(FORE17)])
+    ss = 3 if W < 700 else 2; w, h = W * ss, H * ss; pitch = max(6.2 * W / 1920, 2.7) * ss * .86; X, Y = grid(w, h); M, T, F = pipes(X, Y, q, pitch / w); M = M.astype(np.int16); T = np.clip(T * .5 * WALLS, .01, .985).astype(np.float32); F = F.astype(np.float32); K = np.full((h, w), -1, np.int8); Z = np.full((h, w), 1e9, np.float32); cam = burin.Cam((0, -1.25, 0), (0, 0, -.035), 84)
+    KEY = (-.55, -.72, .45); put(M, T, F, K, Z, cam, 'alison', at, p, facing=FA, key=KEY, kp=.80, fp=.22, amb=.10)
+    m_, t_, f_, k_, z_ = burin.trace(*held17(), w, h, cam.row(), P, np.array([burin.light(0, KEY, .66, -1), burin.light(0, (.8, -.6, .1), .22, -1)], float), 3., .10, .5 / cam.mm * 36 / w); g = (m_ >= 0) & (z_ < Z); M[g], T[g], F[g], K[g] = m_[g], np.where(m_ == 26, .97, np.clip(t_, .02, .98))[g], f_[g], -1
+    return burin.down(burin.engrave(M, T, F, K, *table17(), pitch, .13, burin.LIN), ss)

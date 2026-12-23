@@ -1,4 +1,4 @@
-"""Things: O1 to O8, W1, W2. Everything here is parts (kitbag.py) and hands (saga/hand.py)."""
+"""Things: O1 to O8, W1, W2, W3. Everything here is parts (kitbag.py) and hands (saga/hand.py)."""
 from kitbag import *
 import functools
 from ease import sm, mix, two, keys
@@ -83,58 +83,105 @@ def O3(t, W, H):
     L = [light(1, (-.15, -.42, .46), 2.2, 15, .42), light(0, (.7, .55, .4), .9, -1), light(0, (-.6, -.5, .2), .25, -1)]
     def tone(M, T, K, Z): k = M == 18; T[k] = np.maximum(T[k] * 1.5, .60); T[M == 0] *= .95
     return shoot(Cam((.02, -.56, .30), (.02, 0, .022), 56), [T_, *cuff(P), *cuff(N_, 11, .048), *rings(N_)], [(0, P), (5, N_)], L, W, H, 2, .06, tone=tone, bg=ground(W, H, at=(.5, .4), top=.42))
-# ------------------------------------------------------------------ W1: without touching
+# ------------------------------------------------------------------ W1: without touching. The wall, the mark and the hole are common/niche.py: its origin is the middle of the marked plate
+PLACE = lambda: part(NICHE, (0, 0, 0)); WALLS = [NI + k for k in (niche.PLATE, niche.PANEL, niche.SCREW, niche.SCRATCH, niche.WALL)]
+for k_, r_ in {niche.PLATE: [0, 1, 2, 3, 8, 9], niche.PANEL: [0, 1, 2, 3, 8, 9], niche.SCREW: [0, 1, 2, 8, 9, 10], niche.WALL: [0, 1, 2, 3, 8], niche.HOLE: [0, 0, 1, 2, 3, 8]}.items(): ramp(NI + k_, r_, 0 if k_ != niche.WALL else 1)
+def unlit(cam, M, T, K, Z, own=1.):
+    """nobody goes there: the wall lies two steps down, so that what is held in front of it is the light in the picture. Warm edges stay; her plate (own 0..1) is a touch lighter; the scratch is bright"""
+    h, w = M.shape; k = np.isin(M, WALLS); edge = k & (K == 15) & (T > .80); q = .44 + 0 * T
+    if own > 0: ray = burin.rays(cam, w, h); X, Zz = cam.eye[0] + ray[..., 0] * Z, cam.eye[2] + ray[..., 2] * Z; q[(np.abs(X) < .211) & (np.abs(Zz) < .211)] += .13 * own
+    T0 = T.copy(); T[k] = np.minimum(T[k], 1.) * q[k]; T[edge] = np.minimum(T0[edge], 1.) * .86; e = M == NI + niche.SCRATCH; T[e] = np.maximum(T0[e], .80); e = M == NI + niche.SCREW; T[e] *= 1.25; K[k & ~edge] = -1
 def W1(t, W, H):
     """no thread, nothing crosses: she turns an unseen screwdriver, twice, and all four screws turn with her, by the same angle at the same moment"""
-    tt = two(t); s0, off = .8, 2.8; C = A_([.120, .06, .0]); sx, sz = .092, .080; order = [(-1, 1), (1, 1), (1, -1), (-1, -1)]; parts = [part(WALL, (.120, .092, 0), (-1, 0, 0), U, 1, 1, .082, .06, .072, m=WALLM), part(PLATE, (.120, .17, 0), (1, 0, 0), U, 1, .2, .004, .2, .001, m=WALLM)]
-    a1, a2 = sm(s0, s0 + .55, tt), sm(1.65, 2.20, tt); back = sm(1.40, 1.65, tt); TW = 1.75; hand_ = TW * (a1 - back + a2); scr = TW * (a1 + a2); up_ = .5 * a1 + .5 * a2; moving = max(4 * a1 * (1 - a1), 4 * a2 * (1 - a2)) ** .5
-    gone = sm(off, off + .75, tt); pc = C + gone * A_([.03, -.16, .26]); parts.append(part(PLATE, pc, unit((1, gone * .5, -gone * .6)), unit((gone * .6, gone * .6, 1)), 1, .114, .008, .102, .006, m=36)); parts.append(part(PLATE, pc - (0, .009, 0), unit((1, gone * .5, -gone * .6)), unit((gone * .6, gone * .6, 1)), 1, .055, .004, .048, .003, m=36)); sc = []
-    for a, b in order: d = max(tt - 2.2, 0); p = C + (a * sx, -.012 - .062 * up_ - .012 * d, b * sz) + A_([a, 0, b]) * (.020 * up_ + .010 * d); sc.append(p); fw = unit((a * .28 * up_, -1, b * .28 * up_)); parts.append(part(SCREW, p, fw, rot(U, fw, .5 + scr), 1.75))
-    push = sm(off - .2, off + .35, tt); near = sm(-.2, .6, tt); sh = HD.blend(HD.blend(HD.RELAXED, HD.PINCH, .62), HD.FLAT, .85 * push); fd = unit((.94, .16, .16 + .55 * push)); n0 = unit((.25, -.45, -.86)); P = HD.pose(A_([-.262, -.05, -.045]) + (near - 1) * A_([.12, .05, .06]) + push * A_([.01, 0, .02]), fd, rot(n0, fd, -.9 + hand_ + .6 * push * 0), shape=sh, right=True, fore=(-1, -.12, -.42), forelen=.25)
-    cam = Cam((-.030, -.72, .035), (-.030, 0, .0), 42); L = [light(1, (-.32, -.56, .42), 1.7, 15, .5), light(0, (.7, -.4, .5), .5, -1)]
-    if tt > off + .1: L.append(light(1, (.12, .13, -.02), 1.3 * gone, 12, .08))
-    parts.append(part(ION, (.165, .13, -.02), (-1, .1, .15), U, .42, a=3)); tip = lambda i: HD.where(P, i, 3)
-    def bend(w, h): return [([WALLM], proj(cam, np.mean([tip(i) for i in range(5)], 0), w, h), proj(cam, C, w, h), sm(.45, .8, tt) * (1 - sm(off + .3, off + .8, tt)) * (.72 + .28 * moving), -.35 * hand_)]
+    tt = two(t); s0, off = 1.2, 3.6; order = [(-1, 1), (1, 1), (1, -1), (-1, -1)]
+    a1, a2 = sm(s0, s0 + .55, tt), sm(s0 + .85, s0 + 1.40, tt); back = sm(s0 + .60, s0 + .85, tt); TW = 1.75; hand_ = TW * (a1 - back + a2); scr = TW * (a1 + a2); up_ = .5 * a1 + .5 * a2; moving = max(4 * a1 * (1 - a1), 4 * a2 * (1 - a2)) ** .5
+    lift = sm(off - .25, off, tt); gone = sm(off, off + 1.0, tt); pose_ = (lift * A_([0, -.030, 0]) + gone * A_([.42, -.16, .30]), unit((1, -gone * .35, -gone * .5)), unit((gone * .5, gone * .25, 1))); Q = niche.state(pose=pose_, screws=0, other=0, t=tt); parts = [PLACE()]; sc = []
+    for a, b in order: d = max(tt - s0 - 1.4, 0); p = A_([a * .178, -.004 - .075 * up_ - .016 * d, b * .178]) + A_([a, 0, b]) * (.018 * up_ + .013 * d); sc.append(p); fw = unit((a * .28 * up_, -1, b * .28 * up_)); parts.append(part(SCREW, p, fw, rot(U, fw, .5 + scr), 1.45))
+    push = sm(off - .2, off + .35, tt); near = sm(-.2, .7, tt); sh = HD.blend(HD.blend(HD.RELAXED, HD.PINCH, .62), HD.FLAT, .85 * push); fd = unit((.94, .16, .16 + .55 * push)); n0 = unit((.25, -.45, -.86)); P = HD.pose(A_([-.325, -.34, -.035]) + (near - 1) * A_([.16, .05, .08]) + push * A_([-.02, 0, -.02]), fd, rot(n0, fd, -.9 + hand_), shape=sh, right=True, fore=(-1, -.12, -.42), forelen=.25)
+    cam = Cam((-.035, -1.05, .045), (-.035, 0, .012), 43); L = niche.lights(at=(-.42, -.80, .42), hole=.9 * gone) + [light(1, (-.42, -.80, .34), 1.0, 15, .5, skip=-2)]; tip = lambda i: HD.where(P, i, 3)
+    def bend(w, h): return [(WALLS, proj(cam, np.mean([tip(i) for i in range(5)], 0), w, h), proj(cam, (0, 0, 0), w, h), sm(s0 - .5, s0, tt) * (1 - sm(off + .2, off + .7, tt)) * (.72 + .28 * moving), -.35 * hand_)]
     def over(im, Z, M, w, h):
-        for i in range(4): ticks(im, proj(cam, sc[i] + (0, -.012, 0), w, h),   .034 * w, scr + .5, w, u=moving)
+        for i in range(4): ticks(im, proj(cam, sc[i] + (0, -.012, 0), w, h), .030 * w, scr + .5, w, u=moving)
         ticks(im, proj(cam, np.mean([tip(i) for i in (0, 1, 2, 4)], 0), w, h), .044 * w, hand_ + .5, w, u=moving)
         for i in (0, 4): ticks(im, proj(cam, tip(i), w, h), .016 * w, hand_, w, n=1, u=moving)
         return im
-    def tone(M, T, K, Z): T[M == WALLM] *= .62
-    return shoot(cam, [*parts, *cuff(P)], [(0, P)], L, W, H, 2, .05, tone=tone, over=over, bend=bend)
-# ------------------------------------------------------------------ W2: four checks
+    return shoot(cam, [*parts, *cuff(P)], [(0, P)], L, W, H, 2, .05, f=420., over=over, bend=bend, place=Q, tone=lambda M, T, K, Z: unlit(cam, M, T, K, Z, 1 - gone))
+# ------------------------------------------------------------------ W2: four checks, at the hole
 def gun(at, right=True, up=(.30, 0, 1), n=(-.86, -.50, 0), r=.0165, down=-.004, s=1., open_=0.):
     u = unit((-up[0], up[1], up[2])); n = unit(n); kw = HD.on_bar(A_(at, float) + u * down, u, n, r=r, right=right, **({'open_': open_} if open_ else {})); return HD.pose(**kw, fore=(.55, -.25, -.80), forelen=.26)
+BATONW = 2.9                                                                            # how hard the baton lights the wall
 def W2(t, W, H):
-    tt = two(t); parts, hands = [], []; T0 = dict(ion=.3, pl=2.4, ri=4.4, ba=7.8); home = A_([.09, -.25, -.040]); cam = Cam((0, -1.0, .0), (0, 0, 0), 46)
-    def weapon(kind, t0, t1, at, drift, spin, sc=1., **k):
-        """rises into the light at a - .3, is let go at b and drifts away behind"""
-        if tt < t0 - .35: return
-        u = pop(tt, t0 - .35, .30); v = max(tt - t1, 0.); w = 1 - math.exp(-v * 1.1); p = lerp(A_(at) - (0, 0, .5), at, u) + A_(drift) * (w + .06 * v); f = rot(rot((-1, 0, 0), (0, 1, 0), spin[0] * (w + .1 * v)), U, spin[1] * (w + .1 * v)); up = rot(rot(U, (0, 1, 0), spin[0] * (w + .1 * v)), U, spin[1] * (w + .1 * v)); parts.append(part(kind, p, f, up, sc, **k))
-        if v < .45: q = sm(0, .45, v); hands.append((0, gun(lerp(A_(at) - (0, 0, .5), at, u) + q * A_([.05, -.05, -.55]), open_=.9 * sm(0, .12, v), **(HK.get(kind, {})))))
-    HK = {BATON: dict(up=(-1, 0, .16), n=(0, .55, .85), r=.0165, down=0.), PLASMA: dict(up=(.22, 0, 1), r=.019), RIFLE: dict(up=(.34, 0, 1), r=.017)}
-    lit = max(0, min(3, int((tt - .62) / .22) + 1)) if .62 < tt < 1.75 else 0
-    weapon(ION, .3, 2.0, home, (-.62, 1.48, .27), (.35, .5), a=lit)
-    weapon(PLASMA, 2.4, 4.0, home, (-.68, 1.38, -.30), (-.4, -.4))
-    k = sum(sm(c, c + .13, tt) * .999 for c in (4.75, 5.35, 5.95, 6.5)); k = k + .01 if k > 3.9 else k; weapon(RIFLE, 4.4, 7.35, (.13, .66, -.07), (-.05, 1.2, .36), (.12, .15), a=k)
-    on = 7.8 <= tt < 9.5; bo = sm(7.62, 7.8, tt) - .0 * sm(9.5, 9.7, tt); weapon(BATON, 7.8, 99, (.13, -.12, -.05), (0, 0, 0), (0, 0), a=bo, b=1 if on else 0)
-    if hands and tt > 7.5: pass
-    pg = 1.0 if 2.75 < tt < 3.9 else .25
-    fl = (.9 + .10 * math.sin(tt * 9)) * sm(7.8, 7.95, tt) * (1 - sm(9.42, 9.5, tt)); L = [light(0, (-.5, -.62, .60), 1.0 * (1 - .75 * fl), 15), light(0, (.7, .55, .4), .8 * (1 - .5 * fl), -1)]
-    if lit: L.append(light(1, tuple(home + (-.165, -.05, .072)), .55 * lit, 12, .10))
-    if pg > .5 : L.append(light(1, tuple(home + (-.08, -.12, .02)), 1.4, 14, .12))
-    if fl > .02: L += [light(1, (-.10, -.12, .02), 2.4 * fl, 12, .30), light(1, (-.18, .20, .10), 2.2 * fl, 12, .9)]
-    g = ground(W, H, at=(.46, .47), size=(.62 + .7 * fl, .75 + .8 * fl), top=.60 + .30 * fl, m=33 if fl > .05 else 34)
-    def over(im, Z, M, w, h):
-        if fl > .02:                                                                       # it crackles: three thin arcs that jump along the rod
-            rng = np.random.default_rng(int(tt * 12)); a, b = proj(cam, (.04, -.12, -.05), w, h), proj(cam, (-.29, -.12, -.05), w, h)
-            for i in range(3): q = np.linspace(0, 1, 14); p = a + (b - a) * q[:, None] + np.stack([rng.normal(0, .006, 14), rng.normal(0, .020, 14) * np.sin(q * math.pi)], 1) * w; line(im, p, w * .0016, 10 if i else 12)
-        return im
+    """each comes out of the hole to her palm, wakes, is looked at, sleeps, and waits in the air. The first one comes apart, and closes round her hand"""
+    tt = two(t); near = lambda a, b: sm(a, b, tt); X = (1, 0, 0); Y = (0, 1, 0); sway = lambda i: A_([.006 * math.sin(tt * .8 + i), .004 * math.sin(tt * .6 + 2 * i), .008 * math.sin(tt * .7 + 1.3 * i)])
+    # which, when it is in her palm, when she lets go, where she holds it, where it waits
+    G = [(ION, 'ion', .5, 5.12, A_([.085, -.32, -.050]), lerp((-.235, -.10, .075), (-.215, -.10, .205), near(7.6, 8.7))), (PLASMA, 'plasma', 6.0, 7.55, A_([.055, -.32, -.050]), A_([-.300, -.10, -.200])), (RIFLE, 'rifle', 8.4, 11.55, A_([.085, -.42, -.070]), A_([.235, -.10, .235])), (BATON, 'baton', 12.15, 99., A_([.150, -.36, -.055]), None)]
+    HK = {ION: {}, PLASMA: dict(up=(.22, 0, 1), r=.019), RIFLE: dict(up=(.34, 0, 1), r=.017), BATON: dict(up=(-1, 0, .16), n=(0, .55, .85), r=.0165, down=0.)}
+    # the first one's hour
+    o0, o1 = 1.8, 4.8; ex = near(o0, o0 + .85) - near(o1 - .42, o1) if tt < o1 else 0.; three = near(o0 - .1, o0 + .8) - near(o1 - .45, o1 + .1); spin = 2 * math.pi * (1 - (1 - min(max((tt - 3.05) / 1.25, 0), 1)) ** 2.4); lit = min(3., max(0., math.floor((tt - .70) / .17) + 1)) if tt < 4.9 else 3. * (1 - near(4.95, 5.2)); click = .010 * math.exp(-max(tt - o1, 0) * 14) if tt >= o1 else 0.
+    pw = near(6.4, 6.55) - near(7.25, 7.45); k = sum(near(c, c + .13) * .999 for c in (9.1, 9.7, 10.3, 10.87)); k = k + .01 if k > 3.9 else k; k = k * (1 - near(11.5, 12.0)); on = 12.4 <= tt < 14.5; bo = near(12.22, 12.4) - near(14.6, 14.85)
+    parts, straps, inn = [PLACE()], [], []; at0 = f0 = u0 = None
+    for i, (kind, name, t0, t1, home, wait) in enumerate(G):
+        go = t0 - (.55 if i == 1 else .75); st = niche.SEAT[name]; inn.append(1 if tt < go - .15 else 2 if tt < go else 0); straps.append(1 if tt >= go else 0)
+        if tt < go: continue
+        a, b = near(go, t0 - .12), near(go + .22, t0); p = A_(st[0]) * (1 - b) + home * b; p[1] = st[0][1] * (1 - a) + home[1] * a; w = near(t1, t1 + (.75 if i == 0 else 1.1)) if tt > t1 else 0.; f, u = A_(st[1], float), A_(st[2], float)
+        if name in ('ion', 'rifle'): f = rot(f, U, -math.pi * b)
+        if name == 'baton': f, u = rot(f, Y, -math.pi / 2 * b), rot(u, Y, -math.pi / 2 * b)
+        if kind == ION: ax = .62 * three; f, u = rot(f, U, ax), rot(u, X, .22 * three); p = p + three * A_([-.055, .02, .005]) + (0, 0, click)
+        if kind == RIFLE: f = rot(f, U, .16 * near(8.5, 9.0) * (1 - w)); p = p + (0, 0, .006 * sum(math.exp(-(tt - c) * 16) for c in (9.23, 9.83, 10.43, 11.0) if tt >= c))
+        if w > 0: p = lerp(home, wait, w) + (0, -.05 * math.sin(w * math.pi), 0) + sway(i) * w; f, u = rot(f, U, (.30, -.25, .2)[i] * w + .05 * math.sin(tt * .5 + i) * w), rot(u, (1, 0, 0), .10 * w)
+        parts.append(part(kind, p, f, u, 1, **{ION: dict(a=lit, b=ex, c=spin % (2 * math.pi) if spin < 6.28 else 0.), PLASMA: dict(a=pw), RIFLE: dict(a=k), BATON: dict(a=bo, b=1 if on else 0)}[kind]))
+        if kind == ION: at0, f0, u0 = p, unit(f), unit(u - f * (u @ f) / (f @ f))
+    # her hand: one, all the time, from one grip to the next
+    def hold(i, open_):
+        kind = G[i][0]; h = HK[kind]; up = unit((-h.get('up', (.30, 0, 1))[0], 0, h.get('up', (.30, 0, 1))[2])); q = HD.on_bar(G[i][4] + up * h.get('down', -.004), up, unit(h.get('n', (-.86, -.50, 0))), r=h.get('r', .0165), right=True, open_=open_); return [q['at'], q['f'], q['n'], q['shape']]
+    def go_(a, b, u, by=(0, 0, 0)): return [lerp(a[0], b[0], u) + A_(by, float) * math.sin(u * math.pi), unit(lerp(a[1], b[1], u)), unit(lerp(a[2], b[2], u)), HD.blend(a[3], b[3], u)]
+    i = 0 if tt < G[0][3] else 1 if tt < G[1][3] else 2 if tt < G[2][3] else 3; t0, t1 = G[i][2:4]; shut = near(t0 - .06, t0 + .12); h = hold(i, 1 - shut) if i else hold(0, 1 - shut); tilt = 0.
+    if i and tt < t0: h = go_(hold(i - 1, near(G[i - 1][3], G[i - 1][3] + .14)), hold(i, 1 - shut), near(G[i - 1][3] + .10, t0 - .16), (.05, -.05, -.11))
+    if i == 0 and tt < t0: h[0] = h[0] + (1 - near(-.3, .35)) * A_([.10, -.05, -.10])
+    if i == 0 and 1.4 < tt < o1:
+        loc_ = lambda q: at0 + f0 * q[0] + np.cross(u0, f0) * q[1] + u0 * q[2]; rest = [A_([.235, -.44, -.130]), unit((-.75, .30, .55)), unit((-.45, .35, -.75)), HD.RELAXED]; fd, n = unit((-.88, .30, -.30)), unit((-.25, -.25, -.93)); sh = HD.blend(HD.POINT, HD.RELAXED, .15); P0 = HD.pose((0, 0, 0), fd, n, shape=sh, right=True); tip = loc_((-.046, .006, .1085 + .062 * ex + .0015)); fl = near(3.02, 3.22); touch = [tip - HD.where(P0, 0, 3) + fl * A_([.055, -.05, .035]), fd, n, sh]
+        open1 = hold(0, near(1.42, 1.62)); h = go_(open1, rest, near(1.55, 2.15), (.03, -.05, 0)) if tt < 2.3 else go_(rest, touch, near(2.35, 2.95), (.03, -.03, .02)) if tt < 3.3 else go_(touch, rest, near(3.35, 3.95), (.03, -.03, 0)) if tt < 3.98 else go_(rest, hold(0, 1 - near(o1 - .30, o1)), near(4.0, o1 - .12), (.02, -.03, -.03))
+    h[0] = h[0] + (0, 0, click if i == 0 else 0); P = HD.pose(h[0], h[1], h[2], shape=h[3], right=True, fore=(.55, -.25, -.80), forelen=.26)
+    # we stand back for the long one, and come in again for the last
+    b_ = near(7.7, 8.75); c_ = near(11.5, 12.5); lens = lerp(lerp((-.045, -1.06, .075), (-.170, -1.90, .12), b_), (-.110, -1.50, .09), c_); aim = lerp(lerp((-.045, 0, .015), (-.170, 0, .005), b_), (-.110, 0, .0), c_); cam = Cam(lens, aim, 43)
+    fl = (.93 + .07 * math.sin(tt * 9)) * near(12.36, 12.80) * (1 - near(14.44, 14.75)); L = niche.lights(at=(-.42, -.85, .45), brought=1 - .6 * fl, hole=.55 * (1 - .4 * fl) * (1 - .8 * three)); L.append(light(1, (-.40, -.95, .40), 1.5 * (1 - .6 * fl), 15, .55, skip=-2))
+    if three > .02: L.append(light(1, (.02, -.66, .02), .95 * three, -1, .26, skip=-2))
+    if lit > 0 and ex > .02: L.append(light(1, tuple(at0 + f0 * .08 + u0 * .115), .35 * ex, 12, .10))
+    if pw > .02: L.append(light(1, (-.14, -.15, .02), .8 * pw, 14, .16, skip=-2))
+    Q = niche.state(plate=0, screws=0, ion=inn[0], plasma=inn[1], rifle=inn[2], baton=inn[3], straps=straps, t=tt, other=0); body = parts + cuff(P, L=.26)
     def tone(M, T, K, Z):
-        if pg < .5: k = M == 13; T[k] *= .55; M[k] = 11
-        k = Z > 1.5
-        if tt > 2.05: T[k & (M < 33)] *= (.8 if tt < 4 or tt > 7.4 else 1.)
-    return shoot(cam, parts + sum([cuff(q[1], L=.26) for q in hands], []), hands, L, W, H, 2, .07, bg=g, over=over, tone=tone)
+        """the baton is the first light this wall has seen: it is traced by itself, and falls on the wall much harder than on what she holds"""
+        unlit(cam, M, T, K, Z, 0)
+        if fl <= .02: return
+        h, w = M.shape; o = G[3][4]; B = np.array([light(1, tuple(o + A_([-x, .02, 0])), 1., 12, .40, skip=14) for x in (.13, .26, .39)], float); T2 = burin.trace(scene, phase, w, h, cam.row(), pack(bound([p.copy() for p in body]), [(0, P)], 420., 1., Q), B, 6., 0., .5 / cam.mm * 36 / w)[1] * fl
+        k = (M >= NI) & (M < NI + niche.ARMS); a = 1 - (1 - np.minimum(T[k], 1)) * np.exp(-BATONW * T2[k]); K[k] = np.where(BATONW * T2[k] > T[k], 12, K[k]); T[k] = np.minimum(a, .93); k = ~k & (M >= 0) & (M != 14); K[k] = np.where(.35 * T2[k] > .4 * T[k], 12, K[k]); T[k] = T[k] + .35 * T2[k]
+    def over(im, Z, M, w, h):
+        if ex > .05:                                                                       # the thin lines of an exploded drawing: each plate on its own axis; and the dust that comes off
+            keep = im.copy(); loc_ = lambda q: at0 + f0 * q[0] + np.cross(u0, f0) * q[1] + u0 * q[2]
+            for a, b in (((.02, 0, .09), (.008, 0, .165)), ((.16, 0, .09), (.182, 0, .140)), ((.05, .012, .065), (.046, .078, .055)), ((.05, -.012, .065), (.046, -.078, .055)), ((.17, 0, .062), (.200, 0, .010)), ((.225, 0, .0735), (.312, 0, .0735))):
+                a, b = A_(a), A_(b); b = a + (b - a) * ex; n = 5
+                for j in range(n): line(im, [proj(cam, loc_(a + (b - a) * (j + .15) / n), w, h), proj(cam, loc_(a + (b - a) * (j + .75) / n), w, h)], max(w * .0011, 1), 9)
+            k_ = (M >= 0) & (M < NI); im[k_] = keep[k_]
+            if 3.1 < tt < 4.6:
+                rng = np.random.default_rng(5); q = tt - 3.1; o = loc_((.02, 0, .17))
+                for j in range(9): v = A_([-.10 - .10 * rng.random(), -.03 * rng.random(), .05 * rng.normal() + .02]); c = proj(cam, o + A_([rng.normal() * .03, 0, rng.normal() * .008]) + v * (1 - math.exp(-q * 1.6)), w, h); r = w * .0016 * (1 - q / 1.6); r > .6 and cv2.circle(im, tuple(int(e) for e in c), max(1, int(round(r))), tuple(map(float, burin.LIN[9])), -1)
+        if fl > .02:                                                                       # it crackles: three thin arcs that jump along the rod
+            rng = np.random.default_rng(int(tt * 12)); o = G[3][4]; a, b = proj(cam, o - (.095, 0, 0), w, h), proj(cam, o - (.42, 0, 0), w, h)
+            for i in range(3): q = np.linspace(0, 1, 14); p = a + (b - a) * q[:, None] + np.stack([rng.normal(0, .005, 14), rng.normal(0, .015, 14) * np.sin(q * math.pi)], 1) * w; line(im, p, w * .0014, 10 if i else 12)
+        return im
+    return shoot(cam, body, [(0, P)], L, W, H, 2, .06, f=420., over=over, tone=tone, place=Q)
+# ------------------------------------------------------------------ W3: what she keeps
+def W3(t, W, H):
+    """from inside the hole: she leaves the blank tag there, and shuts it in. (The rifle is under the lens, as in F16: its seat would fill the picture)"""
+    tt = two(t); near = lambda a, b: sm(a, b, tt); drop, shut_ = .9, 3.0; v = max(tt - drop, 0.); cl = near(shut_, shut_ + .75); n0 = unit((.10, .80, .42)); along = unit((-.90, .42, -.18)); rest = A_([-.006, .105, .078]); come = near(-.35, .62)
+    tp = rest + (1 - come) * A_([.13, -.20, -.02]) + A_([0, .004, .003 * math.sin(v * 1.6)]) * min(v * 2, 1); tw = math.pi * (1 - (1 - min(v / 2.3, 1)) ** 1.5); fw = unit(-(along - n0 * (along @ n0))); up = np.cross(fw, n0); T_ = part(TAG, tp, fw, rot(up, fw, tw), 1.25)                 # it turns once over: blank on both sides
+    # the fingers: with it; gone; back, nearly; and away
+    away = keys(tt, (drop + .04, 0.), (drop + .46, 4.6), (1.98, 4.6), (2.46, .50), (2.72, .46), (shut_ + .10, 3.2)); open_ = keys(tt, (drop - .05, 0.), (drop + .10, 1.), (2.0, .7), (2.5, .30), (shut_, .75)); lead = near(1.6, 2.0); hp = rest + (1 - come) * A_([.13, -.20, -.02]) - unit(-fw * 0 + along) * .024 + away * A_([.105, -.15, -.030])
+    kw = HD.on_sheet(hp, n0, along, right=True, shape=HD.blend(HD.PINCH, HD.RELAXED, .50 * open_) | {'sheet': HD.PINCH['sheet']}); c_ = kw['shape']['curl'].copy(); c_[2] += lead * A_([34, 30, 14]); c_[3] += lead * A_([44, 34, 16]); kw['shape'] = {**kw['shape'], 'curl': c_}; P = HD.pose(**kw, fore=(.50, -.80, -.38), forelen=.26)      # (two fingers lead)
+    Q = niche.state(pose=((.46 * (1 - cl), -.028 * (1 - near(shut_ + .62, shut_ + .75)), 0), (1, 0, 0), U), plate=1 if tt > shut_ - .1 else 0, screws=0, ion=0, plasma=1, rifle=0, baton=0, straps=(1, 0, 0, 0), t=tt); o = 1 - near(shut_ + .1, shut_ + .72)
+    L = [light(1, (-.55, -.85, .55), 3.4, 15, .9), light(1, (.10, -.62, .30), 2.6 * o, -1, .6), light(1, (.10, .40, .17), 1.25 * o, -1, .24, skip=-2)]
+    def tone(M, T, K, Z): T[M != 18] *= .72; T[M == NI + niche.WALL] *= .52; k = M >= NI + 12; T[k] *= .5; k = (M >= 0) & (M < 5); T[k] = np.minimum(T[k] * 1.75, .74); M[M == NI + niche.SCRATCH] = NI + niche.PANEL; k = M == 18; T[k] = .985 * min(1., o * 1.6); M[k & (T < .06)] = NI + niche.HOLE; M[:] = M if o > .01 else -1
+    return shoot(Cam((.012, .475, .150), (.0, -.12, .040), 27), [PLACE(), T_, *cuff(P, L=.26)], [(0, P)], L, W, H, 2, .05 * o, f=420., tone=tone, place=Q)
 # ------------------------------------------------------------------ O4: one left
 def O4(t, W, H):
     """one lit, four empty, from the first frame; the thumb rubs the window and moves off it"""
@@ -170,8 +217,8 @@ def O6(t, W, H):
     return shoot(Cam((.0, -.52, .02), (.03, 0, .0), 52), parts + cuff(P, 11, .048) + rings(P), [(5, P)], L, W, H, 2, .06, tone=tone, bg=ground(W, H, at=(.36, .5), top=.60))
 # ------------------------------------------------------------------ O7: it comes by itself
 def O7(t, W, H):
-    tt = two(t); a, b = .6, 2.8; hv = A_([-.012, 0, .010]) * (sm(b, b + .12, tt) - .7 * sm(b + .12, b + .5, tt)); hol = A_([-.165, .0, -.075]); palm = A_([.155, .0, .030]); u1 = sm(a, a + .9, tt); u2 = sm(a + .75, b, tt); mid = hol + (.05, -.03, .165); p = lerp(lerp(hol + (0, 0, .055), mid, u1), palm, u2) - (0, 0, .02 * math.sin(u2 * math.pi)) + hv; an = mix(math.pi / 2, 0, sm(a + .7, b - .15, tt)) + 2 * math.pi * sm(a + .8, b - .1, tt); f = A_([-math.cos(an), 0, -math.sin(an)]); up = A_([-math.sin(an), 0, math.cos(an)])
-    parts = [part(HOLSTER, hol, (1, 0, .08), (-.08, 0, 1), 1.15), part(LIMB, (-.215, .115, .10), (.03, 0, 1), (1, 0, 0), 1, .118, .085, .40, m=LEATHER), part(TORUS, (-.215, .115, -.012), (.10, 0, 1), (1, 0, 0), 1, .108, .013, m=TRIM), part(ION, p, f, up, 1.0, a=3 if tt > b + .15 else 1 if tt > a else 0)]
+    tt = two(t); a, b = .6, 2.8; hv = A_([-.012, 0, .010]) * (sm(b, b + .12, tt) - .7 * sm(b + .12, b + .5, tt)); hol = A_([-.165, .0, -.075]); palm = A_([.155, .0, .030]); u1 = sm(a, a + .9, tt); u2 = sm(a + .75, b, tt); mid = hol + (.115, -.060, .195); p = lerp(lerp(hol + (.0735, 0, .132), mid, u1), palm, u2) - (0, 0, .02 * math.sin(u2 * math.pi)) + hv; an = mix(math.pi / 2, 0, sm(a + .7, b - .15, tt)) + 2 * math.pi * sm(a + .8, b - .1, tt); f = A_([-math.cos(an), 0, -math.sin(an)]); up = A_([-math.sin(an), 0, math.cos(an)])
+    parts = [part(HOLSTER, hol - (0, 0, .016), (1, 0, 0), (0, 0, 1), 1.35), part(LIMB, (-.215, .115, .10), (.03, 0, 1), (1, 0, 0), 1, .118, .085, .40, m=LEATHER), part(TORUS, (-.215, .115, -.012), (.10, 0, 1), (1, 0, 0), 1, .108, .013, m=TRIM), part(ION, p, f, up, 1.0, a=3 if tt > b + .15 else 1 if tt > a else 0)]
     cl = sm(b - .16, b + .04, tt); P = gun(hv + palm + (1 - sm(b - .5, b, tt)) * A_([.045, .0, -.015]), open_=1 - cl); 
     cam = Cam((-.01, -.76, .03), (-.01, 0, .02), 44); L = [light(1, (-.30, -.5, .5), 2.3, 15, .6), light(0, (.7, .5, .4), 1.0, -1), light(1, tuple(p + f * .16 + (0, -.05, 0)), .8, 12, .08)]
     def bend(w, h): return [([34], proj(cam, np.mean([HD.where(P, i, 3) for i in range(5)], 0), w, h), proj(cam, p, w, h), sm(a - .45, a - .05, tt) * (1 - sm(b - .45, b - .1, tt)), -.8 * tt)]
@@ -197,4 +244,4 @@ def O8(t, W, H):
     sh = .004 * math.exp(-max(tt - l, 0) * 9) * math.sin(tt * 90) if tt > l else 0
     def tone(M, T, K, Z): k = M == FLOORM; T[k] *= 1.0; k = M == 19; T[k] = np.minimum(T[k], .45)
     return shoot(Cam((-.02, -.52, .27 + sh), (.035, 0, .035 + sh), 52), parts, hands, L, W, H, 2, .05, tone=tone, bg=ground(W, H, top=.3))
-for f_ in (O1, O2, O3, W1, W2, O4, O5, O6, O7): f_.on = 2                                # everything in them changes on twos; O8 falls on ones
+for f_ in (O1, O2, O3, W1, W2, W3, O4, O5, O6, O7): f_.on = 2                                # everything in them changes on twos; O8 falls on ones
