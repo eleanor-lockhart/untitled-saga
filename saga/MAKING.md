@@ -112,7 +112,7 @@ A private page, one question to a board, six to twelve pictures that hide who ma
 `make.py NAME room` makes the page from `screening.py`, which you write new for every film. It plays the film in one frame with the scenes marked under it, takes notes at the second they belong to, lists what she asked for with *Show me*, and lists what you added with *Keep, Change it, Cut it*.
 
 - **Test it on a bad line before you send the link** (`node saga/kit/room_test.mjs out/NAME/screening bad`). The first draft's page skipped to the next reel when the connection dropped. Ellie wrote that a whole scene "wasn't in the draft I saw". It was in it, at 1:51.
-- **She is often on her phone, and then she wants one file:** `onefile.py NAME "Title"` makes a second page with the whole film on it, and a button that saves it (720p under 32 MB; 1080p in parts). No link before every file is up: she opened one too early, and her phone froze.
+- **She is often on her phone, and then she wants one file:** `onefile.py NAME "Title"` makes a second page with the whole film on it, and a button that saves it (720p under 32 MB; 1080p in parts). `node saga/kit/onefile_test.mjs out/NAME/onefile` drops the line in the middle of a part and compares what arrives, byte for byte. No link before every file is up: she opened one too early, and her phone froze.
 - Private, always: the page belongs to her, and she shares it or not. New file names for every draft. After uploading compare sizes and sums with what is on disk.
 - **The message to her is short:** the link first, what changed in her terms, what you added, what you could not judge (nobody who made it has heard the sound). One question at the end, or none.
 

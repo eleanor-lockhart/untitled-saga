@@ -1,0 +1,26 @@
+// The one-file page at the size of a phone.   node saga/kit/onefile_test.mjs out/FILM/onefile     Needs node 22 or newer and chromium (or CHROME=/path/to/it)
+// It plays the film, presses both buttons with a stand-in for the save, drops the line once in the middle of a piece, and compares what would be saved with the pieces on the disk, byte for byte.
+import {spawn} from 'node:child_process';import {createReadStream,existsSync,mkdtempSync,readFileSync,rmSync,statSync,writeFileSync} from 'node:fs';import {createHash} from 'node:crypto';import {createServer} from 'node:http';import {tmpdir} from 'node:os';import {join} from 'node:path';
+const DIR=process.argv[2];if(!DIR){console.log('node saga/kit/onefile_test.mjs out/FILM/onefile');process.exit(2)}
+const nap=ms=>new Promise(r=>setTimeout(r,ms)),bad=[],tell=(ok,t)=>{console.log((ok?'  ok    ':'  WRONG ')+t);if(!ok)bad.push(t)},FILES=JSON.parse(/const FILES=(\{.*?\});\n/s.exec(readFileSync(join(DIR,'index.html'),'utf8'))[1]);
+const sum=async parts=>{const h=createHash('sha256');for(const p of parts)for await(const b of createReadStream(join(DIR,p)))h.update(b);return h.digest('hex')};
+let dropped=0;const victim=FILES.big.parts[1]||FILES.big.parts[0];
+const srv=createServer((q,r)=>{const f=join(DIR,q.url=='/'?'index.html':decodeURIComponent(q.url.slice(1).split('?')[0]).replace(/[^\w.-]/g,''));if(!existsSync(f)){r.writeHead(404);return r.end()}
+  const n=statSync(f).size,h={'content-type':f.endsWith('html')?'text/html; charset=utf-8':f.endsWith('jpg')?'image/jpeg':f.endsWith('mp4')?'video/mp4':'application/octet-stream','accept-ranges':'bytes'},m=/bytes=(\d+)-(\d*)/.exec(q.headers.range||'');
+  if(q.method=='HEAD'){r.writeHead(200,{...h,'content-length':n});return r.end()}
+  if(m){const a=+m[1],b=m[2]?+m[2]:n-1;r.writeHead(206,{...h,'content-range':`bytes ${a}-${b}/${n}`,'content-length':b-a+1});return createReadStream(f,{start:a,end:b}).pipe(r)}
+  r.writeHead(200,{...h,'content-length':n});if(f.endsWith(victim)&&!dropped++){createReadStream(f,{end:n*.6|0}).on('data',b=>r.write(b)).on('end',()=>setTimeout(()=>r.destroy(),300));return}
+  createReadStream(f).pipe(r)}).listen(0,'127.0.0.1');await nap(150);
+const dir=mkdtempSync(join(tmpdir(),'one_')),c=spawn(process.env.CHROME||'chromium',['--headless=new','--remote-debugging-port=0','--autoplay-policy=no-user-gesture-required','--mute-audio','--user-data-dir='+dir,'about:blank']);
+const ws=await new Promise(r=>c.stderr.on('data',d=>{const m=/ws:\/\/\S+/.exec(d);m&&r(m[0])})),t=(await(await fetch('http://'+new URL(ws).host+'/json')).json()).find(x=>x.type=='page'),w=new WebSocket(t.webSocketDebuggerUrl);await new Promise(r=>w.onopen=r);const P={};let n=0;
+w.onmessage=e=>{const m=JSON.parse(e.data);if(m.id)P[m.id](m);else if(m.method=='Runtime.exceptionThrown')tell(false,'the page threw: '+(m.params.exceptionDetails.exception?.description||m.params.exceptionDetails.text))};
+const s=(method,params={})=>new Promise(r=>{P[++n]=r;w.send(JSON.stringify({id:n,method,params}))}),ev=async x=>(await s('Runtime.evaluate',{expression:x,awaitPromise:true,returnByValue:true,userGesture:true})).result.result?.value;
+await s('Runtime.enable');await s('Page.enable');await s('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:2,mobile:true});
+await s('Page.addScriptToEvaluateOnNewDocument',{source:`window.saved=[];window.claude={use:async()=>({save:async({filename,data})=>{const h=await crypto.subtle.digest('SHA-256',await data.arrayBuffer());saved.push([filename,data.size,[...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,'0')).join('')])}})}`});
+await s('Page.navigate',{url:`http://127.0.0.1:${srv.address().port}/`});await nap(1500);
+const v=await ev(`(async()=>{const v=document.getElementById('v');v.muted=true;await v.play();await new Promise(r=>setTimeout(r,2500));const a=v.currentTime;v.currentTime=v.duration-3;await new Promise(r=>setTimeout(r,2500));const b=v.currentTime;v.pause();return {a,b,d:v.duration,w:v.videoWidth,h:v.videoHeight}})()`);
+tell(v&&v.a>1&&v.b>v.d-2.5,`it plays from the start and near the end (${v?.w} x ${v?.h}, ${v?.d?.toFixed(2)} s)`);tell(await ev(`document.documentElement.scrollWidth<=innerWidth`),'nothing sticks out sideways');
+for(const id of ['small','big']){tell(await ev(`!document.getElementById('${id}').hidden`),`the button "${id}" is there`);await ev(`document.getElementById('${id}').click()`);const T0=Date.now();let say='';while(Date.now()-T0<120000){await nap(300);if(await ev(`!document.getElementById('${id}').disabled`)){say=await ev(`document.getElementById('s').textContent`);break}}
+  const got=await ev(`saved.at(-1)`),want=await sum(FILES[id].parts);tell(got&&got[2]==want&&got[1]==FILES[id].total,`${id}: ${say} ${got?got[1]:0} bytes, ${got?.[2]==want?'the same as on the disk':'NOT what is on the disk'}`)}
+tell(dropped>1,`the line was dropped once in ${victim}, and it was fetched again`);writeFileSync(join(DIR,'..','onefile_390.jpg'),Buffer.from((await s('Page.captureScreenshot',{format:'jpeg',quality:85})).result.data,'base64'));
+w.close();c.kill();srv.close();await nap(200);rmSync(dir,{recursive:true,force:true});console.log(bad.length?bad.length+' wrong':'all well');process.exit(bad.length?1:0);
