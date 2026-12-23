@@ -34,11 +34,12 @@ def grid(rows):
 def put(p, im): p.parent.mkdir(parents=True, exist_ok=True); cv2.imwrite(str(p), im); print(p, f'{im.shape[1]} x {im.shape[0]}')
 def when(p): return p.stat().st_mtime if p.exists() else 0.
 def finished(o, i): return sorted((o / f'final/1920/{i}').glob('f_*.png'))
+def drawn(o, i, h): return max(min(map(when, h)), when(o / f'done/{i}'))      # since when its frames are right. A frame which came out as before is not written again and keeps its old time
 
 def state(o, C):
     B = {k: [] for k in ('no block', 'not handed over', 'waiting', 'block is newer', 'done')}
     for i in C.ID:
-        b, f, fr = when(o / f'block/{i}.mp4'), when(o / f'ready/{i}'), finished(o, i); t = min(map(when, fr)) if fr else 0.
+        b, f, fr = when(o / f'block/{i}.mp4'), when(o / f'ready/{i}'), finished(o, i); t = drawn(o, i, fr) if fr else 0.
         B['no block' if not b else 'not handed over' if not f else 'waiting' if t < f else 'block is newer' if b > t + 5 else 'done'].append(i)
     print(time.strftime('%T'), len(C.ID), 'shots'); [print(f'{k:16}{len(v):4}  ', *v) for k, v in B.items()]; print('being drawn          ', *[p.name for p in (o / 'busy').glob('*')])
 def look(o, S, n, w):
@@ -90,10 +91,11 @@ def stale(film, o, S, gate):
     import subprocess
     for i in S:
         h = finished(o, i)
-        if not h or when(o / f'ready/{i}') > min(map(when, h)) or (o / f'busy/{i}').exists(): continue                                        # not drawn yet, or it will be drawn again anyway
+        if not h: print(f'{i:4} not compared: no finished frames', flush=True); continue
+        if when(o / f'ready/{i}') > drawn(o, i, h) or (o / f'busy/{i}').exists(): print(f'{i:4} not compared: it is to be drawn again', flush=True); continue
         f = h[len(h) * 2 // 5]; k = int(f.stem[2:]); t0 = time.time(); q = subprocess.run([*gate.split(), 'uv', 'run', 'python', str(KIT / 'make.py'), film, 'still', i, f'{k / 24 + .002:.4f}', '1920'], capture_output=True, text=True, cwd=ROOT); p = o / f'wip/{i}_{k:04d}.png'
         if when(p) < t0: print(f'{i:4} could not be drawn:', (q.stderr or q.stdout)[-200:].replace('\n', ' '), flush=True); continue
-        e = np.abs(cv2.imread(str(f)).astype(int) - cv2.imread(str(p))); print(f'{i:4} {"the same" if not e.any() else f"CHANGED: {100 * (e.max(2) > 24).mean():.2f}% of the picture. Hand it over again"}', flush=True)
+        e = np.abs(cv2.imread(str(f)).astype(int) - cv2.imread(str(p))); print(f'{i:4} {"the same" if not e.any() else f"the same but for rounding: {(e.max(2) > 0).sum()} pixels" if e.max() <= 24 and (e.max(2) > 0).mean() < .001 else f"CHANGED: {100 * (e.max(2) > 24).mean():.2f}% of the picture. Hand it over again"}', flush=True)
 def _shake(a):
     """of one shot: how often each place of the picture turns back by more than 3 px (at 1920), over two thirds of a second. Only where there is something to see: in a black wall with hardly a line the flow is noise"""
     o, i = a; cv2.setNumThreads(1); D = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM); g, L = [], []
