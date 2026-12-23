@@ -116,7 +116,8 @@ CUT4 = clock.CUT and 2.25                                                       
 def D4_way(t):
     """how far away they are, and the phase of their walk (1 = two steps)"""
     f, st = cue('faster'), cue('stumbles'); n = 200; a = CUT4 if t >= CUT4 else 0.; g = lambda u: np.interp(u, (0., f, f + .4, st, st + .40, 9.), (1.25, 1.3, 2.05, 2.1, .25, .0)); u = np.linspace(a, max(t, a), n); w = np.linspace(0, t, n)
-    return (4.62 if t >= CUT4 else 5.65) - float(np.trapezoid(g(u), u)), .30 + float(np.trapezoid(np.interp(g(w), (0., 1.2, 2.1), (.6, .95, 1.22)), w))
+    u0 = np.linspace(0, CUT4 or 0., n); far = 4.62 + float(np.trapezoid(g(u0), u0)) + .10 if CUT4 else 5.65      # the flash takes no time: they go on from where they were
+    return (4.62 if t >= CUT4 else far) - float(np.trapezoid(g(u), u)), .30 + float(np.trapezoid(np.interp(g(w), (0., 1.2, 2.1), (.6, .95, 1.22)), w))
 def glint_on(L, side=0, k=1., reg=15, at=(-.62, -.42), r=.36):
     """the lamp in one lens: a hard bright piece at the edge of the glass. side 0: their right"""
     for n, (j, i, u, v, *_) in enumerate(cast.glass(L)):
@@ -168,7 +169,8 @@ def D5_close(t, W, H):
     D = burin.rays(CAM5, w, h); Zw = ((WALL5 - CAM5.eye[1]) / D[..., 1]).astype(np.float32); X = CAM5.eye + D * Zw[..., None]; q = lp - X; r = np.linalg.norm(q, axis=-1); T = (1.75 * pw * q[..., 1] / r / (1 + (r / .42) ** 2)).astype(np.float32); near = np.minimum(L.Z, A.Z) < Zw
     if take < .999: T = T * (.10 + .90 * N.shade_on(CAM5, Zw, ~near, lp, hp))
     pc = I.project(CAM5, P5W, w, h); jj, ii = np.mgrid[0:h, 0:w].astype(np.float32); rr = np.hypot(ii - pc[0], jj - pc[1]) / h; m = np.clip((sm(.08, 1.05, t) * 1.9 - rr) / .22 + .5 * 0, 0, 1).astype(np.float32); img = wall5(W, H, T, m)
-    P = np.zeros_like(img); Z = np.full((h, w), 1e9, np.float32); over(P, Z, L); over(P, Z, A); on = (Z < Zw) * 1.; al = (on * m)[..., None].astype(np.float32); thin = wall5(W, H, np.zeros_like(T), np.zeros_like(m)); img = np.where(on[..., None] > 0, np.where((m[..., None] > .5), P, thin * (1 - 2 * m[..., None])), img).astype(np.float32); return img * (1 - sm(b + .55, b + .95, t))
+    P = np.zeros_like(img); Z = np.full((h, w), 1e9, np.float32); over(P, Z, L); over(P, Z, A); on = (Z < Zw) * 1.; al = (on * m)[..., None].astype(np.float32); img = np.where(on[..., None] > 0, np.where((m[..., None] > .5), P, LIN[0]), img).astype(np.float32);      # black against the lines until the light has grown as far as they are: a hand is never cut
+    return img * (1 - sm(b + .55, b + .95, t))
 def lamp_at(cam, tilt=(0., 0.), drop=(.0, .03, -.03), **kw):
     """where the glass of the lamp in their right hand is, for cast.person(cam, W, H, **kw)"""
     P = cast.person(cam, 32, 18, **kw); return P.joint('handr') + np.array(drop) - N.ring_top((0, 0, 0), tilt)

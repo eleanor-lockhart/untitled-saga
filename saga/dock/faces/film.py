@@ -40,8 +40,10 @@ def F2(t, W, H):
     """over her shoulder. Nobody; then somebody, too fast; and her eyes find the one who saw"""
     a, b = cue('smile_on'), cue('to_him'); q = two(t); Y, S = (-.45, -1.1, -.06), (.55, -1.1, .06)
     v = act_(q, (a, dict(PUT_ON, corner=(.72, .64), cheek=.35, browin=2.0, browout=2.6), .55), (a + .10, dict(roll=6, part=1.1), .8), (b, dict(gaze=S), .8), (b + .30, dict(yaw=43, roll=3), 1.6), (b + .55, dict(lid=.80, browin=.6, browout=.8)), base=dict(LEVEL, gaze=Y, yaw=34, pitch=3)); lidded(v, q, a + .75); v['loose'] = 1.5; v['fall'] = .30 * (1 - sm(-.4, 2.6, q)); v['lag'] = 5 * math.sin(q * .9)
-    def plain(M, T, F, K, Z, cam): b_ = is_(M, 'alison', act5.METAL); b_[:int(.8 * M.shape[0])] = False; T[b_] = .01; F[b_] = 0           # the buckle of her collar, cut by the edge, would read as letters
-    return frame(t, W, H, window, [person('alison', q, v, at=(-.02, 0, 0), facing=(-.60, -.62, 0), key=(-.30, -.90, .28), kp=.86, fp=.26, amb=.12, rim=((-.9, .1, .1), .9, 14))], mm=80, look=(-.01, 0, -.012), dim=.9, passes=plain)
+    def plain(M, T, F, K, Z, cam): strap(M, T, F, K, Z, cam); b_ = is_(M, 'alison', act5.METAL); b_[:int(.8 * M.shape[0])] = False; T[b_] = .01; F[b_] = 0           # the buckle of her collar, cut by the edge, would read as letters
+    act5.LOCKSOFT = 5.
+    try: return frame(t, W, H, window, [person('alison', q, v, at=(-.02, 0, 0), facing=(-.60, -.62, 0), key=(-.30, -.90, .28), kp=.86, fp=.26, amb=.12, rim=((-.9, .1, .1), .9, 14))], mm=80, look=(-.01, 0, -.012), dim=.9, passes=plain)
+    finally: act5.LOCKSOFT = 0.
 GUN3 = A3([(-.40, .060), (.12, .060), (.15, .010), (.23, -.23), (.10, -.27), (.045, -.050), (-.02, -.050), (-.40, -.040)])
 def _gun(): return turn(GUN3, .10, to=(-.02, -.40))
 def tells(s):
@@ -128,11 +130,12 @@ def F5(t, W, H):
         p = (M == PALM) | (M == HNA) | (M == MET)
         if k <= 0 or not p.any(): return
         X = ground(cam, Z)[p] - c0; e_ = A3(cam.eye) - c0; d_ = X - e_; Xp = e_ + d_ * (-(e_ @ n) / (d_ @ n))[:, None]; Xp = Xp * .7 + X * .3; u, v_ = Xp @ ax / .060, Xp @ ay / .060;      # mostly flat: bent over the ball of the thumb her gun looked like a tail
-        B = lie5.at(lie5.play(max(q - s, 0.) * 1.3), (u - UV5[0]) / UV5[2], (v_ - UV5[1]) / UV5[2]); r = np.hypot(u, v_); disc = np.clip((.80 * k - r) * 14 + .5, 0, 1); on = np.abs(X @ n) < .030; m = M[p]; page = np.clip((1.02 - np.hypot((u - .02) / 1.05, v_ - .02)) / .22, 0, 1) * o * on * (m != MET); t_ = np.maximum(T[p], .735 * page) * (1 - .97 * np.maximum(disc * (1 - o), B[0] * o) * on)
+        B = lie5.at(lie5.play(max(q - s, 0.) * 1.3), (u - UV5[0]) / UV5[2], (v_ - UV5[1]) / UV5[2]); r = np.hypot(u, v_); w_ = np.arctan2(v_, u); tail_ = np.clip(1 - np.abs((w_ - math.radians(-152.) + math.pi) % (2 * math.pi) - math.pi) / .30, 0, 1); disc = np.clip((.74 * k * (1 + .045 * np.cos(3 * w_ + .6) + .035 * np.sin(5 * w_) + .62 * tail_ ** 1.2) - r) * 14 + .5, 0, 1);      # it has the bubble's shape, tail and all: a plain black oval was a hole in the hand
+        on = np.abs(X @ n) < .030; m = M[p]; page = np.clip((1.02 - np.hypot((u - .02) / 1.05, v_ - .02)) / .22, 0, 1) * o * on * (m != MET); t_ = np.maximum(T[p], .735 * page) * (1 - np.maximum(.80 * disc * (1 - o), .97 * B[0] * o) * on)
         for j, mat, tone in ((13, INH + arms.BAND, .97), (9, WHITEM, .68), (12, CYAN, .68)): j = (B[j] * o * on > .5); m[j] = mat; t_[j] = tone                                       # the only colours in it: whose hair it is; and the shot
         M[p] = m; T[p] = t_
     def dusk(M, T, F, K, Z, cam): p = Z < 1e8; z = ground(cam, Z)[p][:, 2]; T[p] = np.maximum(T[p] * np.clip((z + .278) / .085, 0, 1) ** .8, .01)      # her breast goes down into the dark
-    pl, tail = (.535, .275, .36, .50), (.375, .575); im = frame(t, W, H, lamp5, [], at=(pl[0] - .5, (.5 - pl[1]) * H / W), dim=.8, **kw); im = layers(im, t, W, H, [A], passes=dusk, **kw); im = bubble.lay(im, t, pl, tail, sketch=lie5.lie, born=a, write=0, draw=.55); return layers(im, t, W, H, [cap, hd], passes=fall, **kw)
+    pl, tail = (.535, .275, .36, .50), (.375, .575); im = frame(t, W, H, lamp5, [], at=(pl[0] - .5, (.5 - pl[1]) * H / W), dim=.8, **kw); im = layers(im, t, W, H, [A, lambda *a_: strap(*a_, low=.6)], passes=dusk, **kw); im = bubble.lay(im, t, pl, tail, sketch=lie5.lie, born=a, write=0, draw=.55); return layers(im, t, W, H, [cap, hd], passes=fall, **kw)
 def F7(t, W, H):
     """only her eyes. She is done pretending; it is slow, and dull"""
     s = cue('slow'); q = t if t > s else two(t); T_ = min(t, s) + max(t - s, 0) * .10; G = (.10, -1.25, .02); v = act_(t, (s - .22, dict(browin=-.2, browout=.0, knit=0., wide=0., lid=.90, cheek=0., corner=0.), .8), (s + .05, dict(lid=.60, pitch=3), 5.), (s, dict(pupil=.62), 2.5), base=dict(gaze=G, lid=1.04, wide=1.3, browin=5.0, browout=2.4, knit=.8, pitch=0, yaw=-2, spark=0., corner=.3)); v['time'] = T_; v['loose'] = .4
@@ -146,7 +149,9 @@ def F7(t, W, H):
                 for i in range(n): d = A3(math.cos(an[i]), math.sin(an[i])); o = A3(-d[1], d[0]) * wd[i] * R * f; cv2.fillPoly(m, [np.round(A3([c + o, c + d * R * ln_[i] * u * 1.25, c - o]) * 16).astype(np.int32)], 255, cv2.LINE_AA, 4)
                 cv2.circle(m, tuple(int(q_ * 16) for q_ in c), int(R * .40 * 16 * (1.25 if reg == 14 else 1.1 if reg == 15 else .85)), 255, -1, cv2.LINE_AA, 4); al = (m / 255. * e)[..., None]; im = im * (1 - al) + burin.LIN[reg] * al
         return im.astype(np.float32)
-    return frame(t, W, H, black, [A], mm=330, look=(0, 0, .004), fine=1.12, over=flame)
+    act5.BROWEND = 1.
+    try: return frame(t, W, H, black, [A], mm=330, look=(0, 0, .004), fine=1.12, over=flame)
+    finally: act5.BROWEND = 0.
 def slats(M, T, F, K, Z, cam, n, w, off=0., keep=.10, who='alison'):
     """light that has come through a grille: bright bars, dark between"""
     p = Z < 1e8; X = ground(cam, Z)[p]; q = (X @ unit(n) + off) / w; f = q - np.floor(q); b = np.clip((np.abs(f - .5) - .22) / .045 + .5, 0, 1); T[p] = np.maximum(T[p] * (1 - b * (1 - keep)), .01)
@@ -157,6 +162,7 @@ def X1(t, W, H):
     hd = On(pose(**v), at); eye = hd.X((-31, 84, 0)); A = person('alison', q, v, at=at, key=(-.50, -.80, .20), kp=1.02, fill=(.8, -.6, 0), fp=.30, amb=.10)
     still = On(pose(**{**v, 'time': 0.}), A3(.030, 0, .034)); S = eye + D * .030 - A3(0, 0, .0012 * br); u_ = unit(A3(0, 0, 1) - D * D[2]); r_ = np.cross(D, u_)
     def light(M, T, F, K, Z, cam):                                   # two bars of light: one on the eye, one on the mouth
+        j, i = np.nonzero(is_(M, 'alison', act5.SKIN)); g_ = (i > .735 * M.shape[1]) & (j < .30 * M.shape[0]); M[j[g_], i[g_]] = crew5.ACT['alison'] + act5.HAIR; T[j[g_], i[g_]] = .01      # a gap in her black hair behind the cheek: a blue splinter in the dark
         ho = is_(M, 'alison', act5.HOLE); n = int(.0075 * M.shape[1]) | 1; far = (cv2.morphologyEx(ho.astype(np.uint8), cv2.MORPH_CLOSE, np.ones((n, 1), np.uint8)) > 0) & is_(M, 'alison', act5.SKIN)
         if ho.any(): M[far] = M[ho][0]; T[far] = .02                   # her far cheek, seen through the corner of the lips
         ex, ey, k = spot(cam, still.X((-31, 84, 0)), M.shape[1], M.shape[0]); mx, my, _ = spot(cam, still.X((0, 86, -67)), M.shape[1], M.shape[0]); j, i = np.mgrid[:M.shape[0], :M.shape[1]]; tilt = (i - ex) * .13; e1 = np.abs(j - ey + tilt + .003 * k) / k; e2 = np.abs(j - my + tilt - (ex - mx) * .13 * 0) / k; b_ = np.clip((.0215 - e1) / .0022 + .5, 0, 1); c_ = np.clip((.0105 - e2) / .0020 + .5, 0, 1) * .80; p = Z < 1e8; f1 = np.clip(1.12 - ((i - ex) / k - .012) / .030, 0, 1); f2 = np.clip(1.1 - ((i - mx) / k - .012) / .040, 0, 1); T[p] = np.maximum(T[p] * np.maximum(np.maximum(b_ * f1, c_ * f2)[p], .05), .01)
@@ -198,7 +204,7 @@ def barrel(tip, to, L):
     return go
 def X7(t, W, H):
     """so glad: she is alive. Over her shoulder"""
-    a, b = cue('glad'), cue('hand_out'); q = two(t); YO = A3(-.185, 0, -.01); come = 1 - (1 - sm(-.35, a + .15, q)) ** 1.4; AL = A3(.205, -.30, .075) + (1 - come) * A3(.03, .03, .205) + A3(0, 0, .004 * math.sin(q * 1.2)); HER = tuple(AL); c = sm(b + .75, b + 1.65, t)
+    a, b = cue('glad'), cue('hand_out'); q = two(t); YO = A3(-.185, 0, -.01); come = 1 - (1 - sm(-.35, a + .15, q)) ** 1.4; AL = A3(.205, -.30, .075) + (1 - come) * A3(.03, .03, .205) + A3(0, 0, .004 * math.sin(q * 1.2)); HER = tuple(AL)
     v = act_(q, (a - .45, dict(gaze=HER, lid=1.12, wide=1.5), .8), (a - .3, dict(pitch=5, yaw=22, roll=0), 1.), (a, dict(corner=.9, cheek=.85, browin=5., browout=3.2, part=5., jaw=4., lid=1.06, lidlow=.4, wide=.3, knit=0.), 1.5), (b, dict(roll=-7, pitch=7, yaw=25), 1.4), (b + .8, dict(part=3.2, jaw=2., lid=1.)), base=dict(gaze=(-.42, -.9, -.42), yaw=4, pitch=-7, browin=4.6, browout=.6, knit=2., part=1.8, corner=-.15)); lidded(v, q, a + .85); v['loose'] = 1.15
     A = person('apprentice', q, v, at=YO, key=(-.35, -.82, .40), kp=1.0, fp=.30, amb=.19, rim=((.9, .3, .2), .6, 14))
     back = person('alison', q, dict(gaze=tuple(YO), pitch=-3, yaw=0., loose=1.2, fall=.55 * (1 - come), down=(0, 0, 1)), at=AL, facing=(-.66, .75, 0), key=(-.8, .35, .5), kp=.42, fill=(.6, -.7, .2), fp=.10, amb=.05, rim=((-.85, .30, .35), .95, 14))
@@ -207,18 +213,29 @@ def X7(t, W, H):
     def aim(M, T, F, K, Z, cam):                                     # something looks at the young one
         b_ = is_(M, 'alison', act5.METAL); T[b_] = .01; F[b_] = 0      # nothing at her collar shines from behind
         if come < 1: b_ = of(M, 'alison') & (Z < 1e8); z = ground(cam, Z)[b_][:, 2] - AL[2]; e = np.clip((z + .278) / .085, 0, 1) ** .8; T[b_] = np.maximum(T[b_] * (1 - (1 - e) * min((1 - come) * 8, 1)), .01)      # while she comes down, her breast ends in the dark
-        if c > 0: line_of_light(M, T, K, cam, ck, .0, .0036, (act5.SKIN, act5.BROW, act5.FRECK, act5.WHITE, act5.IRIS), 'apprentice', slope=.48, bow=0., span=(.030 - .042 * c, 9))
-    return frame(t, W, H, hull, [A, back, drops(_wet()(12 + t * .5))] + ([hd] if u > 0 else []) + ([gun] if g > 0 else []), mm=68, look=(0, 0, -.018), dim=.6, passes=aim)
+    def bare(b): f_ = act5.face('alison'); f_.w['coat']['buckle'] = b; f_.cache.pop('coat0', None); f_.cache.pop('coat1', None)      # what is stored was made with the other
+    bu = act5.face('alison').w['coat']['buckle']; bare(0)                  # seen from the side the strap behind it is a board that stands out beside her collar
+    try: return frame(t, W, H, hull, [A, back, drops(_wet()(12 + t * .5))] + ([hd] if u > 0 else []) + ([gun] if g > 0 else []), mm=68, look=(0, 0, -.018), dim=.6, passes=aim)
+    finally: bare(bu)
 @functools.lru_cache(1)
 def _wet(): return beads_.hang(seed=11, at=(-.045, .055, .050), size=(.46, .16, .34), n=70, small=.0014, big=.0085, pairs=3, core=.55)      # what came from him, X6: it hangs in the young one's hair
 HOME9 = (0, 4.0, 3.0)                                                    # how far his piece stands from where it was made when it lies on her face so that the two halves are one mouth, mm
-def strap(M, T, F, K, Z, cam):
+def metal(M, T, F, K, m):
+    """the buckle itself: five flat pieces with one tone each were a white sign (one read a B). A frame of metal is light on the edges which look up and to the left, and grey on the others. The end of one bar that stood up behind the corner goes"""
+    j, i = np.nonzero(m); b = max(i.max() - i.min(), 1); wide_ = m.sum(1); top = int(np.argmax(wide_ > .6 * b)); j, i = np.nonzero(m[:top])
+    if len(j):
+        first = np.full(m.shape[1], 10 ** 6); np.minimum.at(first, i, j); s_ = np.maximum(first[i] - 2, 1); F[j, i] = F[s_, i] + (j - s_) * (F[s_, i] - F[s_ - 1, i]); M[j, i] = M[s_, i]; T[j, i] = T[s_, i]; K[j, i] = K[s_, i]; m = m.copy(); m[:top] = False
+    w = max(.030 * b, 1.); g = cv2.GaussianBlur(m.astype(np.float32), (0, 0), w); gx = cv2.Sobel(g, cv2.CV_32F, 1, 0) * w; gy = cv2.Sobel(g, cv2.CV_32F, 0, 1) * w; s_ = np.clip((.45 * gx + .90 * gy) / 2.6, -1, 1)[m]; j, i = np.nonzero(m)
+    T[m] = np.clip(.90 + np.where(s_ < 0, .62, .10) * s_, .22, .98); F[m] = (j * .80 + i * .60) / (M.shape[1] * .0021); K[m] = -1; return m
+def strap(M, T, F, K, Z, cam, low=.8, dark=False):
     """the strap behind the buckle of her collar is one flat piece without lines, and its two cut ends were to be seen: here it gets lines, and goes round her neck into the dark"""
-    m = is_(M, 'alison', act5.METAL); m[:int(.8 * M.shape[0])] = False      # not her earring
+    m = is_(M, 'alison', act5.METAL); m[:int(low * M.shape[0])] = False      # low: not her earring
     if not m.any(): return
+    if not dark: m = metal(M, T, F, K, m)
     j, i = np.nonzero(m); cx, b = (i.min() + i.max()) / 2, max(i.max() - i.min(), 1); s_ = is_(M, 'alison', act5.CLOTH); f = np.asarray(F, np.float64)
     e = np.zeros_like(s_); e[1:, 1:] = (np.abs(f[1:, 1:] - f[:-1, 1:]) < 1e-5) & (np.abs(f[1:, 1:] - f[1:, :-1]) < 1e-5); s_ &= e | np.roll(e, -1, 0) | np.roll(e, -1, 1); s_[:max(int(j.min() - .3 * b), 0)] = False; j, i = np.nonzero(s_)
     if not len(j): return
+    if dark: T[j, i] = .01; F[j, i] = 0; return
     u = np.clip((np.abs(i - cx) / b - .42) / .92, 0, 1); T[j, i] *= 1.08 - np.where(i > cx, .86, .78) * u ** 1.3; F[j, i] = (j + .16 * b * u ** 2) / (M.shape[1] * .0029)
 def F9(t, W, H):
     """for nobody. Then she tries on his. (The piece and the hand go on ones: the lens closes in on ones, and on twos they jumped back in every other frame)"""

@@ -50,6 +50,14 @@ def phase2(x, y, z, nx, ny, nz, m, P):
     if m == BONE or m == NAIL: o = HO_ if x < 0 else HO_ + HN.N; return HN.hand_phase(x, y, z, nx, ny, nz, 0, P[o:o + HN.N])
     if m == WOOD: return (x if abs(x) < RX - .015 else z) * 190.
     return z * 24. + .5 * math.sin(math.atan2(x, y - .25) * 7)
+def belt(img, B, cam, lamp, w, h, ss, H):
+    """the lamp at her belt. Its light does not go out when her arm comes before it: then it stands round the arm. And it has a cap, a bar, and a bow that goes over her belt (measured: 6 cm beside it)"""
+    at = lambda *d: on_screen(cam, lamp + np.array(d, float), w, h); px = lambda q: (int(q[0] * 16), int(q[1] * 16)); a, b = at(0, 0, -.022), at(0, 0, .022); k = cam.mm / 36. * w / a[2]; full = np.zeros((h, w), np.uint8); cv2.line(full, px(a), px(b), 255, max(1, round(.056 * k)), cv2.LINE_AA, 4)
+    seen = B.M == LAMP; front = (B.Z < a[2] - .05) & ~seen; was = img.copy(); glow(img, np.maximum(full / 255., seen), 14, ss, H, 1.1, ((6, .8), (24, .6), (90, .5))); img[front] = was[front] + (img[front] - was[front]) * .16
+    free = ~front; bar = np.zeros((h, w), np.uint8); bow = np.zeros((h, w), np.uint8); up = np.array([px(at(*(2 * u * (1 - u) * np.array([.022, .012, .110]) + (1 - u) ** 2 * np.array([0., 0., .030]) + u * u * np.array([.093, .038, -.030])))) for u in np.linspace(0, 1, 16)], np.int32); cv2.polylines(bow, [up], False, 255, max(2, round(.0050 * k)), cv2.LINE_AA, 4)
+    cv2.line(bar, px(at(-.030, 0, .026)), px(at(.030, 0, .026)), 255, max(2, round(.016 * k)), cv2.LINE_AA, 4); cv2.line(bar, px(at(-.030, 0, -.028)), px(at(.030, 0, -.028)), 255, max(2, round(.010 * k)), cv2.LINE_AA, 4); cv2.line(bar, px(at(0, 0, -.03)), px(at(0, 0, .03)), 255, max(2, round(.0055 * k)), cv2.LINE_AA, 4)
+    body = (B.M >= 32) & (B.M < 64)                                                          # the bow: lit against the dark, dark against her lit hip
+    for m, reg, on in ((bow, 14, ~body), (bow, 0, body), (bar, 0, True)): c = (m / 255. * (free & on))[..., None].astype(np.float32); img[:] = img * (1 - c) + LIN[reg] * c
 def P2(t, W, H, ss=2):
     t2 = two(t); w, h = W * ss, H * ss; dn = keys(t2, (0, .075), (.36, .07), (.56, .045), (.84, -.03), (.95, -.045)); eye = np.array([.055, -.62, .54]); a = math.radians(-54.3); cam = aim(eye, eye + (-.055, math.cos(a), math.sin(a)), 23.5, roll=-5.); go = sm(.38, .60, t2)
     stp = sm(.10, .36, t2); hr = [None, None]; H2 = []
@@ -62,5 +70,5 @@ def P2(t, W, H, ss=2):
     sml = keys(t2, (0, .10), (.10, .10), (.26, .85), (.95, .80)); f = act.pose(gaze=tuple(eye), pitch=mix(9., 13., sm(.3, .8, t2)), roll=mix(5., 11., sm(.08, .34, t2)), yaw=mix(6., -2., sm(.1, .4, t2)), lid=1.02, browout=(2.4, 2.8), browin=1.2, corner=sml, cheek=.45 * sml, part=1.0 * sml, fall=1., time=t2, spark=1.); keep = dict(act.SLOT)
     try: act.SLOT['alison'] = 128; act.put(B.M, B.T, B.F, B.K, B.Z, cam, 'alison', tuple(p['H'] + (0, -.058, 0)), f, key=(-.50, -.62, .60), kp=.92, fill=(.25, -.30, -.95), fp=.30, amb=.07, light=-1, rim=((.75, .25, -.45), .75, 14), coat=False)
     finally: act.SLOT.update(keep)
-    img = burin.engrave(B.M, B.T, B.F, B.K, R2, N2, O2, 6.5 * ss * H / 1080, .10, LIN); img[B.M < 0] = LIN[0]; glow(img, (B.M == LAMP) * 1., 14, ss, H, 1.1, ((6, .8), (24, .6), (90, .5))); return burin.down(img, ss)
+    img = burin.engrave(B.M, B.T, B.F, B.K, R2, N2, O2, 6.5 * ss * H / 1080, .10, LIN); img[B.M < 0] = LIN[0]; belt(img, B, cam, lamp, w, h, ss, H); return burin.down(img, ss)
 P2.on = 2

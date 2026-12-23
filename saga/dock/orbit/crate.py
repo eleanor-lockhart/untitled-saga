@@ -84,6 +84,10 @@ def draw(img, Z, cam, t, look, at, sc, c, amb=.10, halo=5.):
             here = i >= lines[0]; go = min(max((lines[0] - i) / 9., 0.), 1.2)
             if go > 1.: continue
             b = np.asarray(at) + (up * i / per + cam.r * 1.1 * math.sqrt(max(1 - (i / top) ** 2, 0.))) * sc if here else np.asarray(at) + (up * (i / per + 13. * go ** 1.2 + 1.) - cam.r * 14.) * sc
-            b = pr(b); cv2.line(q, tuple(int(v * 16) for v in a), tuple(int(np.clip(v, -30000, 30000) * 16) for v in b), 255 if here else int(200 * (1 - go)), max(1, round(1.3 * s)), cv2.LINE_AA, 4)
+            b = np.array(pr(b))
+            if here:                                                                                            # it ends on the first bar it meets, not somewhere in the air before it
+                g = np.linspace(.5, 1.45, 700)[:, None]; g = np.array(a) + (b - np.array(a)) * g; gi = np.round(g).astype(int); ok = (gi[:, 0] >= r[0]) & (gi[:, 0] < r[2]) & (gi[:, 1] >= r[1]) & (gi[:, 1] < r[3]); hit = np.zeros(len(g), bool); hit[ok] = on[gi[ok, 1] - r[1], gi[ok, 0] - r[0]]
+                if hit.any(): b = g[int(hit.argmax())]
+            cv2.line(q, tuple(int(v * 16) for v in a), tuple(int(np.clip(v, -30000, 30000) * 16) for v in b), 255 if here else int(200 * (1 - go)), max(1, round(1.3 * s)), cv2.LINE_AA, 4)
         q = (q.astype(np.float32) / 255 * (Z > 1e-9))[..., None] * .8; q[on_(Z, r, on)] = 0; img[:] = img * (1 - q) + LIN[12] * q
 def on_(Z, r, on): m = np.zeros(Z.shape, bool); m[r[1]:r[3], r[0]:r[2]] = on; return m

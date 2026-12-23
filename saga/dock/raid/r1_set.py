@@ -16,12 +16,17 @@ def r1_sd(x, y, z, P):
     if x > DX1 + .2:
         t = box(u, y, z - 1.6, .105, .13, 2.2, .02); t = min(t, box(u, y, z - 1.6, .16, .05, 2.2, .01))
         if t < d: d = t; m = RIB
-        t = math.hypot(y + .115, z - 1.02) - .024; v = x - .33 - .95 * math.floor((x - .33) / .95 + .5); t = min(t, cap(v, y, z, 0., 0., .96, 0., -.115, 1.02, .014, .014))
+        v = x - .33 - .95 * math.floor((x - .33) / .95 + .5); t = cap(v, y, z, 0., 0., .96, 0., -.115, 1.02, .014, .014)
         if t < d: d = t; m = RAIL
         t = math.hypot(y + .10, z - 2.70) - .062; t = min(t, max(abs(math.hypot(y + .10, z - 2.70) - .07) - .012, abs(v) - .05))
         if t < d: d = t; m = PIPE
         t = box(x, y, z - .09, 9., .035, .09, .01)
         if t < d: d = t; m = RIB
+    else:
+        t = math.hypot(y + .10, z - 2.70) - .062
+        if t < d: d = t; m = PIPE
+    t = max(math.hypot(y + .115, z - 1.02) - .024, DX1 + .13 - x); t = min(t, cap(x - DX1 - .15, y, z, 0., 0., .96, 0., -.115, 1.02, .014, .014))      # the rail begins at the frame of the door, and the pipe goes on over it
+    if t < d: d = t; m = RAIL
     if z < d: d = z; m = FLOOR
     return d, m
 @njit(fastmath=True)

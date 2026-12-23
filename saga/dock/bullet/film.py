@@ -65,8 +65,9 @@ def X2(t, W, H):
 def scene3(x, y, z, P):
     """the slanting panel with its grille, three slats of which are gone, and the rifle through the gap. The last numbers of P: the rifle (13) and how far it is awake"""
     a, b, c = x - 3.72, y - .4, z - 2.68; h = -(a + c) * .70710678; g = (c - a) * .70710678; e = max(abs(b) - .37, abs(g) - .26)
-    d = max(h, -max(e + .005, -h - .9)); m = SLAT; fr = max(abs(b) - .425, abs(g) - .315, h - .012, -max(e, -9.)); d = min(d, max(fr, -h - .05))
-    if h < -.10 and e < .02: m = HOLLOW
+    e2 = max(max(abs(b) - .56, g - .26), -g - .62)                                            # behind its frame the shaft is wider and deeper than the opening: her chin and her hair are in it, not in its walls
+    d = max(max(h, -max(e + .005, -h - .9)), -max(max(e2, h + .07), -h - 1.3)); m = SLAT; fr = max(abs(b) - .425, abs(g) - .315, h - .012, -max(e, -9.)); d = min(d, max(fr, -h - .05))
+    if h < -.10 and e < .02 or h < -.075 and e2 < .02: m = HOLLOW
     q = ln(b, g, h) - .55
     if q < d:
         s = (g + .26) / .0743; i = math.floor(s); f = (s - i - .5) * .0743; gap = 3 <= i <= 5
@@ -106,7 +107,8 @@ def X3(t, W, H):
     blt = M0 + d * (.215 + .10 * (1 - math.exp(-max(t - hit, 0) * 1.2)) + .012 * max(t - hit, 0))
     def sky(M, T, F, K, Z, cam):
         h, w = M.shape; rf = (M == STEELM) | (M == DARKM); r = burin.rays(cam, w, h); X = (cam.eye + r * np.minimum(Z, 9.)[..., None] - (M0 + d * out)) @ d; f = ((X + .012) / .052) % 1.; T[rf] *= np.where(np.abs(f - .5) < .19, 1.25, .20 + .3 * fired)[rf]                 # light falls through the slats, along the barrel
-        T[M == SLAT] *= .30 + .50 * fired; e = M < 0; M[e] = HOLLOW; T[e] = 0; F[e] = 0; K[e] = -1; k_ = sm(2.15, 2.6, t)
+        T[M == SLAT] *= .30 + .50 * fired; b_ = (M >= C5.MAT('alison')) & (M < C5.MAT('alison') + 28); T[b_] *= .35      # her face is lit, her jacket is not: a strip of it stood there like a board
+        e = M < 0; M[e] = HOLLOW; T[e] = 0; F[e] = 0; K[e] = -1; k_ = sm(2.15, 2.6, t)
         if k_ > .02: q_ = cam.eye + r * np.minimum(Z, 9.)[..., None] - (eye_ + d * .05 - up * .02); g_ = np.sqrt((q_ @ side) ** 2 + ((q_ @ d) * .8) ** 2 + (q_ @ up) ** 2); fl_ = (M == HOLLOW) & ~e & (g_ < .34); M[fl_] = SLAT; T[fl_] = np.clip(1.15 * (1 - g_[fl_] / .34), 0, .86) * k_; F[fl_] = (q_[fl_] @ d) * 620      # the shaft's floor under her chin takes the glow of her sight: unlit it was only the place where her face stopped
         if not fired: return
         u = 1 - math.exp(-(t - hit) * 9); flower(M, T, F, K, Z, cam, M0 + d * (-.034 - kick), d, .55 + .45 * u + .02 * (t - hit), up)
@@ -151,7 +153,10 @@ def coil(p, o, wob):
     """the stacked rings of the throat: o 0 shut .. 1 let go, like a spring"""
     s = p['s']; a = p['j']['n']; b = p['H'] - (.03 * p['Hx'][1] + .085 * p['Hx'][2]) * s; g = np.random.default_rng(9); R = []; n = 13; ax = unit(b - a)
     for k in range(n):
-        w = k / (n - 1); c = a + (b - a) * (w * .98 + .02); v = g.normal(size=3); q = o * (.35 + .65 * math.exp(-((k - 7) / 3.2) ** 2)); m = unit(v - ax * (v @ ax)); R.append((*(c + ax * (k - 6.5) * .012 * o + m * .035 * q), *unit(ax + m * .85 * q * (1 + .12 * wob)), (.056 + .012 * max(.35 - w, 0)) * s * (1 + .95 * q), .0092 * s))
+        w = k / (n - 1); c = a + (b - a) * (.235 + .765 * (k - 2) / (n - 3)); v = g.normal(size=3)
+        if k < 2: continue                                                              # these lay inside the chest, and chips of them came out; the lowest one sits on it
+        q = o * (.35 + .65 * math.exp(-((k - 7) / 3.2) ** 2)) * (.2, .6, 1., 1., 1., 1., 1., 1., .80, .45, .15)[k - 2]; m = unit(v - ax * (v @ ax)); up_ = (0., -.004, -.012, -.014, -.006, .006, .014, .010, .002, -.006, -.012)[k - 2]      # the upper ones have the jaw over them, the lowest lies on the chest: these open less
+        R.append((*(c + ax * up_ * o + m * .035 * q), *unit(ax + m * .85 * q * (1 + .12 * wob)), (.056 + .012 * max(.35 - w, 0)) * s * (1 + .95 * q), .0092 * s))
     return A_(R)
 def X5(t, W, H):
     a, b = cue('through_rings'), cue('through_throat'); p0, th, u0, D, shift, keep, R_ = _x5(); s = crawl(t, b, .17, 1.7, .012); far = 1.26; V_ = far / (b - a)

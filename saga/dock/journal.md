@@ -87,3 +87,38 @@ Thirty shots had been drawn again since the first hunt, and nobody but me had se
 - One look over a large picture of every shot with the new question, *does anything begin or end in nothing?* Nothing more was found.
 - `check` needs more than 3 GB on a film of this length: give it the big place.
 - Still true: nobody has *listened* to it.
+
+## The seventh pass (five to six): the shots only one pair of eyes had seen
+
+After the sixth pass 53 shots had been looked at by one hunter and by me. A third new pair of eyes got those. Eighteen minutes, twelve rows, six of them visible on a phone. Just before, I had gone over a large picture of every shot with the question of the sixth pass, *does anything begin or end in nothing?*, and had written "nothing more". Most of the twelve are exactly that.
+
+- **D5: the light did not find a hand, it cut one off.** The lamp's circle grows from the hand, and outside the circle there was nothing: a hand without an arm, then half a head. Now both stand there from the first drawing, black against the lines, and the light grows out over them. It is the better picture too: one sees that somebody is there before one sees who.
+- **F7: her brows began in a vertical cut.** At the size of a face nobody sees it; in this shot there is nothing but the eyes. They begin in hairs now. A switch in the shared face, off for everybody else (`BROWEND` in `common/act5.py`); six other faces drawn again came out the same to the pixel.
+- **P2: the lamp at her belt went out when her arm came before it,** because its glow was made from the points of it one can see. It is made from the lamp itself now and stands round her arm. It had been a white dot beside her, so it got a cap and a bow; and that bow, drawn by the one who had written *nothing ends in nothing* an hour before, ended in the air. Now it goes over her belt: bright where it crosses the dark, dark where it crosses her lit hip.
+- **S0: her head stood over her collar with the window's yellow between them.** She has a neck.
+- **F5, F2, X7: the strap at her collar** was a flat card, as in F9. The same cure, from the same function.
+- **X7: a short blue stick on the young one's cheek.** That was to be the light of the gun passing over. At this angle it has no room to be a line, so it went. The gun and the raised hand say it without.
+- **Smaller, for a large screen:** chips of two rings that lay inside the captain's chest (X5); a pipe and a rail that began in the middle of a wall (R1); the scanning lines round the container, which stopped in the air a little before it (S1); a splinter of blue skin in black hair (X1).
+
+**What it taught.** Whoever has made a picture sees what it means and therefore not where it stops. The question is right and does not help the one who asks it of his own work. Every shot needs two strangers, one after the other: the second found twelve faults in 53 shots which the first had passed.
+
+## The eighth pass (half past five to half past six): a fourth pair of eyes, over the repairs only
+
+Nineteen shots had been drawn again since the sixth pass, and nobody but me had seen them. Seventeen minutes, nine rows, eight of them visible on a phone at least for a moment.
+
+- **X3: her face stopped at a straight line under the nose, still.** An hour and a half before I had *lit* the floor on which it stopped. But it was not that the floor was dark; her head was IN it. The shaft goes down at a slant, the shot does not, and nobody had asked where her chin is. Behind its frame the shaft is wider and deeper now. She lies there with a whole face and her hair afloat, and it is the best picture that came out of this night. **A repair that explains a mistake is not a repair.**
+- **D4: after the flash the walker was three metres farther away than before it.** A comment in the code said "after it they are nearer". Nobody had calculated it. Now the shot begins with a small light deep in the passage, and the flash costs them no step.
+- **A4: his fist was inside her chest.** One saw an arm that ended at her zip. Now he has her by the collar, and one sees it when the pistol lights them up.
+- **X5: the topmost ring went through his jaw** when they spring open. The upper ones have a head above them and the lowest lies on a chest: these open less, the middle ones as before.
+- **A3: the inhaler swelled in his hand like a balloon,** and the hand went white with it. That was my own cure from the sixth pass. It comes up in two drawings while the arm is still moving, half as large, and there is a hand under it.
+- **X7: a black board beside her collar.** My own cure too, of an hour before. Black hides something only in front of black.
+- **F2: one lock lost its red for three drawings,** just as she smiles: a lock that floats turns its flat side to whoever looks, and for those three it chose the other side (`LOCKSOFT` in `common/act5.py`, off for all other shots).
+- **F9, F5: the buckle was a flat white sign;** one reader read a B. It is metal now, light above and grey below. **F5: the shadow on the palm was taken for a hole.** It was a plain black oval. Now it has the shape of the bubble that throws it, tail and all, and one sees the lines of the hand in it.
+
+**What it taught.** Two of the nine were made by repairs of this same night, one was a repair of the sign and not of the cause, and six had been there from the beginning: three readers and I had passed them. Counted by the shot, four readings found 24 in 84, 15 in 30, 12 in 53 and 9 in 19. That does not go down. A fifth would find more. So one does not stop because nothing is left; one stops when what is left no longer hurts the one who sees the film for the first time.
+
+**And one that was not seen because it was caught.** For X7 I had changed the name under which the shared face code keeps a collar. The captain and the admiral lay their own coats under the old name; so the next time F4 or F6 had been drawn, the captain would have come without his neck of rings. Nobody would have looked, because neither shot was on the list. `desk.py dock stale` over six faces which were NOT to be drawn again found it in under three minutes. The shared code is as it was; X7 empties the store for itself. And F5, drawn in just those minutes, had it: the captain at the right edge with a black box under his chin. I had looked at nine of its pictures and called them right, because I was looking at the shadow on the palm. The second `stale` found that too.
+
+New at the director's desk: `flips`, which finds what changes and is as before again within four drawings. Half a minute for the whole film. Over the other 65 shots it found only hands going by, shots, and lamps that signal.
+
+**The film after the eighth pass:** 9,431 frames, 392.96 s, nothing missing; flashing 3.6 % over the whole picture, 18 % in the worst place (the limit is 25), none over it; -16.0 LUFS, -1.2 dBTP. All 84 finished shots were compared with the present code, one frame of each: the same (R5 but for rounding, 308 pixels). Both pages tested in a browser, on a good line and on one that breaks; every file on the server has the same sum as here. Not done: nobody has heard it. The sound was measured and looked at, never listened to.

@@ -186,7 +186,9 @@ def paint(kind, u, v, T, Q):
             if b < 900:
                 w = (a - Q[7]) / (Q[8] - Q[7]); d = (v - b) / Q[9]; th = min(1., .45 + w * 2.6) * (1 - max(w - .45, 0.) * 1.45)
                 th *= .80 + .45 * n1(u * 2.1 + v * (-1.1 if s else 1.1) + 50 * s); d2 = d + .18 * (1 - w)
-                if -.08 < w < 1.03 and abs(d2) < th: return BROW, -1
+                e = -.08
+                if Q[26] > 0: e = -.05 + .13 * n1(v * 2.3 - u * (-1.3 if s else 1.3) + 31 * s); th *= min(1., max(0., (w + .085) / .24)) ** .65      # from very near: it begins in hairs, not in a cut (b ends at -.08)
+                if e < w < 1.03 and abs(d2) < th: return BROW, -1
         if -46 < v < -37 and ((a - 7.9) / 3.6) ** 2 + ((v + 43.3 - .22 * (a - 7)) / 1.25) ** 2 < 1: return HOLE, -1
         if v < Q[10] + .0016 * u * u:
             if Q[31] > 0:

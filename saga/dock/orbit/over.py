@@ -37,7 +37,7 @@ def _pane(img, Z, C, sc, x0, y0, x1, y1, k, kv, bat, lin, in_, heads):
             if g > 5.84:                                                                                                    # on the bar: go on to the glass behind it
                 a = math.floor(math.atan2(z, y) / (math.pi / 4) + .5) * (math.pi / 4); d = (g - 5.75) / max(-(dy * math.cos(a) + dz * math.sin(a)), .05); x += dx * d; y += dy * d; z += dz * d
                 if abs(x - 70.4) > 1.9 or abs(z) > 3.6: continue
-            u = (-z if y > 0 else z) * .92; v = (x - 70.1) * .92; n = 0 if u > 1.1 else (1 if u > -1.1 else 2); o = (2.05, .15, -1.75)[n]; p = V.people((u - o * in_) / k + o, (v - heads[n]) / kv + (.05, 0., .98)[n], bat) if v > -1.2 else 1; c = 15 if p == 0 else (0 if p == 1 else (13 if p == 2 else 12))
+            u = (-z if y > 0 else z) * .92; v = (x - 70.1) * .92; n = 0 if u > 1.1 else (1 if u > -1.1 else 2); o = (2.05, .15, -1.75)[n]; p = V.people((u - o * in_) / k + o, (v - heads[n]) / kv + (.05, 0., .98)[n], bat) if v > -1.2 else 1; e = (v - heads[0]) / kv + .05; p = 1 if n == 0 and p == 0 and abs((u - o * in_) / k) < .105 and -.80 < e < -.10 else p; c = 15 if p == 0 else (0 if p == 1 else (13 if p == 2 else 12))
             for h in range(3): img[j, i, h] = lin[c, h]
 def pane(img, Z, cam, at, A, k=1., kv=1., bat=0., in_=1., heads=(.05, 0., .98)):
     H, W = Z.shape; C = V.seen(cam, at, A, 1.); r = V.window(C, W, H, (68.3, -6.3, -3.8), (72.5, 6.3, 3.8))

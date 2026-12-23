@@ -89,7 +89,7 @@ class Face:
         Sw = turn(S) * wt + (S @ RB_.T) * (1 - wt); nw = (nr @ R.T) * wt + (nr @ RB_.T) * (1 - wt); fpx = cm.mm / 36 * w
         def pr(X): e = X - cm.eye; d = np.maximum(e @ cm.f, 1.); return np.stack([w / 2 + fpx * (e @ cm.r) / d - x0, h / 2 - fpx * (e @ cm.u) / d - y0, d], -1).astype(np.float32)
         k = A_(key, float); k /= np.linalg.norm(k); f_ = A_(fill, float); f_ /= np.linalg.norm(f_)
-        q = np.zeros(32); q[0], q[1] = CU[1]; q[2] = w_['lash']; q[3] = w_['lashlow']; q[4] = w_['wing']; q[5] = MU + .2; q[6] = .42; q[7], q[8] = BU; q[9] = w_['brow']; q[10] = w_['collar'] - 42 * p['open'] * (w_['name'] == 'alison'); q[11] = w_['run']; q[24], q[25] = 54, 56; q[29] = RB; q[31] = w_['epaulettes']
+        q = np.zeros(32); q[0], q[1] = CU[1]; q[2] = w_['lash']; q[3] = w_['lashlow']; q[4] = w_['wing']; q[5] = MU + .2; q[6] = .42; q[7], q[8] = BU; q[9] = w_['brow']; q[10] = w_['collar'] - 42 * p['open'] * (w_['name'] == 'alison'); q[11] = w_['run']; q[24], q[25] = 54, 56; q[29] = RB; q[31] = w_['epaulettes']; q[26] = BROWEND
         for e in (0, 1): q[12 + 3 * e:15 + 3 * e] = gz[e]; q[27 + e] = lids()[0][5, 2] + s.top[e] - 2.6
         q[18] = -1.7; q[19] = 2.0; q[20] = .95 * p['spark']; q[21] = w_['pupil'] * p['pupil']; q[22] = w_['iris']
         cv = np.clip(1 - w_['cav'] * np.clip(cav, -.12, 1.4), .12, 1.12) * np.clip(1 - .16 * line, .2, 1)
@@ -180,7 +180,7 @@ def _out(p, m):
         if z > 20: z = 20 + (z - 20) * k
     return x, y, z
 @njit(fastmath=True, cache=True)
-def _locks(R0, N0, D0, L, W, S, HH, g, U, LF, WF, P, Nn, tf=.80):
+def _locks(R0, N0, D0, L, W, S, HH, g, U, LF, WF, P, Nn, tf=.80, soft=0.):
     """each lock is walked from its root in ns steps; its direction goes from floating (U[lock, step]) to hanging by HH[lock, step], and its length and width from LF, WF to L, W. A floating lock turns its flat side to whoever faces her"""
     n, ns, nc = P.shape[:3]
     for i in range(n):
@@ -191,7 +191,9 @@ def _locks(R0, N0, D0, L, W, S, HH, g, U, LF, WF, P, Nn, tf=.80):
             if k > 0:
                 r = _out((p[0] + vx * st, p[1] + vy * st, p[2] + vz * st), 11 + 7 * (1 - R0[i, 2] / 110 if R0[i, 2] < 0 else 1.) * (.4 + S[i])); mx, my, mz = r[0] - p[0], r[1] - p[1], r[2] - p[2]; q = math.sqrt(mx * mx + my * my + mz * mz) + 1e-6; vx, vy, vz = mx / q, my / q, mz / q
                 q = min(q, st * 1.15); p = (p[0] + vx * q, p[1] + vy * q, p[2] + vz * q)
-            e = .30 * (1 - min(max(h, 0.), 1.)); tx, ty_, tz = .35 * math.sin(a * 3), 1., .35 * math.cos(a * 2); fx, fy, fz = vy * tz - vz * ty_, vz * tx - vx * tz, vx * ty_ - vy * tx; q = math.sqrt(fx * fx + fy * fy + fz * fz) + 1e-6; q = (1. if fx * ax + fy * ay + fz * az >= 0 else -1.) * q; ax += (fx / q - ax) * e; ay += (fy / q - ay) * e; az += (fz / q - az) * e
+            e = .30 * (1 - min(max(h, 0.), 1.)); tx, ty_, tz = .35 * math.sin(a * 3), 1., .35 * math.cos(a * 2); fx, fy, fz = vy * tz - vz * ty_, vz * tx - vx * tz, vx * ty_ - vy * tx; q = math.sqrt(fx * fx + fy * fy + fz * fz) + 1e-6
+            if soft > 0: e *= min(1., abs(fx * ax + fy * ay + fz * az) / q * soft)
+            q = (1. if fx * ax + fy * ay + fz * az >= 0 else -1.) * q; ax += (fx / q - ax) * e; ay += (fy / q - ay) * e; az += (fz / q - az) * e
             q = ax * vx + ay * vy + az * vz; ax -= q * vx; ay -= q * vy; az -= q * vz; q = math.sqrt(ax * ax + ay * ay + az * az) + 1e-6; ax /= q; ay /= q; az /= q; ox, oy, oz = ay * vz - az * vy, az * vx - ax * vz, ax * vy - ay * vx
             if ox * nx + oy * ny + oz * nz < 0 and k == 0: ox, oy, oz = -ox, -oy, -oz
             wd = wi * min(1., .55 + 2.2 * s) * (1 - max(0., (s - tp) / (1 - tp)) ** 2.4) + .3
@@ -235,7 +237,7 @@ def locks(s, p, key):
     g_ = rot(p['yaw'], p['pitch'], p['roll']).T @ A_(p['down'], float); X, M_ = np.zeros((n, ns, NC, 3)), np.zeros((n, ns, NC, 3))
     U = drift(wd, float(p['time']), float(p['loose']), math.radians(p['lag'])) if key == 'bob' else waves(wd, float(p['time']), float(p['loose']))
     if key == 'curls': U = U @ rot(.5 * p['yaw'], .5 * p['pitch'], .5 * p['roll'])       # the head turns inside it; the ends stay where they were in the air
-    _locks(P0_, N_, D, L, W, S, HH, g_, U, wd['LF'], wd['WF'], X, M_, s.w.get('taper', .80) if key == 'bob' else .42); s.cache['ends'] = X[:, 21 if key == 'curls' else -2, NC // 2]
+    _locks(P0_, N_, D, L, W, S, HH, g_, U, wd['LF'], wd['WF'], X, M_, s.w.get('taper', .80) if key == 'bob' else .42, LOCKSOFT); s.cache['ends'] = X[:, 21 if key == 'curls' else -2, NC // 2]
     e = np.linspace(-1, 1, NC); u = 8. * np.arange(n)[:, None, None] + 3 * e[None, None]; u = np.broadcast_to(u, X.shape[:3]); v = np.broadcast_to(k[None, :, None], X.shape[:3]); tn = np.broadcast_to(tone[:, None, None] * (.62 + .5 * np.sin(np.pi * np.clip(k * .8 + .15, 0, 1)))[None, :, None], X.shape[:3])
     if key == 'curls': fo = np.sin(8.2 * k + wd['ph'][:, None] + .9)[:, :, None]; tn = tone[:, None, None] * (1 - .42 * np.abs(e) ** 3 * (1 + .5 * np.sign(e)))[None, None] * (1 - .20 * np.clip(fo * e[None, None], 0, 1)) * (.62 + .38 * ss(0, .16, k))[None, :, None]
     q = lambda a: a.reshape(n * ns, NC, *a.shape[3:]); sk = np.zeros((n * ns - 1, NC - 1), np.bool_); sk[ns - 1::ns] = True; return q(X), q(M_), q(tn).copy(), q(u).copy(), q(v).copy(), sk, 9 if key == 'bob' else 15
@@ -276,6 +278,8 @@ def tags(s, p):
     return o
 def quad(c, x, y, n, u=.5, v=.5, kind=10):
     X = A_([[c - x + y, c + x + y], [c - x - y, c + x - y]], float); return (X, np.broadcast_to(A_(n, float), X.shape).copy(), np.ones((2, 2)), np.full((2, 2), float(u)), np.full((2, 2), float(v)), np.zeros((1, 1), np.bool_), kind)
+BROWEND = 0.                                                            # 1: the brows begin in hairs (F7, where there is nothing but the eyes)
+LOCKSOFT = 0.                                                           # 5: a lock seen edge-on does not choose a side (F2: one turned over for three drawings and lost its red)
 def collar(s, open=0):
     """what she wears that stands up round the neck: outside, inside, and what closes it. In the body's space, not the head's"""
     w = dict(s.w['coat'], **(dict(gap=(52, -44), zf=-150, x1=122, buckle=0) if open and s.w['name'] == 'alison' else {})); a0, a1 = map(math.radians, w['gap']); q = np.linspace(0, 1, 90); a = a0 + (a1 + 2 * np.pi - a0) * q; v = np.linspace(0, 1, 14)[:, None]; bk = .5 - .5 * np.cos(a); zb = w['z0'] + 14 * bk; zt = w['zf'] + (w['zb'] - w['zf']) * bk ** .8; fl = v ** 1.3
