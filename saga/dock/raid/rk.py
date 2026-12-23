@@ -30,9 +30,10 @@ def _loc(x, y, z, P, o): return P[o] * x + P[o + 1] * y + P[o + 2] * z + P[o + 9
 def man_sd(x, y, z, P):
     a, b, c = _loc(x, y, z, P, 80); d, m = CR.crew_sd(a, b, c, P)
     if c < 1.25 and P[92] > 0:
+        w = 1. if P[92] < 1.5 else P[CR.BULK] * .92                                   # legs=2: as narrow as the coat they are in, or the round top of the thigh comes out of it at the hip
         for q in range(2):
             g = 1. if q == 0 else -1.; k = 28 + 3 * q; f = 34 + 3 * q
-            t = cap(a, b, c, P[4] + g * .088, P[5], P[6] - .04, P[k], P[k + 1], P[k + 2], .112, .092); t = smin(t, cap(a, b, c, P[k], P[k + 1], P[k + 2], P[f], P[f + 1], P[f + 2] + .02, .092, .078), .04)
+            t = cap(a, b, c, P[4] + g * .088 * w, P[5], P[6] - .04, P[k] * w, P[k + 1], P[k + 2], .112 * w, .092 * w); t = smin(t, cap(a, b, c, P[k] * w, P[k + 1], P[k + 2], P[f], P[f + 1], P[f + 2] + .02, .092 * w, .078), .04)
             if t < d: d = t; m = LEGW
             t = cap(a, b, c, P[f], P[f + 1] - .035, P[f + 2] - .035, P[f] + g * .012, P[f + 1] + .150, P[f + 2] - .045, .062, .050)
             if t < d: d = t; m = BOOTW

@@ -212,6 +212,14 @@ def X7(t, W, H):
 @functools.lru_cache(1)
 def _wet(): return beads_.hang(seed=11, at=(-.045, .055, .050), size=(.46, .16, .34), n=70, small=.0014, big=.0085, pairs=3, core=.55)      # what came from him, X6: it hangs in the young one's hair
 HOME9 = (0, 4.0, 3.0)                                                    # how far his piece stands from where it was made when it lies on her face so that the two halves are one mouth, mm
+def strap(M, T, F, K, Z, cam):
+    """the strap behind the buckle of her collar is one flat piece without lines, and its two cut ends were to be seen: here it gets lines, and goes round her neck into the dark"""
+    m = is_(M, 'alison', act5.METAL); m[:int(.8 * M.shape[0])] = False      # not her earring
+    if not m.any(): return
+    j, i = np.nonzero(m); cx, b = (i.min() + i.max()) / 2, max(i.max() - i.min(), 1); s_ = is_(M, 'alison', act5.CLOTH); f = np.asarray(F, np.float64)
+    e = np.zeros_like(s_); e[1:, 1:] = (np.abs(f[1:, 1:] - f[:-1, 1:]) < 1e-5) & (np.abs(f[1:, 1:] - f[1:, :-1]) < 1e-5); s_ &= e | np.roll(e, -1, 0) | np.roll(e, -1, 1); s_[:max(int(j.min() - .3 * b), 0)] = False; j, i = np.nonzero(s_)
+    if not len(j): return
+    u = np.clip((np.abs(i - cx) / b - .42) / .92, 0, 1); T[j, i] *= 1.08 - np.where(i > cx, .86, .78) * u ** 1.3; F[j, i] = (j + .16 * b * u ** 2) / (M.shape[1] * .0029)
 def F9(t, W, H):
     """for nobody. Then she tries on his. (The piece and the hand go on ones: the lens closes in on ones, and on twos they jumped back in every other frame)"""
     a, b, c, d = map(cue, ('smile_nobody', 'smile_ends', 'takes_half', 'wears_half')); q = two(t); at = A3(-.030, 0, 0)
@@ -221,7 +229,7 @@ def F9(t, W, H):
     an = .9 * (1 - sm(0, c, t)) * math.cos(t * .5) + .40 * (1 - .4 * h1); r0 = unit(A3(math.cos(an), -math.sin(an) * .8, .15 * math.sin(t * .7) * (1 - h1))); u0 = unit(A3(.20, .10 * math.sin(t * .6) * (1 - h1), 1)); pl = Loc(p, r0 * (1 - h2) + home.r * h2, u0 * (1 - h2) + home.u * h2)
     KEY = (-.52, -.74, .42); piece = lambda M, T, F, K, Z, cam: shard(M, T, F, K, Z, cam, 'smile', pl.p, pl.r, pl.u, key=KEY, kp=.9)
     u = sm(c - .80, c - .05, q); open_ = 1 - sm(c - .22, c + .02, q); hw = dict(at=pl.X(A3(HAND9['at']) + A3(60, 0, -150) * (1 - u)), f=pl.D(HAND9['f']), n=pl.D(HAND9['n']), right=False); shp = _pinch9(); shp = hand.blend(shp, hand.RELAXED, .55 * open_); fo = pl.D((.36, .16, -.92)); hnd = held(grip(hand.pose(**hw, shape=shp, fore=fo, forelen=.2), fo, sleeve=.075), [burin.light(0, KEY, .74, -1), burin.light(0, (.7, -.7, 0), .20, -1)], wins=(188,))      # 188: her collar, whose tip went through the hand
-    k = sm(c - .3, d, t); B = _air(); return frame(t, W, H, hull, [person('alison', q, v, at=at, key=KEY, kp=.82, fp=.24, amb=.11), piece, drops(B(9 + t * .6))] + ([hnd] if u > 0 else []), mm=70 * (124 / 70) ** k, look=(-.004 * k, 0, -.018 - .040 * k), dim=.45)
+    k = sm(c - .3, d, t); B = _air(); return frame(t, W, H, hull, [person('alison', q, v, at=at, key=KEY, kp=.82, fp=.24, amb=.11), strap, piece, drops(B(9 + t * .6))] + ([hnd] if u > 0 else []), mm=70 * (124 / 70) ** k, look=(-.004 * k, 0, -.018 - .040 * k), dim=.45)
 HAND9 = dict(at=(84, 20, -96), f=(-.10, .02, 1), n=(-.90, -.42, .05))    # her left hand beside the piece, in the piece's own space (mm)
 @functools.lru_cache(1)
 def _pinch9():

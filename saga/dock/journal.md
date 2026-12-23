@@ -66,3 +66,16 @@ One more reader, who had drawn nothing here, was given every finished shot and o
 - One look over 160 small pictures from first to last: nothing odd at a cut. D11 is black at two of its moments because the lamp is signalling. That is the shot.
 - The screening page plays on a good and on a bad line; the one file for the phone is whole.
 - Nobody has *listened* to the film. The sound is measured and looked at, no more.
+
+## The sixth pass (four to five): the mistakes in the repairs
+
+Thirty shots had been drawn again since the first hunt, and nobody but me had seen them. So a second new pair of eyes got those thirty and the same one question. Seventeen minutes, fifteen rows; five mattered:
+
+- **A4, A5: the open hand in front of the pistol was a flat sign,** five orange strokes on a stick. It is the gesture on which the whole scene turns. It is a jointed hand now (`common/hand.py`), traced into the picture, with a wrist, the light of the muzzle on its palm and a black line round it.
+- **D4: the right wall went out for two drawings, three times.** At every step one leg of the *shadow* had swung in front of the lamp. The leg stands still now, in the shadow only. The hand on the wall grew out of the side of its sleeve; now a forearm comes out of the opening.
+- **R3: a ball at the hip** of the man at the end of the row. A leg that is made for one width of coat had been put into another.
+- **X3: the blue flower did not touch the gun,** and ended in a blunt white cut in the air. It grows out of the muzzle now, and moves back with it when that kicks. **And under her nose her face stopped at a straight black line.** I had taken that for shadow. It was the floor of the shaft she is lying in, with no light on it. Now it takes the cold glow of her sight, and one sees where she is.
+- **A3: the inhaler was suddenly there,** in a fist that had been empty one drawing before. It comes up out of the fist now while that opens, in four drawings.
+- **Smaller:** the small hand in R2 has a cuff to come out of; the strap behind Alison's buckle (F9) has lines like everything else, and goes round her neck into the dark, where it had been a flat card with two cut ends.
+
+**What it taught.** Five things that mattered in thirty repaired shots is not much less than the first hunt found in the others: *a repair is a new drawing and has not been looked at.* And four of the seven are one kind of fault: **a thing that ends, or begins, in nothing.** The flower without a muzzle, the inhaler without a pocket, the hand without a sleeve, the face without an edge. One can look for that, shot by shot, in a minute each.

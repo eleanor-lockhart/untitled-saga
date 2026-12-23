@@ -20,13 +20,13 @@ def suns(im, Z, cam, pts, r=.070, ray=.19, n=8, k=1.):
 def falling(f):
     """the worker, f 0..1 of the way down: the knees go, then all of them goes over to their right, the arm with the lamp first"""
     q = np.array(UPHELD['hr']) * (1 - f) + np.array([.34, .16, 1.98]) * f; b = math.sin(math.pi * min(f * 1.1, 1.))
-    return man(CR.TALL, AT + (.10 * f, .10 * f, .17 * f), R=axes(YAW + 8 * f, 14 * f * (1 - f) * 4 * .5 + 3 * f, 86 * f), n=1, lamp=0, hr=tuple(q), hl=(-.26 + .06 * f, .02 + .34 * f, .80 + .26 * f), el=(-.6, -1., 0), er=(.7, -.6, -.5), lean=9 + 10 * f, bend=-6 * f, hips=.02 + .26 * b + .05 * f, footr=(.10, .04 + .10 * f), footl=(-.10, -.04 + .30 * f), rise_l=.05 * f, look=(-4 - 14 * f, 4 - 16 * f))
+    return man(CR.TALL, AT + (.10 * f, .10 * f, .17 * f), R=axes(YAW + 8 * f, 14 * f * (1 - f) * 4 * .5 + 3 * f, 86 * f), n=1, lamp=0, legs=2, hr=tuple(q), hl=(-.26 + .06 * f, .02 + .34 * f, .80 + .26 * f), el=(-.6, -1., 0), er=(.7, -.6, -.5), lean=9 + 10 * f, bend=-6 * f, hips=.02 + .26 * b + .05 * f, footr=(.10, .04 + .10 * f), footl=(-.10, -.04 + .30 * f), rise_l=.05 * f, look=(-4 - 14 * f, 4 - 16 * f))
 def R3(t, W, H):
     t2 = two(t); lk, up, cut = cue('lock_opens'), cue('lifts_lamp'), cue('cut_down'); cam = CAM; slide = 3.62 * min(max((t - lk) / .62, 0.), 1.) ** 1.6; G = stage(W, H, cam, S3.trace_r3, [slide], (-7., -8., -.01), (7., 9.6, 5.))
     go = cut + .42; w = max(t2 - go, 0.); st = w * 1.75 / 1.30; wk = 1. if w > 0 else 0.; sold = [trooper((x, 1.75 - 1.75 * w, 0), 180, k=k, step=st * .5, walk=wk) for k, x in enumerate(SEVEN)] if slide > .02 else []
     a = WL.after(t, cut); dead = t >= cut + .5 / FPS; lift = sm(up, up + .42, t2) if not dead else 1.; hand_ = np.array([.24, .30, .84]) * (1 - lift) + np.array(UPHELD['hr']) * lift
-    b = falling(min((two(a) / .74) ** 2, 1.)) if dead else man(CR.TALL, AT, YAW, n=1, lamp=1, hr=hand_, hl=(-.26, .02, .80), el=(-.6, -1., 0), er=(.7, -.6, -.5), lean=3 + 6 * lift, hips=.02, look=(-4 * lift, 4 * lift))
-    B = [b] + sold; lamps = []; bits = []; broke = False; stood = once('stood3', lambda: man(CR.TALL, AT, YAW, n=1, lamp=1, lean=9, **UPHELD))
+    b = falling(min((two(a) / .74) ** 2, 1.)) if dead else man(CR.TALL, AT, YAW, n=1, lamp=1, legs=2, footr=(.10, .04), footl=(-.10, -.04), hr=hand_, hl=(-.26, .02, .80), el=(-.6, -1., 0), er=(.7, -.6, -.5), lean=3 + 6 * lift, hips=.02, look=(-4 * lift, 4 * lift))
+    B = [b] + sold; lamps = []; bits = []; broke = False; stood = once('stood3', lambda: man(CR.TALL, AT, YAW, n=1, lamp=1, legs=2, footr=(.10, .04), footl=(-.10, -.04), lean=9, **UPHELD))
     if not dead: lamps += [flame(b.lamp, 1.6, 1.10, holder=1), wash(b.lamp + (0, .2, .1), .85, 2.3, E_, only=0), wash(b.lamp + (-.15, -.55, .25), .55, .60, E_, only=1)]
     else:
         p0 = stood.lamp; T = math.sqrt(2 * (p0[2] - .10) / G_); u = min(a, T); s = max(a - T, 0.); roll = .34 * (1 - math.exp(-s / .22)); p = p0 + np.array([2.10, -.06, 0]) * u + (roll, -.12 * roll, -.5 * G_ * u * u); broke = a >= T; th = 3.4 * u

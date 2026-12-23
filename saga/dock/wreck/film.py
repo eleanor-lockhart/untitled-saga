@@ -122,16 +122,21 @@ def glint_on(L, side=0, k=1., reg=15, at=(-.62, -.42), r=.36):
     for n, (j, i, u, v, *_) in enumerate(cast.glass(L)):
         if n != side: continue
         rr = np.hypot(u, v); a = (np.clip((rr - .60) / .05, 0, 1) * np.clip((.93 - rr) / .05, 0, 1) * np.clip((np.cos(np.arctan2(v, u) - math.atan2(at[1], at[0])) - .55) / .06, 0, 1) * k)[:, None].astype(np.float32); L.img[j, i] = L.img[j, i] * (1 - a) + LIN[reg] * a
+SKIN4 = N.HR.copy(), N.HRN; SKIN4[0][0][SKIN4[0][0] == 15] = 14; SKIN4[0][1][SKIN4[0][1] == 15] = 9          # the bare hand on the wall: the lamp's own yellow stays with the lamp
 def D4(t, W, H):
     t2 = two(t); st = cue('stumbles'); y, _ = D4_way(t); _, ph = D4_way(t2); hurry = sm(cue('faster'), cue('faster') + .4, t2); c = math.sin(2 * math.pi * ph); cam = Cam((-.06, 0., 1.30), (.03, 8., 1.40), 27) if t < CUT4 else Cam((.02, 0., 1.20), (.16, 8., 1.62), 27)
     q = sm(st - .03, st + .22, t2); pose = gait.STEP[int(ph * 8) % 8] if t2 < st else gait.TRIP if t2 < st + .165 else gait.CATCH; x = .06 * c * (1 - q) + (.10 if pose is gait.TRIP else .215 * q); late = sm(st + .22, st + .7, t2)
     look = (mix(26., 0., sm(cue('faster') - .15, cue('faster') + .12, t2)), 2. * hurry, 0.) if t2 < st else (6. * late, 8. * late, -3. * late); swing = (9. * math.sin(4 * math.pi * ph) + 14. * q * math.cos((t2 - st) * 9.) * (1 - .5 * late), (9. + 9. * hurry) * math.sin(2 * math.pi * ph + .7))
     kw = dict(pose=pose, at=(x, y, 0.), yaw=180. + 3. * c * (1 - q), look=look, hands=('wrap', 'bare'), breath=.5 + .5 * math.sin(t2 * 9.), amb=.05, ramps=RAMPSW, open=mix(.95, 1.25, hurry), gaze=(.55 * (1 - hurry), -.1), eyes=1.3, eyelight=1., eyehard=.8, seal=1, darn=True); lp = lamp_at(cam, tilt=swing, **kw)
-    g = stance(at=(x, y, 0.), yaw=180., **walk(ph, stride=1.3, hr=(.34, .26, 1.05), hl=(-.24, .02, .90), lean=10., k=1 - q)); S = fold4(); arr = S.arrays(); L = [I.lamp(lp, 1.45, 1.35, only=2, fall=1.8, near=.12)]
+    g = stance(at=(x, y, 0.), yaw=180., **{**walk(ph, stride=1.3, hr=(.34, .26, 1.05), hl=(-.24, .02, .90), lean=10., k=1 - q), 'footr': (.09, 0.), 'rise_r': 0.}); S = fold4()      # what throws the shadows. Its right leg does not swing: the lamp hangs beside it, and each time it came forward the right wall went dark for one drawing
+    arr = S.arrays(); L = [I.lamp(lp, 1.45, 1.35, only=2, fall=1.8, near=.12)]
     img, Z = I.press(arr, cam, W, H, lights=L, men=[g], amb=.05, ghost=True, far=2.4); I.edges(img, Z, cam, S, arr, L, k=.9)
-    M = cast.person(cam, W, H, lights=[light(1, lp, 1.7, 15, .85), light(0, (-.94, .26, .22), .95, 15), light(0, (.62, -.50, -.60), .30 * q, -1)], **kw); glint_on(M)
-    if pose is gait.CATCH: Z[M.M >= 0] = 1e9                                           # they lean on the wall and the elbow would be inside it: nothing of the wall is ever in front of them
-    over(img, Z, M); over(img, Z, N.lampbody(cam, W, H, lp, tilt=swing, spin=24.)); return burin.down(img, 2)
+    lt = [light(1, lp, 1.7, 15, .85), light(0, (-.94, .26, .22), .95, 15), light(0, (.62, -.50, -.60), .30 * q, -1)]; M = cast.person(cam, W, H, lights=lt, **{**kw, 'hands': ('wrap', None if pose is gait.CATCH else 'bare')}); glint_on(M)
+    if pose is gait.CATCH:                                                              # they lean on the wall and the elbow would be inside it: nothing of the wall is ever in front of them. The hand is one whose wrist goes back into the sleeve
+        w = M.joint('handl'); A = N.hand(cam, W, H, HN.pose(at=w, f=M.R.T @ np.array(pose['handl']['f']), n=M.R.T @ np.array(pose['handl']['n']), shape=HN.FLAT, right=False, fore=M.joint('elbowl') - w, forelen=.21), [light(1, lp, .55, 15, .85), light(0, (-.94, .26, .22), .60, 15), lt[2]], amb=.05, ramps=SKIN4); Z[(M.M >= 0) | (A.M >= 0)] = 1e9
+    over(img, Z, M)
+    if pose is gait.CATCH: over(img, Z, A)
+    over(img, Z, N.lampbody(cam, W, H, lp, tilt=swing, spin=24.)); return burin.down(img, 2)
 # ------------------------------------------------------------------ D5: the scratching is a wall under their hand; they look back, and there is nothing; they look ahead, and they know this passage
 from ruled import ruled, passage, corners
 def people_on(palm, out, up, yaw, look, base, mask):

@@ -16,12 +16,12 @@ def R2(t, W, H):
     c = np.array([.115, -1.25, .905]) + sh + (0, 0, .012 * lift); fs = np.array([-.86, .05, -.50]); fs = fs / np.linalg.norm(fs); ns = np.array([.10, 1., .0]); wr = c - fs * .066
     K = HD.clasp(c + (0, -.004, 0), -fs, (.06, -1, .10), 1.42); K['at'] = K['at'] + np.array([-.17, 0, .20]) * (1 - near) + (0, .10 * (1 - meet), 0); shape = HD.fingers(HD.WIDE, HD.CLASP, shut); shape['thumb'] = thumb(shut[4]); wb = K['at']
     hood = sm(hd - .55, hd + .02, t2); lamp = np.array([.600, -1.44, .800]); zc = .132 - .132 * hood; hl = lamp + (.0, .0, zc + .02); G2 = HD.HN.on_bar(hl, (0, 0, 1), (-.80, .60, 0), r=.0865, right=False)
-    b = man(CR.BROAD, (-.50, -1.02, 0), 186, n=1, lamp=1, hl=(-.3, .1, .8)); s = man(CR.SHORT, (.66, -1.10, 0), 172, n=2, lamp=0, hr=(.2, .1, .8)); sleeve = wr - fs * .042
+    b = man(CR.BROAD, (-.50, -1.02, 0), 186, n=1, lamp=1, hl=(-.3, .1, .8)); s = man(CR.SHORT, (.66, -1.10, 0), 172, n=2, lamp=0, hr=(.2, .1, .8)); sleeve = wr - fs * .058
     big = lambda p: man(CR.BROAD, (-.50, -1.02, 0), 186, n=1, lamp=1, hr=(.32, .24, .74), hl=tuple(b.inv(p)), el=(-.7, -.8, 0), look=(20, -8)); e = big(wb); e = e.w(e.P[19:22]) - wb; b = big(wb + e / np.linalg.norm(e) * .052)      # the sleeve runs in the middle of the glove's cuff
     s = man(CR.SHORT, (.66, -1.10, 0), 172, n=2, lamp=0, hr=tuple(s.inv(sleeve)), hl=tuple(s.inv(G2['at']) + (0, 0, .03)), er=(.7, -.7, -.3), el=(-.9, -.4, -.4), look=(-8, 4)); B = [b, s]
     page(G, cam, B); G.M[(G.M == 56) & np.kron(G.O == 2, np.ones((2, 2), bool))] = 52; put_lamp(G, cam, lamp, 1.1, hood, owner=60)      # 56: the plain mitten of the outline. There is a real hand here, so the mitten is only the end of the sleeve (52)
     HD.put_hand(G, cam, GLOVE, 1, cuff=.070, **{**K, 'shape': shape}, wrap=1., thick=1.28, fore=b.w(b.P[19:22]) - wb, forelen=.055); G.M[(G.M >= GLOVE) & (G.M < GLOVE + 5)] = GLOVE + HD.HN.CLOTH
-    HD.put_hand(G, cam, BARE, 3, at=wr, f=fs, n=ns, right=True, scale=.95, shape=HD.HN.blend(HD.SMALL, HD.HELD, lift), fore=s.w(s.P[16:19]) - wr, forelen=.12)
+    HD.put_hand(G, cam, BARE, 3, cuff=.043, at=wr, f=fs, n=ns, right=True, scale=.95, shape=HD.HN.blend(HD.SMALL, HD.HELD, lift), fore=s.w(s.P[16:19]) - wr, forelen=.12)
     HD.put_hand(G, cam, PALM, 4, **G2, scale=1., fore=s.w(s.P[19:22]) - G2['at'], forelen=.12)
     lamps = [flame(lamp, 1.25, .52, hood=hood), flame(b.lamp, .6, .4), wash(hl + (-.30, -.42, .30), .62, .46, only=4, wrap=.0), wash(hl + (-.10, -.30, -.34), .55 * (1 - hood), .36, E_, only=4, wrap=.0)]
     caps = np.array([q for x in B for q in x.caps], float); hands = [[*K['at'], *(K['at'] + np.asarray(K['f']) * .11 * 1.42), .055, .050, 1], [*wr, *(wr + fs * .10), .030, .028, 3]]
