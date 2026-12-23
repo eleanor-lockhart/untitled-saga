@@ -38,6 +38,7 @@ Read every picture you make. `strip` is for what a shot says, `run` for how an e
 - **A flash of less than a second:** one noun. Look at its middle frame at 320 wide and say what it is in five words. If you need a sixth, simplify.
 - **Something seen in many shots:** one model, with its *states* (whole, burnt, one arm gone) as numbers from the start.
 - **Where one part sits on another** (a head on a body, a hand round a lamp): draw the joint once from the side, close, at 1920, and measure where each part has its zero. On film 4 every head stood 58 mm too far forward, in nine shots, and nobody saw it for a whole night, because each head was good and each body was good.
+- **Nothing begins or ends in nothing.** Go through your shot once with this question only: a hand comes out of a sleeve, a flame out of a muzzle, a thing somebody shows out of a fist or a pocket (over about four drawings), a strap goes round and into the dark, and a face that something cuts off has that something lit. A thing without its other end was the commonest fault left at the end of film 4, and each took ten minutes. A hand that matters is a jointed one (`saga/hand.py`), never a sign for a hand.
 
 ## Rules
 
